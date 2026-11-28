@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+<defs><radialGradient id="g" cx="25%" cy="30%" r="90%"><stop offset="0" stop-color="#292724"/><stop offset="1" stop-color="#131211"/></radialGradient></defs>
+<rect width="900" height="1600" fill="url(#g)"/>
+<path d="M45,99V45H99 M801,45H855V99 M855,1501V1555H801 M99,1555H45V1501" fill="none" stroke="#C5A46D" stroke-opacity=".5" stroke-width="2"/>
+<text x="450.0" y="800.0" text-anchor="middle" font-family="Georgia,serif" font-size="45" letter-spacing="14" fill="#F3F0E9" fill-opacity=".5">SAMPLE</text>
+<text x="450.0" y="872" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#999">900 x 1600  ·  thumbnail</text>
+</svg>
