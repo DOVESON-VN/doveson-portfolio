@@ -118,7 +118,7 @@ Portfolio là app cài được (PWA), tên **"Portfolio"**, icon chim bồ câu
 - **iPhone (Safari):** mở link website → nút **Chia sẻ** → **Thêm vào MH chính**.
 - **Android (Chrome):** mở link → menu ⋮ → **Cài đặt ứng dụng** (hoặc **Thêm vào màn hình chính**).
 
-Portfolio có repo riêng nên **không bị lẫn** với app khác. (Ý nghĩa: (mở nhầm app này vào app kia), portfolio nên nằm ở **repo riêng** (`doveson-portfolio`) để có link riêng, ví dụ `https://TEN-GITHUB.github.io/doveson-portfolio/`. Khi hai app cùng nằm trong một repo, link của app này nằm bên trong phạm vi của app kia.
+Portfolio nằm ở **repo riêng** (`doveson-portfolio`) và có link riêng, nên **không bị lẫn** với app khác của bạn (không bị mở nhầm app này vào app kia).
 Nếu đã cài bản cũ từ link `/cv/portfolio/`, hãy xóa icon cũ và cài lại từ link mới.
 
 ## 6. Giới hạn của phương án miễn phí
