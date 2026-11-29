@@ -63,5 +63,15 @@ DOVESON.videos = [
     "duration": 45,
     "vimeoId": "832642229",
     "status": "published"
+  },
+  {
+    "title": "Billiards",
+    "category": "Commercial",
+    "url": "https://vimeo.com/833593867",
+    "thumb": "assets/video/833593867.webp",
+    "orientation": "landscape",
+    "duration": 41,
+    "vimeoId": "833593867",
+    "status": "published"
   }
 ];
