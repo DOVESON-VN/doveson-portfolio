@@ -36,19 +36,10 @@ DOVESON.photoCategories = [
    (slide trượt qua lại) gồm ảnh bìa + toàn bộ ảnh trong project đó (xem projects.js).
    Muốn thêm ảnh vào album chỉ cần thêm vào phần gallery của project, không cần sửa ở đây. */
 
-/* Các ảnh có chữ SAMPLE bên dưới là ẢNH MẪU. Hãy thay bằng ảnh thật của bạn. */
+/* Ví dụ thêm một ảnh lẻ (bỏ dòng mở và dòng đóng comment để dùng):
+  { src: "assets/photo/ten-anh.webp", title: "Tên ảnh", category: "Portrait", description: "", alt: "Mô tả ảnh" },
+*/
 DOVESON.photos = [
-  /* Dự án 2: ảnh bìa là ảnh số 4 (thumb = bản nhỏ để lưới ảnh tải nhanh) */
-  { src: "assets/photo/du-an-2-04.webp", thumb: "assets/photo/du-an-2-04-t.webp", w: 1600, h: 2000, title: "Dự án 2", category: "Portrait", description: "", alt: "Chân dung cô gái áo dài xanh rót trà bên khung cửa gỗ, ánh nắng chiếu qua", project: "du-an-2", album: true },
-
-  { src: "assets/photo/sample-01.svg", title: "Ảnh mẫu 01", category: "Food & Beverage", description: "Mô tả ngắn về ảnh.", alt: "Ảnh mẫu", project: "du-an-mau-01" },
-  { src: "assets/photo/sample-02.svg", title: "Ảnh mẫu 02", category: "Portrait", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-04.svg", title: "Ảnh mẫu 04", category: "Lifestyle", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-05.svg", title: "Ảnh mẫu 05", category: "Commercial", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-06.svg", title: "Ảnh mẫu 06", category: "Food & Beverage", description: "", alt: "Ảnh mẫu", project: "du-an-mau-01" },
-  { src: "assets/photo/sample-07.svg", title: "Ảnh mẫu 07", category: "Portrait", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-09.svg", title: "Ảnh mẫu 09", category: "Lifestyle", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-10.svg", title: "Ảnh mẫu 10", category: "Commercial", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-11.svg", title: "Ảnh mẫu 11", category: "Food & Beverage", description: "", alt: "Ảnh mẫu" },
-  { src: "assets/photo/sample-12.svg", title: "Ảnh mẫu 12", category: "Lifestyle", description: "", alt: "Ảnh mẫu", hidden: true }
+  /* VIETNAMESE HERITAGE: bấm vào ảnh bìa sẽ mở album (xem projects.js). thumb = bản nhỏ để lưới ảnh tải nhanh. */
+  { src: "assets/photo/du-an-2-04.webp", thumb: "assets/photo/du-an-2-04-t.webp", w: 1600, h: 2000, title: "VIETNAMESE HERITAGE", category: "Portrait", description: "", alt: "Chân dung cô gái áo dài xanh rót trà bên khung cửa gỗ, ánh nắng chiếu qua", project: "du-an-2", album: true }
 ];

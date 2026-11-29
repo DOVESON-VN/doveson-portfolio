@@ -14,14 +14,12 @@
      hidden  : true = ẩn khách hàng này
 
    THỨ TỰ HIỂN THỊ = thứ tự trong danh sách.
-   XÓA = xóa cả khối.  Các ô dưới đây là CHỖ TRỐNG, không phải khách hàng thật.
+   XÓA = xóa cả khối.
    ===================================================================== */
 window.DOVESON = window.DOVESON || {};
 
+/* Chưa có khách hàng được xác nhận. Thêm khi có logo, ví dụ (bỏ dòng mở và dòng đóng comment để dùng):
+  { id: "ten-khach", name: "Tên thương hiệu", logo: "assets/clients/ten-khach.svg", url: "https://..." },
+*/
 DOVESON.clients = [
-  { id: "client-1", name: "Tên thương hiệu 1", logo: "", url: "" },
-  { id: "client-2", name: "Tên thương hiệu 2", logo: "", url: "" },
-  { id: "client-3", name: "Tên thương hiệu 3", logo: "", url: "" },
-  { id: "client-4", name: "Tên thương hiệu 4", logo: "", url: "" },
-  { id: "client-5", name: "Tên thương hiệu 5", logo: "", url: "" }
 ];

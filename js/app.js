@@ -24,6 +24,13 @@
   function url(s) { s = String(s || ''); return /%[0-9a-f]{2}/i.test(s) ? s : encodeURI(s); }
   function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
 
+  /* Mục chưa có nội dung thì ẩn cả mục lẫn link điều hướng, không hiện chữ "coming soon" */
+  function hideSection(id) {
+    var s = doc.getElementById(id);
+    if (s) s.hidden = true;
+    $$('a[href="#' + id + '"]').forEach(function (a) { a.hidden = true; });
+  }
+
   var photos = visible(D.photos);
   var videos = visible(D.videos);
   var projects = visible(D.projects);
@@ -107,7 +114,7 @@
     var imgs = (P.heroImages || []).filter(function (i) { return i && i.src; }).slice(0, 3);
     var cls = ['a', 'b', 'c'];
     $('#stack').innerHTML = imgs.map(function (im, i) {
-      var speed = [0.05, -0.04, 0.09][i];
+      var speed = [0.025, -0.02, 0.04][i];
       return '<div class="fig fig-' + cls[i] + '" data-speed="' + speed + '"><div class="rise"><img src="' + esc(url(im.src)) + '" alt="' + esc(im.alt || '') + '"' +
         (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div></div>';
     }).join('');
@@ -168,7 +175,7 @@
     if (phone) info += '<li>Phone / Zalo &nbsp;<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a></li>';
     $('#contact-info').innerHTML = info;
     if (!acts) {
-      $('#contact-info').outerHTML = '<p class="contact-note reveal in">Contact details are coming soon.</p>';
+      $('#contact-info').remove();
       warn('Chưa điền thông tin liên hệ trong data/profile.js');
     }
     var cp = $('#copy-email');
@@ -185,7 +192,7 @@
   /* ---------- clients ---------- */
   function renderClients() {
     var host = $('#clients-list');
-    if (!clients.length) { host.outerHTML = '<p class="empty">Coming soon.</p>'; return; }
+    if (!clients.length) { hideSection('clients'); return; }
     host.innerHTML = clients.map(function (c) {
       var name = esc(c.name || '');
       var inner = c.logo
@@ -206,8 +213,7 @@
     var grid = $('#' + cfg.id + '-grid');
     var filt = $('#' + cfg.id + '-filters');
     if (!cfg.items.length) {
-      grid.innerHTML = '<p class="empty">Coming soon.</p>';
-      filt.style.display = 'none';
+      hideSection(cfg.id);
       return;
     }
     var cats = (cfg.cats || []).slice();
@@ -474,7 +480,7 @@
     pj.id = id;
     renderProject(projects[idx], idx);
     pj.scroll.scrollTop = 0;
-    doc.title = projects[idx].title + ' | ' + BASE_TITLE;
+    if (!window.DOVESON_OPEN_PROJECT) doc.title = projects[idx].title + ' | ' + BASE_TITLE;
     if (!wasOpen) openOverlay(pj.el);
     $('#proj-back').focus({ preventScroll: true });
   }
@@ -491,7 +497,8 @@
     pj.viaClick = false;
   }
   function backToPortfolio() {
-    if (pj.savedY != null && history.length > 1) history.back();
+    if (window.DOVESON_OPEN_PROJECT) location.href = doc.baseURI + '#photo'; /* trang tĩnh /p/<id>/ -> về trang chủ */
+    else if (pj.savedY != null && history.length > 1) history.back();
     else location.hash = '#photo';
   }
   function route() {
@@ -621,12 +628,13 @@
   safe(bindProject, 'project');
   safe(bindChrome, 'chrome');
   reveal($$('.sec-head, .contact .reveal, .sec .reveal').filter(function (n, i, a) { return a.indexOf(n) === i && !n.classList.contains('tile') && !n.classList.contains('client') && !n.classList.contains('pg'); }));
-  if (location.hash.indexOf('#project/') === 0) safe(route, 'route');
+  if (window.DOVESON_OPEN_PROJECT) safe(function () { openProject(window.DOVESON_OPEN_PROJECT); }, 'project page');
+  else if (location.hash.indexOf('#project/') === 0) safe(route, 'route');
 
   var started = Date.now();
-  function ready() { setTimeout(finishLoader, Math.max(0, 900 - (Date.now() - started))); }
-  if (doc.readyState === 'complete') ready(); else window.addEventListener('load', ready);
-  setTimeout(finishLoader, 3500);
+  function ready() { setTimeout(finishLoader, Math.max(0, 450 - (Date.now() - started))); }
+  ready(); /* không chờ tải hết ảnh: loading chỉ kéo dài tối thiểu ~0,45 giây */
+  setTimeout(finishLoader, 2500);
   /* cài như app trên điện thoại: đăng ký service worker (chỉ chạy trên https hoặc localhost) */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* bỏ qua */ }); });

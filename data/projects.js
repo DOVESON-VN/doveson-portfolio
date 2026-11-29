@@ -24,24 +24,7 @@
    ===================================================================== */
 window.DOVESON = window.DOVESON || {};
 
-/* Các project dưới đây là MẪU. */
 DOVESON.projects = [
-  {
-    id: "du-an-mau-01",
-    title: "Dự án mẫu 01",
-    client: "client-1",
-    category: "Food & Beverage",
-    year: "2025",
-    description: "Đây là mô tả mẫu. Hãy viết vài câu về ý tưởng, bối cảnh và cách bạn kể câu chuyện hình ảnh cho dự án này.",
-    cover: "assets/photo/sample-01.svg",
-    gallery: [
-      "assets/photo/sample-01.svg",
-      "assets/photo/sample-02.svg",
-      "assets/photo/sample-04.svg",
-      { src: "assets/photo/sample-06.svg", caption: "Chú thích ảnh (tùy chọn)" },
-      "assets/photo/sample-07.svg"
-    ]
-  },
   {
     id: "du-an-2",
     title: "VIETNAMESE HERITAGE",
@@ -60,19 +43,6 @@ DOVESON.projects = [
       { src: "assets/photo/du-an-2-06.webp", alt: "Cô gái áo dài xanh nhấp trà, ánh nắng xuyên qua cửa sổ, bình hoa sen khô bên cạnh" },
       { src: "assets/photo/du-an-2-07.webp", alt: "Cô gái áo dài xanh đứng bên khung cửa sổ trong căn phòng gỗ tối, nhìn ra núi rừng" },
       { src: "assets/photo/du-an-2-08.webp", alt: "Cận cảnh gương mặt cô gái nghiêng đầu bên hoa sen trắng" }
-    ]
-  },
-  {
-    id: "du-an-mau-03",
-    title: "Dự án mẫu 03",
-    client: "client-3",
-    category: "Brand Film",
-    year: "2024",
-    description: "Mô tả mẫu cho một dự án video thương hiệu. Khi có link YouTube, thêm dòng  video: \"https://youtu.be/...\"  vào khối này.",
-    cover: "assets/video/sample-01.svg",
-    gallery: [
-      "assets/photo/sample-05.svg",
-      "assets/photo/sample-10.svg"
     ]
   }
 ];

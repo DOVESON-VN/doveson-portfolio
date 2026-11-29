@@ -10,6 +10,7 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.lock{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -35,10 +36,10 @@ h2 em,.contact h2 em{font-style:italic;color:var(--accent)}
 .textlink:hover{color:var(--accent)}
 
 /* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:500;background:var(--bg);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
-#loader span{display:block;width:clamp(200px,44vw,340px);animation:ld 1.4s var(--ease) both}
+#loader{position:fixed;inset:0;z-index:500;background:var(--bg);display:grid;place-items:center;transition:opacity .45s var(--ease),visibility .45s}
+#loader span{display:block;width:clamp(200px,44vw,340px);animation:ld .7s var(--ease) both}
 #loader img{display:block;width:100%;height:auto}
-#loader::after{content:"";position:absolute;left:50%;top:calc(50% + 4.4rem);width:60px;height:1px;background:var(--accent);transform:translateX(-50%) scaleX(0);animation:ln 1.2s .2s var(--ease) forwards}
+#loader::after{content:"";position:absolute;left:50%;top:calc(50% + 4.4rem);width:60px;height:1px;background:var(--accent);transform:translateX(-50%) scaleX(0);animation:ln .6s .1s var(--ease) forwards}
 #loader.done{opacity:0;visibility:hidden}
 @keyframes ld{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes ln{to{transform:translateX(-50%) scaleX(1)}}

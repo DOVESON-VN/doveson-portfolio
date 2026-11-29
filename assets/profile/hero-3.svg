@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
-<defs><radialGradient id="g" cx="75%" cy="45%" r="90%"><stop offset="0" stop-color="#2d2a26"/><stop offset="1" stop-color="#131211"/></radialGradient></defs>
-<rect width="800" height="1000" fill="url(#g)"/>
-<path d="M40,88V40H88 M712,40H760V88 M760,912V960H712 M88,960H40V912" fill="none" stroke="#C5A46D" stroke-opacity=".5" stroke-width="2"/>
-<text x="400.0" y="500.0" text-anchor="middle" font-family="Georgia,serif" font-size="40" letter-spacing="12" fill="#F3F0E9" fill-opacity=".5">SAMPLE</text>
-<text x="400.0" y="564" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#999">800 x 1000  ·  anh gioi thieu</text>
-</svg>

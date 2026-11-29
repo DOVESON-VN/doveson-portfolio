@@ -30,11 +30,8 @@ DOVESON.videoCategories = [
   "Reels & Social Media"
 ];
 
-/* Các video dưới đây là MẪU, chưa có link thật. */
+/* Chưa có video. Dán link Vimeo/YouTube vào một khối như ví dụ dưới đây (bỏ dòng mở và dòng đóng comment để dùng):
+  { title: "Tên video", category: "Brand Film", url: "https://vimeo.com/123456789", thumb: "", orientation: "landscape" },
+   Video Vimeo ở chế độ Unlisted: dán đủ link có mã, ví dụ https://vimeo.com/123456789/abcdef1234 */
 DOVESON.videos = [
-  { title: "Video mẫu 01", category: "Brand Film", url: "", thumb: "assets/video/sample-01.svg", orientation: "landscape", project: "du-an-mau-03" },
-  { title: "Video mẫu 02", category: "Food Film", url: "", thumb: "assets/video/sample-02.svg", orientation: "landscape" },
-  { title: "Video mẫu 03", category: "Reels & Social Media", url: "", thumb: "assets/video/sample-03.svg", orientation: "portrait" },
-  { title: "Video mẫu 04", category: "Commercial", url: "", thumb: "assets/video/sample-04.svg", orientation: "landscape" },
-  { title: "Video mẫu 05", category: "Lifestyle", url: "", thumb: "assets/video/sample-05.svg", orientation: "portrait" }
 ];

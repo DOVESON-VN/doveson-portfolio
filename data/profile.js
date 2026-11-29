@@ -24,9 +24,9 @@ DOVESON.profile = {
   /* --- 2-3 ảnh xếp lớp ở đầu trang (ảnh chân dung hoặc hậu trường) ---
      Ảnh thứ 1 là ảnh chính (lớn nhất). Giữ nguyên tỷ lệ gốc, không bị cắt. */
   heroImages: [
-    { src: "assets/profile/hero-1.svg", alt: "DOVESON - ảnh chân dung (ảnh mẫu, hãy thay bằng ảnh thật)" },
-    { src: "assets/profile/hero-2.svg", alt: "DOVESON đang làm việc (ảnh mẫu)" },
-    { src: "assets/profile/hero-3.svg", alt: "Hậu trường (ảnh mẫu)" }
+    { src: "assets/photo/du-an-2-04.webp", alt: "Cô gái áo dài xanh rót trà bên khung cửa gỗ, ánh nắng xuyên qua" },
+    { src: "assets/photo/du-an-2-02.webp", alt: "Cô gái áo dài xanh cầm hoa sen trắng, hình phản chiếu trong gương gỗ" },
+    { src: "assets/photo/du-an-2-05.webp", alt: "Cận cảnh nghiêng gương mặt cô gái áo dài xanh bên hoa sen" }
   ],
 
   /* --- Liên hệ ---

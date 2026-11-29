@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
-<defs><radialGradient id="g" cx="40%" cy="65%" r="90%"><stop offset="0" stop-color="#2d2a26"/><stop offset="1" stop-color="#131211"/></radialGradient></defs>
-<rect width="1500" height="1000" fill="url(#g)"/>
-<path d="M50,110V50H110 M1390,50H1450V110 M1450,890V950H1390 M110,950H50V890" fill="none" stroke="#C5A46D" stroke-opacity=".5" stroke-width="2"/>
-<text x="750.0" y="500.0" text-anchor="middle" font-family="Georgia,serif" font-size="50" letter-spacing="15" fill="#F3F0E9" fill-opacity=".5">SAMPLE</text>
-<text x="750.0" y="580" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" letter-spacing="6" fill="#999">1500 x 1000  ·  thay bang anh that</text>
-</svg>
