@@ -73,5 +73,15 @@ DOVESON.videos = [
     "duration": 41,
     "vimeoId": "833593867",
     "status": "published"
+  },
+  {
+    "title": "China Town, Quận 5",
+    "category": "Lifestyle",
+    "url": "https://vimeo.com/830503175",
+    "thumb": "assets/video/830503175.webp",
+    "orientation": "portrait",
+    "duration": 68,
+    "vimeoId": "830503175",
+    "status": "published"
   }
 ];
