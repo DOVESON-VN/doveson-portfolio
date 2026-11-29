@@ -152,5 +152,43 @@ DOVESON.projects = [
         "alt": "A colourful sashimi bowl, soups and small plates arranged on a red table"
       }
     ]
+  },
+  {
+    "id": "viet-phuc-coffee-ritual",
+    "title": "Việt Phục Coffee Ritual",
+    "client": "",
+    "category": "Commercial",
+    "year": "2026",
+    "location": "",
+    "description": "A café scene in traditional dress: the quiet ritual of making and sharing coffee, framed in warm light and rich colour.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/viet-phuc-coffee-ritual/01.webp",
+    "thumb": "assets/photo/viet-phuc-coffee-ritual/01-t.webp",
+    "w": 1920,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "assets/photo/viet-phuc-coffee-ritual/02.webp",
+        "thumb": "assets/photo/viet-phuc-coffee-ritual/02-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A model in a crimson ao dai and sneakers works on a laptop at a wooden table in a café"
+      },
+      {
+        "src": "assets/photo/viet-phuc-coffee-ritual/03.webp",
+        "thumb": "assets/photo/viet-phuc-coffee-ritual/03-t.webp",
+        "w": 1200,
+        "h": 1500,
+        "alt": "Two models in traditional dress prepare pour-over coffee at a table beneath framed posters"
+      },
+      {
+        "src": "assets/photo/viet-phuc-coffee-ritual/04.webp",
+        "thumb": "assets/photo/viet-phuc-coffee-ritual/04-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Two models in traditional dress sit at a table with a coffee set and a bottle in a café"
+      }
+    ]
   }
 ];
