@@ -190,5 +190,106 @@ DOVESON.projects = [
         "alt": "Two models in traditional dress sit at a table with a coffee set and a bottle in a café"
       }
     ]
+  },
+  {
+    "id": "twelve-months-in-viet-phuc",
+    "title": "Twelve Months in Việt Phục",
+    "client": "",
+    "category": "Commercial",
+    "year": "2026",
+    "location": "",
+    "description": "Twelve portraits, one for each month, in traditional dress against a red backdrop, designed as a wall calendar.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/twelve-months-in-viet-phuc/01.webp",
+    "thumb": "assets/photo/twelve-months-in-viet-phuc/01-t.webp",
+    "w": 1800,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/02.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/02-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for January: a model in black seen from behind, a coffee cup tucked at her side"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/03.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/03-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for February: a model in a plum brocade ao dai under a wide woven hat with red ribbons"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/04.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/04-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for March: a model with headphones and a laptop, a coffee cup in hand"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/05.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/05-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for April: a model in a patterned ao dai presents a red coffee gift box"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/06.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/06-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for May: a model in black sits beside stacked red gift boxes on a woven mat"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/07.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/07-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for June: a model in an olive-green robe and conical hat holds a coffee cup"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/08.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/08-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for July: a model under a wide hat with softly blurred figures in the foreground"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/09.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/09-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for August: a model in an olive-green robe seated, conical hat, coffee cup in hand"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/10.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/10-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for September: a model in a yellow ao dai works at a laptop with headphones"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/11.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/11-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for October: a model in a teal jacket and headband holds a coffee cup to her shoulder"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/12.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/12-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for November: a model under a wide hat carries a tray with two cups"
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/13.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/13-t.webp",
+        "w": 1500,
+        "h": 2000,
+        "alt": "Calendar page for December: a model in a black ao dai holds a giant coffee cup"
+      }
+    ]
   }
 ];
