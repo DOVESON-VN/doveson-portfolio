@@ -143,5 +143,15 @@ DOVESON.videos = [
     "duration": 30,
     "vimeoId": "856480754",
     "status": "published"
+  },
+  {
+    "title": "The Ruong Resort Ho Tram",
+    "category": "Lifestyle",
+    "url": "https://vimeo.com/831941977",
+    "thumb": "assets/video/831941977.webp",
+    "orientation": "portrait",
+    "duration": 88,
+    "vimeoId": "831941977",
+    "status": "published"
   }
 ];
