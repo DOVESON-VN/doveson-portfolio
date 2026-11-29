@@ -26,7 +26,7 @@ export function listImages(dir) {
 
 /* dHash 64-bit: so sánh độ giống nhau về hình ảnh */
 async function dhash(input) {
-  const buf = await sharp(input, { failOn: 'none' }).rotate().resize(9, 8, { fit: 'fill' }).greyscale().normalise().raw().toBuffer();
+  const buf = await sharp(input, { failOn: 'none' }).rotate().flatten({ background: '#000' }).resize(9, 8, { fit: 'fill' }).greyscale().normalise().raw().toBuffer();
   let hi = 0, lo = 0;
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
     const bit = buf[y * 9 + x] > buf[y * 9 + x + 1] ? 1 : 0;
@@ -38,10 +38,11 @@ async function dhash(input) {
 const pop = (n) => { n -= (n >>> 1) & 0x55555555; n = (n & 0x33333333) + ((n >>> 2) & 0x33333333); return (((n + (n >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
 export const hamming = (a, b) => pop((a[0] ^ b[0]) >>> 0) + pop((a[1] ^ b[1]) >>> 0);
 
-async function sharpness(input) {
-  const st = await sharp(input, { failOn: 'none' }).rotate().resize(512, 512, { fit: 'inside' }).greyscale()
+async function sharpness(input, depth) {
+  const st = await sharp(input, { failOn: 'none' }).rotate().flatten({ background: '#000' }).resize(512, 512, { fit: 'inside' }).greyscale()
     .convolve({ width: 3, height: 3, kernel: [0, 1, 0, 1, -4, 1, 0, 1, 0] }).stats();
-  return Math.round(st.channels[0].stdev * 10) / 10;
+  /* ảnh 16-bit có giá trị lớn gấp 257 lần ảnh 8-bit */
+  return Math.round((st.channels[0].stdev / (depth === 'ushort' ? 257 : 1)) * 10) / 10;
 }
 
 export async function analyze(file) {
@@ -51,7 +52,7 @@ export async function analyze(file) {
   return {
     path: file, name: path.basename(file), bytes: st.size, mtime: st.mtimeMs,
     w: swap ? meta.height : meta.width, h: swap ? meta.width : meta.height,
-    hash: await dhash(file), sharp: await sharpness(file),
+    hash: await dhash(file), sharp: await sharpness(file, meta.depth),
   };
 }
 
