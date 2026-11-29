@@ -92,8 +92,8 @@ h2 em,.contact h2 em{font-style:italic;color:var(--accent)}
 .fig{position:absolute;will-change:transform}
 .fig img{width:100%;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
 .fig-a{position:relative;width:80%;margin-left:auto}
-.fig-b{left:0;bottom:0;width:56%;z-index:2}
-.fig-c{left:-1%;top:6%;width:29%;z-index:2}
+.fig-b{left:0;bottom:0;width:45%;z-index:2}
+.fig-c{left:-1%;top:2%;width:24%;z-index:2}
 .fig-b img,.fig-c img{outline:6px solid var(--bg)}
 @media(min-width:900px){
   .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head stack" "body stack";column-gap:clamp(24px,4vw,72px);row-gap:36px;align-items:start}
