@@ -83,5 +83,15 @@ DOVESON.videos = [
     "duration": 68,
     "vimeoId": "830503175",
     "status": "published"
+  },
+  {
+    "title": "52 Hz Bar",
+    "category": "Reels & Social Media",
+    "url": "https://vimeo.com/867093644",
+    "thumb": "assets/video/867093644.webp",
+    "orientation": "portrait",
+    "duration": 30,
+    "vimeoId": "867093644",
+    "status": "published"
   }
 ];
