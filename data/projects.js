@@ -26,29 +26,107 @@ window.DOVESON = window.DOVESON || {};
 
 DOVESON.projects = [
   {
-    id: "du-an-2",
-    title: "VIETNAMESE HERITAGE",
-    client: "",        /* điền tên khách hàng / id trong clients.js nếu có */
-    category: "Portrait",
-    year: "",          /* điền năm thực hiện, ví dụ "2025" */
-    description: "", /* viết vài câu giới thiệu dự án */
-    status: "published",
-    featured: false,
-    location: "",
-    cover: "assets/photo/du-an-2-04.webp",
-    thumb: "assets/photo/du-an-2-04-t.webp",
-    w: 1600,
-    h: 2000,
-    /* Album: ảnh bìa hiện đầu tiên, sau đó đến các ảnh dưới đây theo thứ tự.
-       Gửi thêm ảnh thì thêm một dòng vào đây (nhớ dấu phẩy). */
-    gallery: [
-      { src: "assets/photo/du-an-2-01.webp", alt: "Chân dung cô gái áo dài xanh tựa vào chiếc ấm gốm lớn trước tủ trưng bày ấm trà cổ" },
-      { src: "assets/photo/du-an-2-02.webp", alt: "Cô gái áo dài xanh cầm hoa sen trắng, hình phản chiếu trong gương gỗ, chim bồ câu trên tường gạch" },
-      { src: "assets/photo/du-an-2-03.webp", alt: "Cô gái cắm hoa sen trắng vào bình gốm bên chiếc bàn gỗ, dê và chim bồ câu trong khung cảnh tối" },
-      { src: "assets/photo/du-an-2-05.webp", alt: "Cận cảnh nghiêng gương mặt cô gái áo dài xanh, cánh hoa sen xanh phía trước" },
-      { src: "assets/photo/du-an-2-06.webp", alt: "Cô gái áo dài xanh nhấp trà, ánh nắng xuyên qua cửa sổ, bình hoa sen khô bên cạnh" },
-      { src: "assets/photo/du-an-2-07.webp", alt: "Cô gái áo dài xanh đứng bên khung cửa sổ trong căn phòng gỗ tối, nhìn ra núi rừng" },
-      { src: "assets/photo/du-an-2-08.webp", alt: "Cận cảnh gương mặt cô gái nghiêng đầu bên hoa sen trắng" }
+    "id": "du-an-2",
+    "title": "VIETNAMESE HERITAGE",
+    "client": "",
+    "category": "Portrait",
+    "year": "",
+    "description": "",
+    "status": "published",
+    "featured": false,
+    "location": "",
+    "cover": "assets/photo/du-an-2-04.webp",
+    "thumb": "assets/photo/du-an-2-04-t.webp",
+    "w": 1600,
+    "h": 2000,
+    "gallery": [
+      {
+        "src": "assets/photo/du-an-2-01.webp",
+        "alt": "Chân dung cô gái áo dài xanh tựa vào chiếc ấm gốm lớn trước tủ trưng bày ấm trà cổ"
+      },
+      {
+        "src": "assets/photo/du-an-2-02.webp",
+        "alt": "Cô gái áo dài xanh cầm hoa sen trắng, hình phản chiếu trong gương gỗ, chim bồ câu trên tường gạch"
+      },
+      {
+        "src": "assets/photo/du-an-2-03.webp",
+        "alt": "Cô gái cắm hoa sen trắng vào bình gốm bên chiếc bàn gỗ, dê và chim bồ câu trong khung cảnh tối"
+      },
+      {
+        "src": "assets/photo/du-an-2-05.webp",
+        "alt": "Cận cảnh nghiêng gương mặt cô gái áo dài xanh, cánh hoa sen xanh phía trước"
+      },
+      {
+        "src": "assets/photo/du-an-2-06.webp",
+        "alt": "Cô gái áo dài xanh nhấp trà, ánh nắng xuyên qua cửa sổ, bình hoa sen khô bên cạnh"
+      },
+      {
+        "src": "assets/photo/du-an-2-07.webp",
+        "alt": "Cô gái áo dài xanh đứng bên khung cửa sổ trong căn phòng gỗ tối, nhìn ra núi rừng"
+      },
+      {
+        "src": "assets/photo/du-an-2-08.webp",
+        "alt": "Cận cảnh gương mặt cô gái nghiêng đầu bên hoa sen trắng"
+      }
+    ]
+  },
+  {
+    "id": "heritage-in-crimson",
+    "title": "Heritage in Crimson",
+    "client": "",
+    "category": "Portrait",
+    "year": "2026",
+    "location": "",
+    "description": "Portraits in crimson and black, set against carved temple stone and warm terracotta walls, where traditional dress meets the weight of old architecture.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/heritage-in-crimson/01.webp",
+    "thumb": "assets/photo/heritage-in-crimson/01-t.webp",
+    "w": 1920,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "assets/photo/heritage-in-crimson/02.webp",
+        "thumb": "assets/photo/heritage-in-crimson/02-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A model in a black floral top and long black skirt stands before a terracotta wall between stacks of roof tiles"
+      },
+      {
+        "src": "assets/photo/heritage-in-crimson/03.webp",
+        "thumb": "assets/photo/heritage-in-crimson/03-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A model with a red flower in her hair stands in profile on a pile of logs against a terracotta wall"
+      },
+      {
+        "src": "assets/photo/heritage-in-crimson/04.webp",
+        "thumb": "assets/photo/heritage-in-crimson/04-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A model in a crimson jacket stands between carved stone lions at a temple, the pillar behind her inscribed with Chinese characters"
+      },
+      {
+        "src": "assets/photo/heritage-in-crimson/05.webp",
+        "thumb": "assets/photo/heritage-in-crimson/05-t.webp",
+        "w": 2000,
+        "h": 1333,
+        "alt": "A model in a crimson jacket leans on a stone wall beside a carved lion, horizontal frame"
+      },
+      {
+        "src": "assets/photo/heritage-in-crimson/06.webp",
+        "thumb": "assets/photo/heritage-in-crimson/06-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A model in a crimson jacket and black dress stands close to a carved stone lion at a temple"
+      },
+      {
+        "src": "assets/photo/heritage-in-crimson/07.webp",
+        "thumb": "assets/photo/heritage-in-crimson/07-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A model in a crimson top stands in profile in a temple courtyard with a lantern behind her"
+      }
     ]
   }
 ];
