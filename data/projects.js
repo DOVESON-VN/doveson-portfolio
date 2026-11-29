@@ -291,5 +291,21 @@ DOVESON.projects = [
         "alt": "Calendar page for December: a model in a black ao dai holds a giant coffee cup"
       }
     ]
+  },
+  {
+    "id": "a-table-of-heritage",
+    "title": "A Table of Heritage",
+    "client": "",
+    "category": "Commercial",
+    "year": "2026",
+    "location": "",
+    "description": "A gathering in traditional costume around one long table, composed as a single tableau.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/a-table-of-heritage/01.webp",
+    "thumb": "assets/photo/a-table-of-heritage/01-t.webp",
+    "w": 2400,
+    "h": 1350,
+    "gallery": []
   }
 ];
