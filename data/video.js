@@ -53,5 +53,15 @@ DOVESON.videos = [
     "duration": 91,
     "vimeoId": "832646185",
     "status": "published"
+  },
+  {
+    "title": "Trên Tầng Thượng",
+    "category": "Food Film",
+    "url": "https://vimeo.com/832642229",
+    "thumb": "assets/video/832642229.webp",
+    "orientation": "landscape",
+    "duration": 45,
+    "vimeoId": "832642229",
+    "status": "published"
   }
 ];
