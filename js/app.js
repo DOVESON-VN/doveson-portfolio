@@ -127,6 +127,11 @@
   function ext(href, label, cls) {
     return '<a class="btn ' + (cls || '') + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   }
+  function handleLink(v, base) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    return /^https?:\/\//i.test(v) ? v : base + v.replace(/^@/, '');
+  }
   function social(kind, v) {
     v = String(v || '').trim();
     if (!v) return '';
@@ -162,17 +167,21 @@
     var zalo = zaloLink(C.zalo);
     var ig = social('instagram', C.instagram);
     var fb = social('facebook', C.facebook);
+    var vimeo = handleLink(C.vimeo, 'https://vimeo.com/');
+    var behance = handleLink(C.behance, 'https://www.behance.net/');
     var acts = '';
     if (email) acts += '<a class="btn btn-solid" href="mailto:' + esc(email) + '">Email me</a>';
     if (zalo) acts += ext(zalo, 'Zalo');
     if (ig) acts += ext(ig, 'Instagram');
     if (fb) acts += ext(fb, 'Facebook');
+    if (vimeo) acts += ext(vimeo, 'Vimeo');
+    if (behance) acts += ext(behance, 'Behance');
     if (email) acts += '<button class="btn" type="button" id="copy-email">Copy email</button>';
     $('#contact-actions').innerHTML = acts;
 
     var info = '';
     if (email) info += '<li>Email &nbsp;<a href="mailto:' + esc(email) + '">' + esc(email) + '</a></li>';
-    if (phone) info += '<li>Phone / Zalo &nbsp;<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a></li>';
+    if (phone) info += '<li>Phone &nbsp;<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a></li>';
     $('#contact-info').innerHTML = info;
     if (!acts) {
       $('#contact-info').remove();
@@ -184,6 +193,8 @@
     var s = '';
     if (ig) s += '<li><a href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Instagram</a></li>';
     if (fb) s += '<li><a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a></li>';
+    if (vimeo) s += '<li><a href="' + esc(vimeo) + '" target="_blank" rel="noopener noreferrer">Vimeo</a></li>';
+    if (behance) s += '<li><a href="' + esc(behance) + '" target="_blank" rel="noopener noreferrer">Behance</a></li>';
     if (zalo) s += '<li><a href="' + esc(zalo) + '" target="_blank" rel="noopener noreferrer">Zalo</a></li>';
     if (email) s += '<li><a href="mailto:' + esc(email) + '">Email</a></li>';
     $('#foot-social').innerHTML = s;

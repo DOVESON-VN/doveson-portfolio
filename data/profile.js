@@ -34,14 +34,18 @@ DOVESON.profile = {
      phone     : số điện thoại, ví dụ "0900 000 000"
      zalo      : số Zalo (chỉ số), ví dụ "0900000000"  (hoặc dán link Zalo đầy đủ)
      instagram : link đầy đủ "https://instagram.com/ten"  hoặc chỉ "@ten"
-     facebook  : link đầy đủ "https://facebook.com/ten" */
+     facebook  : link đầy đủ "https://facebook.com/ten"
+     vimeo     : tên kênh "doveson" hoặc link đầy đủ
+     behance   : tên tài khoản hoặc link đầy đủ */
   contact: {
     name: "DOVESON",
-    email: "",
-    phone: "",
-    zalo: "",
-    instagram: "",
-    facebook: ""
+    email: "tranxuansondh1@gmail.com",
+    phone: "0383 540 632",
+    zalo: "",          /* số Zalo (chỉ số). Để trống nếu chưa muốn hiện nút Zalo */
+    instagram: "doveson.vn",
+    facebook: "",
+    vimeo: "doveson",      /* tên kênh, hoặc dán link đầy đủ https://vimeo.com/... */
+    behance: "doveson"     /* tên tài khoản, hoặc dán link đầy đủ https://www.behance.net/... */
   },
 
   /* --- Dòng bản quyền ở chân trang (để trống = tự tạo "© năm DOVESON") --- */
