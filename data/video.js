@@ -113,5 +113,15 @@ DOVESON.videos = [
     "duration": 21,
     "vimeoId": "825368074",
     "status": "published"
+  },
+  {
+    "title": "ONAP Cafe, Christmas 2022",
+    "category": "Reels & Social Media",
+    "url": "https://vimeo.com/783129400",
+    "thumb": "assets/video/783129400.webp",
+    "orientation": "portrait",
+    "duration": 29,
+    "vimeoId": "783129400",
+    "status": "published"
   }
 ];
