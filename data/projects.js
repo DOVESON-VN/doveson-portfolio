@@ -32,7 +32,13 @@ DOVESON.projects = [
     category: "Portrait",
     year: "",          /* điền năm thực hiện, ví dụ "2025" */
     description: "", /* viết vài câu giới thiệu dự án */
+    status: "published",
+    featured: false,
+    location: "",
     cover: "assets/photo/du-an-2-04.webp",
+    thumb: "assets/photo/du-an-2-04-t.webp",
+    w: 1600,
+    h: 2000,
     /* Album: ảnh bìa hiện đầu tiên, sau đó đến các ảnh dưới đây theo thứ tự.
        Gửi thêm ảnh thì thêm một dòng vào đây (nhớ dấu phẩy). */
     gallery: [

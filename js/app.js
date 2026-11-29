@@ -20,7 +20,7 @@
     });
   }
   function warn() { if (window.console) console.warn.apply(console, ['[DOVESON]'].concat([].slice.call(arguments))); }
-  function visible(list) { return (list || []).filter(function (x) { return x && !x.hidden; }); }
+  function visible(list) { return (list || []).filter(function (x) { return x && !x.hidden && x.status !== 'draft' && x.status !== 'pending'; }); }
   function url(s) { s = String(s || ''); return /%[0-9a-f]{2}/i.test(s) ? s : encodeURI(s); }
   function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
 
@@ -35,6 +35,15 @@
   var videos = visible(D.videos);
   var projects = visible(D.projects);
   var clients = visible(D.clients);
+
+  /* Nguồn dữ liệu trung tâm là data/projects.js. Mỗi project tự thành một ô album trong PHOTO,
+     và video khai báo trong project tự vào mục VIDEO. Không cần khai báo lặp ở photo.js / video.js. */
+  projects.forEach(function (p) {
+    if (p.cover && p.tile !== false && !photos.some(function (ph) { return ph.project === p.id && ph.album; })) {
+      photos.unshift({ src: p.cover, thumb: p.thumb || '', w: p.w, h: p.h, title: p.title, category: p.category, alt: p.title + (p.category ? ' - ' + p.category : ''), project: p.id, album: true });
+    }
+    (p.videos || []).forEach(function (v) { if (v && !v.hidden && v.url) videos.push(Object.assign({ project: p.id }, v)); });
+  });
 
   function clientName(ref) {
     if (!ref) return '';
@@ -424,6 +433,7 @@
     if (cn) meta += '<div><dt>Client</dt><dd>' + esc(cn) + '</dd></div>';
     if (p.category) meta += '<div><dt>Category</dt><dd>' + esc(p.category) + '</dd></div>';
     if (p.year) meta += '<div><dt>Year</dt><dd>' + esc(p.year) + '</dd></div>';
+    if (p.location) meta += '<div><dt>Location</dt><dd>' + esc(p.location) + '</dd></div>';
 
     var g = galleryItems(p);
     var vid = parseVideo(p.video);
@@ -438,7 +448,7 @@
     }
     if (g.length) {
       h += '<div class="pgal">' + g.map(function (it, n) {
-        return '<figure class="pg land reveal" data-n="' + n + '"><img src="' + esc(url(it.src)) + '" alt="' + esc(it.alt || it.caption || p.title || '') + '" loading="lazy" decoding="async"></figure>';
+        return '<figure class="pg land reveal" data-n="' + n + '"><img src="' + esc(url(it.src)) + '"' + (it.thumb ? ' srcset="' + esc(url(it.thumb)) + ' 800w, ' + esc(url(it.src)) + ' ' + (it.w || 2000) + 'w" sizes="(min-width:800px) 45vw, 92vw"' : '') + ' alt="' + esc(it.alt || it.caption || p.title || '') + '" loading="lazy" decoding="async"></figure>';
       }).join('') + '</div>';
     }
     var n = projects.length;

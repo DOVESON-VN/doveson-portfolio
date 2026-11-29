@@ -1,0 +1,10 @@
+{
+  "name": "doveson-admin",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "DOVESON portfolio: local admin (runs on your Mac only)",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18.17" },
+  "dependencies": { "sharp": "^0.33.5" }
+}

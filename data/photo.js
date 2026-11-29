@@ -39,7 +39,6 @@ DOVESON.photoCategories = [
 /* Ví dụ thêm một ảnh lẻ (bỏ dòng mở và dòng đóng comment để dùng):
   { src: "assets/photo/ten-anh.webp", title: "Tên ảnh", category: "Portrait", description: "", alt: "Mô tả ảnh" },
 */
+/* Ảnh lẻ (không thuộc project nào). Ô album của mỗi project tự động xuất hiện từ data/projects.js. */
 DOVESON.photos = [
-  /* VIETNAMESE HERITAGE: bấm vào ảnh bìa sẽ mở album (xem projects.js). thumb = bản nhỏ để lưới ảnh tải nhanh. */
-  { src: "assets/photo/du-an-2-04.webp", thumb: "assets/photo/du-an-2-04-t.webp", w: 1600, h: 2000, title: "VIETNAMESE HERITAGE", category: "Portrait", description: "", alt: "Chân dung cô gái áo dài xanh rót trà bên khung cửa gỗ, ánh nắng chiếu qua", project: "du-an-2", album: true }
 ];

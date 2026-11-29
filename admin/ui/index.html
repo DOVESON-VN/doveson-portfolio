@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOVESON Admin</title>
+<style>
+:root{--bg:#101010;--bg2:#171717;--fg:#F3F0E9;--mute:#999;--line:#3a3a3a;--accent:#C5A46D;--bad:#d98a7a;--ok:#8fbf9a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(16,16,16,.95);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header h1{font:400 18px/1 Georgia,serif;letter-spacing:.3em;margin:0;text-transform:uppercase}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:13px}.stats b{color:var(--fg);font-size:16px;margin-right:4px}
+main{max-width:1200px;margin:0 auto;padding:20px}
+section{background:var(--bg2);border:1px solid var(--line);padding:18px;margin-bottom:20px}
+h2{margin:0 0 12px;font:400 13px/1 system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h3{margin:0 0 6px;font-size:16px;font-weight:600}
+input,select,textarea,button{font:inherit;color:var(--fg);background:#0c0c0c;border:1px solid var(--line);padding:8px 10px}
+input,select,textarea{width:100%}textarea{min-height:70px;resize:vertical}
+button{cursor:pointer;background:#222}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#101010;border-color:var(--accent);font-weight:600}button.danger:hover{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>input{flex:1;min-width:240px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.muted{color:var(--mute);font-size:13px}.warn{color:var(--bad)}.ok{color:var(--ok)}
+.card{border:1px solid var(--line);background:#131313;padding:14px;margin-bottom:12px}
+.strip{display:flex;gap:6px;overflow:auto;margin:8px 0}.strip img{height:70px;width:auto}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.ph{border:1px solid var(--line);padding:6px;background:#0c0c0c;font-size:12px}.ph.cover{border-color:var(--accent)}.ph img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#000}
+.ph .bar{display:flex;gap:4px;margin:4px 0}.ph .bar button{padding:2px 7px;font-size:12px}.ph input{padding:4px 6px;font-size:12px;margin-top:3px}
+.tag{display:inline-block;padding:1px 7px;border:1px solid var(--line);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.tag.dup{color:var(--bad);border-color:var(--bad)}.tag.rev{color:var(--accent);border-color:var(--accent)}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px;letter-spacing:.08em;text-transform:uppercase}
+a{color:var(--accent)}.hist div{padding:4px 0;border-bottom:1px solid #222;font-size:13px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#101010;padding:10px 18px;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<header><h1>DOVESON Admin</h1><div class="stats" id="stats"></div></header>
+<main>
+  <section>
+    <h2>1. Quét thư mục ảnh</h2>
+    <p class="muted">Chỉ ĐỌC thư mục này. Ảnh gốc không bị xóa, đổi tên hay ghi đè. Ví dụ: /Volumes/DATA/CONG VIEC/JOB/PORTFOLIO</p>
+    <div class="row"><input id="folder" placeholder="Đường dẫn thư mục trên Mac"><button class="primary" id="scanBtn">Quét</button></div>
+    <p class="muted" id="scanInfo"></p>
+  </section>
+  <section><h2>2. Nhóm ảnh đề xuất</h2><div id="groups" class="muted">Chưa quét.</div></section>
+  <section><h2>3. Bản nháp project (chưa lên website)</h2><div id="drafts" class="muted">Chưa có bản nháp.</div></section>
+  <section>
+    <h2>4. Video Vimeo</h2>
+    <p class="muted">Dán link từng video (không cần token) hoặc đồng bộ cả kênh (cần Vimeo token, lưu trên máy này).</p>
+    <div class="row"><input id="vurl" placeholder="https://vimeo.com/123456789  (video Unlisted: dán đủ link có mã)"><button id="vget">Lấy thông tin</button></div>
+    <div class="row" style="margin-top:8px"><input id="vuser" value="doveson" style="max-width:160px;min-width:120px"><button id="vsync">Đồng bộ kênh Vimeo</button><input id="vtoken" type="password" placeholder="Vimeo token (chỉ lưu trên máy này)"><button id="vsave">Lưu token</button></div>
+    <div id="videos" style="margin-top:12px"></div>
+    <h3 style="margin-top:16px">Đã đăng</h3><div id="vpub" class="muted"></div>
+  </section>
+  <section><h2>5. Lịch sử &amp; hoàn tác</h2><div class="hist" id="hist" class="muted"></div><p><button class="danger" id="rb">Hoàn tác lần đăng gần nhất</button> <span class="muted">Dùng git revert, không xóa lịch sử, có thể đảo ngược.</span></p></section>
+</main>
+<div id="toast"></div>
+<script>
+const T = new URLSearchParams(location.search).get('t') || '';
+let S = null, fetched = [];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = (m, bad) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; t.style.background = bad ? '#d98a7a' : '#F3F0E9'; clearTimeout(toast.k); toast.k = setTimeout(() => t.style.display = 'none', bad ? 7000 : 3500); };
+async function api(path, body) {
+  const r = await fetch('/api/' + path, { method: body ? 'POST' : 'GET', headers: { 'X-Token': T, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+const run = async (fn) => { try { return await fn(); } catch (e) { toast(e.message, true); } };
+const img = (id, size = 420) => `/api/thumb?id=${id}&size=${size}&t=${T}`;
+
+async function load() {
+  S = await api('state');
+  const c = S.counts;
+  $('#stats').innerHTML = [['Project', c.projects], ['Ảnh', c.photos], ['Video', c.videos], ['Draft', c.draft], ['Chờ duyệt', c.pending], ['Đã đăng', c.published], ['Cần kiểm tra', c.review]].map(([k, v]) => `<span><b>${v}</b>${k}</span>`).join('');
+  if (S.scan) { $('#scanInfo').innerHTML = `Lần quét gần nhất: ${esc(S.scan.folder)} (${new Date(S.scan.scannedAt).toLocaleString('vi-VN')}). ${Object.keys(S.files).length} ảnh, ${Object.values(S.files).filter((f) => f.flags.length).length} ảnh trùng/giống. ${S.scan.unsupported ? S.scan.unsupported + ' file (HEIC/RAW/PSD) chưa hỗ trợ, hãy xuất JPG. ' : ''}${S.scan.failed.length ? '<span class="warn">' + S.scan.failed.length + ' file lỗi.</span>' : ''}`; if (!$('#folder').value) $('#folder').value = S.scan.folder; }
+  renderGroups(); renderDrafts(); renderVideos();
+  $('#hist').innerHTML = S.history.length ? S.history.map((h) => `<div>${new Date(h.ts).toLocaleString('vi-VN')} — ${esc(h.kind)}: <b>${esc(h.title)}</b> ${h.pushed ? '<span class="ok">đã push</span>' : '<span class="warn">chưa push</span>'} ${h.rolledBack ? '(đã hoàn tác)' : ''}</div>`).join('') : '<span class="muted">Chưa đăng gì qua admin.</span>';
+}
+
+function renderGroups() {
+  if (!S.scan) return;
+  $('#groups').innerHTML = S.scan.groups.map((g) => {
+    const ids = g.ids.filter((id) => !S.files[id].flags.length).slice(0, 8);
+    const has = S.drafts.projects.some((p) => p.groupKey === g.key);
+    return `<div class="card"><h3>${esc(g.key)} <span class="muted">· ${g.count} ảnh${g.dupCount ? `, <span class="warn">${g.dupCount} trùng</span>` : ''}</span></h3>
+      <div class="strip">${ids.map((id) => `<img loading="lazy" src="${img(id, 200)}">`).join('')}</div>
+      <button data-propose="${esc(g.key)}" class="primary" ${has ? 'disabled' : ''}>${has ? 'Đã có bản nháp' : 'Tạo bản nháp project'}</button>
+      <a href="/api/sheet?key=${encodeURIComponent(g.key)}&t=${T}" target="_blank"><button>Ảnh tổng hợp (gửi cho Claude đặt tên)</button></a></div>`;
+  }).join('') || '<span class="muted">Không tìm thấy ảnh.</span>';
+}
+
+const flagTag = (f) => f.map((x) => `<span class="tag dup">${x.type === 'exact' ? 'trùng y hệt' : x.type === 'near' ? 'gần giống' : 'đã có trên web'}</span>`).join('');
+
+function renderDrafts() {
+  const cats = S.categories.photo;
+  $('#drafts').innerHTML = S.drafts.projects.map((p) => {
+    const g = (S.scan && S.scan.groups.find((x) => x.key === p.groupKey)) || { ids: [] };
+    const extra = g.ids.filter((id) => !p.photos.includes(id));
+    const rev = p.needsReview || [];
+    return `<div class="card" data-id="${esc(p.id)}">
+      <h3>${esc(p.title || 'NEEDS REVIEW')} <span class="tag">${p.status === 'pending' ? 'chờ duyệt' : 'draft'}</span>${rev.map((r) => `<span class="tag rev">cần kiểm tra: ${r}</span>`).join('')}</h3>
+      <div class="grid g2">
+        <div><label>Tên project (English Editorial)</label><input data-f="title" value="${esc(p.title)}" placeholder="vd: Vietnamese Heritage"></div>
+        <div><label>Danh mục</label><input data-f="category" list="cats" value="${esc(p.category)}"></div>
+        <div><label>Client (chỉ điền khi chắc chắn)</label><input data-f="client" value="${esc(p.client)}"></div>
+        <div><label>Năm</label><input data-f="year" value="${esc(p.year)}"></div>
+        <div><label>Địa điểm</label><input data-f="location" value="${esc(p.location)}"></div>
+        <div><label>Nổi bật</label><select data-f="featured"><option value="false">Không</option><option value="true" ${p.featured ? 'selected' : ''}>Có</option></select></div>
+      </div>
+      <label>Mô tả</label><textarea data-f="description">${esc(p.description)}</textarea>
+      <div class="photos">${p.photos.map((id, i) => { const f = S.files[id]; const m = (p.meta || {})[id] || {}; return `<div class="ph ${id === p.cover ? 'cover' : ''}" data-pid="${id}"><img loading="lazy" src="${img(id)}"><div>${i + 1}. ${id === p.cover ? '<b style="color:var(--accent)">BÌA</b> ' : ''}${esc(f ? f.name : id)}</div>${f ? flagTag(f.flags) : ''}
+        <div class="bar"><button data-act="up">↑</button><button data-act="down">↓</button><button data-act="cover">Bìa</button><button data-act="out" class="danger">Loại</button></div><input data-alt="${id}" placeholder="Alt text mô tả ảnh" value="${esc(m.alt || '')}"></div>`; }).join('')}</div>
+      ${extra.length ? `<p class="muted">Ảnh của nhóm đang loại (bấm để thêm lại): ${extra.map((id) => `<a href="#" data-add="${id}">${esc(S.files[id].name)}</a>${S.files[id].flags.length ? ' <span class="warn">(trùng)</span>' : ''}`).join(' · ')}</p>` : ''}
+      <div class="row" style="margin-top:10px"><button data-act="save">Lưu nháp</button><button data-act="preview">Tạo xem trước</button><button data-act="pending" ${p.stagedOk ? '' : 'disabled'}>Gửi duyệt</button><button class="primary" data-act="publish" ${p.status === 'pending' && p.stagedOk ? '' : 'disabled'}>Duyệt &amp; đăng lên website</button><button class="danger" data-act="del">Xóa nháp</button></div>
+      <p class="muted" data-rep>${p.report ? `Đã tối ưu ${p.report.files} ảnh: ${p.report.beforeKB} KB → ${p.report.afterKB} KB (giảm ${p.report.savedPct}%). ${p.stagedOk ? '<a target="_blank" href="/preview/#project/' + esc(p.id) + '">Mở xem trước</a>' : '<span class="warn">Đã sửa sau lần xem trước, hãy tạo lại.</span>'}` : 'Chưa tạo xem trước. Cần xem trước rồi mới gửi duyệt và đăng.'}</p>
+    </div>`;
+  }).join('') || '<span class="muted">Chưa có bản nháp. Quét thư mục rồi bấm "Tạo bản nháp project".</span>';
+  if (!$('#cats')) { const dl = document.createElement('datalist'); dl.id = 'cats'; dl.innerHTML = cats.map((c) => `<option>${esc(c)}`).join(''); document.body.appendChild(dl); }
+}
+
+function collect(card) {
+  const p = JSON.parse(JSON.stringify(S.drafts.projects.find((x) => x.id === card.dataset.id)));
+  card.querySelectorAll('[data-f]').forEach((el) => { p[el.dataset.f] = el.dataset.f === 'featured' ? el.value === 'true' : el.value.trim(); });
+  p.meta = p.meta || {};
+  card.querySelectorAll('[data-alt]').forEach((el) => { p.meta[el.dataset.alt] = { ...(p.meta[el.dataset.alt] || {}), alt: el.value.trim() }; });
+  return p;
+}
+async function save(card, patch) { const p = { ...collect(card), ...patch }; await api('project/save', { project: p }); await load(); }
+
+document.addEventListener('click', (e) => run(async () => {
+  const t = e.target;
+  if (t.dataset.propose) { await api('project/propose', { key: t.dataset.propose }); toast('Đã tạo bản nháp. Chưa có gì lên website.'); return load(); }
+  if (t.dataset.add) { e.preventDefault(); const card = t.closest('.card'); const p = collect(card); p.photos.push(t.dataset.add); return save(card, { photos: p.photos }); }
+  const act = t.dataset.act; if (!act) return;
+  const card = t.closest('.card');
+  if (card && card.dataset.id) {
+    const p = collect(card), pid = t.closest('.ph') && t.closest('.ph').dataset.pid;
+    if (act === 'up' || act === 'down') { const i = p.photos.indexOf(pid), j = i + (act === 'up' ? -1 : 1); if (j < 0 || j >= p.photos.length) return; [p.photos[i], p.photos[j]] = [p.photos[j], p.photos[i]]; return save(card, { photos: p.photos }); }
+    if (act === 'cover') return save(card, { cover: pid });
+    if (act === 'out') { if (p.photos.length < 2) throw new Error('Project cần ít nhất 1 ảnh.'); const photos = p.photos.filter((x) => x !== pid); return save(card, { photos, cover: p.cover === pid ? photos[0] : p.cover }); }
+    if (act === 'save') { await save(card, {}); return toast('Đã lưu nháp.'); }
+    if (act === 'del') { if (!confirm('Xóa bản nháp này? (Ảnh gốc không bị xóa)')) return; await api('project/delete', { id: p.id }); return load(); }
+    if (act === 'preview') {
+      await save(card, {}); toast('Đang tối ưu ảnh…');
+      const r = await api('project/preview', { id: p.id }); await load(); toast(`Xong: ${r.report.beforeKB} KB → ${r.report.afterKB} KB`);
+      return window.open(r.url, '_blank');
+    }
+    if (act === 'pending') { await save(card, { status: 'pending' }); return toast('Đã chuyển sang Chờ duyệt.'); }
+    if (act === 'publish') {
+      if (!confirm(`DUYỆT & ĐĂNG "${p.title}"?\n\nSẽ thêm ${p.report.files * 2} file ảnh, cập nhật data/projects.js, tạo trang riêng và đẩy lên GitHub. Bản backup được tạo trước. Có thể hoàn tác.`)) return;
+      toast('Đang đăng…'); const r = await api('project/publish', { id: p.id, confirm: true }); await load();
+      return toast(r.git.pushed ? 'Đã đăng. Website cập nhật sau 1-2 phút.' : (r.git.note || 'Đã commit.'), !r.git.pushed);
+    }
+  }
+}));
+
+$('#scanBtn').onclick = () => run(async () => {
+  const f = $('#folder').value.trim(); if (!f) throw new Error('Nhập đường dẫn thư mục.');
+  $('#scanBtn').disabled = true; const iv = setInterval(async () => { try { const p = await api('progress'); $('#scanInfo').textContent = `${p.phase}… ${p.done}/${p.total}`; } catch {} }, 700);
+  try { const r = await api('scan', { folder: f }); toast(`Đã quét ${r.files} ảnh, ${r.groups} nhóm.`); } finally { clearInterval(iv); $('#scanBtn').disabled = false; }
+  await load();
+});
+
+/* ---- video ---- */
+const vcats = () => S.categories.video;
+function renderVideos() {
+  $('#videos').innerHTML = fetched.map((v, i) => `<div class="card" data-i="${i}"><div class="row"><div style="flex:1;min-width:240px"><h3>${esc(v.title)}</h3><div class="muted">${esc(v.url)} · ${Math.floor(v.duration / 60)}:${String(v.duration % 60).padStart(2, '0')} · ${v.orientation} ${v.embeddable ? '' : '<span class="warn">· ' + esc(v.embedNote || 'không cho nhúng') + '</span>'}</div></div>
+    <select data-vc style="width:200px"><option value="">Danh mục…</option>${vcats().map((c) => `<option>${esc(c)}</option>`).join('')}</select>
+    <button class="primary" data-vpub ${S.videosPublished.some((x) => x.vimeoId === v.vimeoId) ? 'disabled' : ''}>${S.videosPublished.some((x) => x.vimeoId === v.vimeoId) ? 'Đã có trên web' : 'Duyệt & đăng'}</button></div></div>`).join('');
+  $('#vpub').innerHTML = S.videosPublished.length ? S.videosPublished.map((v) => `<div>${esc(v.title)} <span class="tag">${esc(v.category)}</span></div>`).join('') : 'Chưa có video.';
+}
+$('#vget').onclick = () => run(async () => { const v = await api('vimeo/oembed', { url: $('#vurl').value }); fetched = [v, ...fetched.filter((x) => x.vimeoId !== v.vimeoId)]; renderVideos(); });
+$('#vsave').onclick = () => run(async () => { await api('vimeo/token', { token: $('#vtoken').value }); $('#vtoken').value = ''; toast('Đã lưu token trên máy này.'); await load(); });
+$('#vsync').onclick = () => run(async () => { toast('Đang đồng bộ…'); fetched = await api('vimeo/sync', { user: $('#vuser').value }); renderVideos(); toast(fetched.length + ' video.'); });
+$('#videos').onclick = (e) => run(async () => {
+  if (!e.target.hasAttribute('data-vpub')) return;
+  const card = e.target.closest('.card'), v = { ...fetched[+card.dataset.i], category: card.querySelector('[data-vc]').value };
+  if (!v.category) throw new Error('Chọn danh mục cho video.');
+  if (!confirm(`DUYỆT & ĐĂNG video "${v.title}"?`)) return;
+  const r = await api('video/publish', { video: v, confirm: true }); await load(); toast(r.git.pushed ? 'Đã đăng video.' : (r.git.note || 'Đã commit.'), !r.git.pushed);
+});
+$('#rb').onclick = () => run(async () => { if (!confirm('Hoàn tác lần đăng gần nhất?')) return; const r = await api('rollback', {}); toast('Đã hoàn tác: ' + r.reverted); await load(); });
+
+run(load);
+</script>
+</body>
+</html>
