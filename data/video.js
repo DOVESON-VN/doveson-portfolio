@@ -93,5 +93,15 @@ DOVESON.videos = [
     "duration": 30,
     "vimeoId": "867093644",
     "status": "published"
+  },
+  {
+    "title": "MIRK",
+    "category": "Reels & Social Media",
+    "url": "https://vimeo.com/837836273",
+    "thumb": "assets/video/837836273.webp",
+    "orientation": "portrait",
+    "duration": 37,
+    "vimeoId": "837836273",
+    "status": "published"
   }
 ];
