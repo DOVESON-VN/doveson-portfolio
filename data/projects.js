@@ -128,5 +128,29 @@ DOVESON.projects = [
         "alt": "A model in a crimson top stands in profile in a temple courtyard with a lantern behind her"
       }
     ]
+  },
+  {
+    "id": "banquet-in-red",
+    "title": "Banquet in Red",
+    "client": "",
+    "category": "Food & Beverage",
+    "year": "2026",
+    "location": "",
+    "description": "A table of fine dishes styled against deep red: colour, texture and light arranged like a still life.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/banquet-in-red/01.webp",
+    "thumb": "assets/photo/banquet-in-red/01-t.webp",
+    "w": 1597,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "assets/photo/banquet-in-red/02.webp",
+        "thumb": "assets/photo/banquet-in-red/02-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A colourful sashimi bowl, soups and small plates arranged on a red table"
+      }
+    ]
   }
 ];
