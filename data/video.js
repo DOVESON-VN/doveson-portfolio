@@ -43,5 +43,15 @@ DOVESON.videos = [
     "duration": 93,
     "vimeoId": "872989545",
     "status": "published"
+  },
+  {
+    "title": "Bản Coffee",
+    "category": "Brand Film",
+    "url": "https://vimeo.com/832646185",
+    "thumb": "assets/video/832646185.webp",
+    "orientation": "landscape",
+    "duration": 91,
+    "vimeoId": "832646185",
+    "status": "published"
   }
 ];
