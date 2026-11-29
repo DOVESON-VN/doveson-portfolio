@@ -34,4 +34,14 @@ DOVESON.videoCategories = [
   { title: "Tên video", category: "Brand Film", url: "https://vimeo.com/123456789", thumb: "", orientation: "landscape" },
    Video Vimeo ở chế độ Unlisted: dán đủ link có mã, ví dụ https://vimeo.com/123456789/abcdef1234 */
 DOVESON.videos = [
+  {
+    "title": "Peacock Presidential Suite",
+    "category": "Commercial",
+    "url": "https://vimeo.com/872989545",
+    "thumb": "assets/video/872989545.webp",
+    "orientation": "landscape",
+    "duration": 93,
+    "vimeoId": "872989545",
+    "status": "published"
+  }
 ];
