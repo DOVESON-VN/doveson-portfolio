@@ -356,5 +356,50 @@ DOVESON.projects = [
         "caption": "Tiệc sinh nhật bên sông dưới ánh đèn cầu"
       }
     ]
+  },
+  {
+    "id": "faces-on-the-label",
+    "title": "Faces on the Label",
+    "client": "",
+    "category": "Commercial",
+    "year": "2026",
+    "location": "",
+    "description": "A limited-edition kombucha that puts the faces behind it on the label: formal portraits against a blue backdrop, carried through the bottle design and shot as a product story.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/faces-on-the-label/01.webp",
+    "thumb": "assets/photo/faces-on-the-label/01-t.webp",
+    "w": 1820,
+    "h": 2276,
+    "gallery": [
+      {
+        "src": "assets/photo/faces-on-the-label/02.webp",
+        "thumb": "assets/photo/faces-on-the-label/02-t.webp",
+        "w": 1611,
+        "h": 2000,
+        "alt": "Kombucha bottles with portrait labels nested in ice inside a red, white and blue striped crate"
+      },
+      {
+        "src": "assets/photo/faces-on-the-label/03.webp",
+        "thumb": "assets/photo/faces-on-the-label/03-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Kombucha limited edition label design with two formal portraits against blue, on a striped red and blue background"
+      },
+      {
+        "src": "assets/photo/faces-on-the-label/04.webp",
+        "thumb": "assets/photo/faces-on-the-label/04-t.webp",
+        "w": 1334,
+        "h": 2000,
+        "alt": "Formal portrait of a man in tinted glasses, white shirt and red neckerchief against a bright blue backdrop"
+      },
+      {
+        "src": "assets/photo/faces-on-the-label/05.webp",
+        "thumb": "assets/photo/faces-on-the-label/05-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "Formal portrait of a young man in glasses, white shirt and red neckerchief against a bright blue backdrop"
+      }
+    ]
   }
 ];
