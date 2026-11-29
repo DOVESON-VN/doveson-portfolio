@@ -38,12 +38,14 @@
 
   /* Nguồn dữ liệu trung tâm là data/projects.js. Mỗi project tự thành một ô album trong PHOTO,
      và video khai báo trong project tự vào mục VIDEO. Không cần khai báo lặp ở photo.js / video.js. */
+  var projectTiles = [];
   projects.forEach(function (p) {
     if (p.cover && p.tile !== false && !photos.some(function (ph) { return ph.project === p.id && ph.album; })) {
-      photos.unshift({ src: p.cover, thumb: p.thumb || '', w: p.w, h: p.h, title: p.title, category: p.category, alt: p.title + (p.category ? ' - ' + p.category : ''), project: p.id, album: true });
+      projectTiles.push({ src: p.cover, thumb: p.thumb || '', w: p.w, h: p.h, title: p.title, category: p.category, alt: p.title + (p.category ? ' - ' + p.category : ''), project: p.id, album: true });
     }
     (p.videos || []).forEach(function (v) { if (v && !v.hidden && v.url) videos.push(Object.assign({ project: p.id }, v)); });
   });
+  photos = projectTiles.concat(photos); /* giữ đúng thứ tự project trong data/projects.js */
 
   function clientName(ref) {
     if (!ref) return '';
