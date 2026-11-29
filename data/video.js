@@ -103,5 +103,15 @@ DOVESON.videos = [
     "duration": 37,
     "vimeoId": "837836273",
     "status": "published"
+  },
+  {
+    "title": "CICI",
+    "category": "Reels & Social Media",
+    "url": "https://vimeo.com/825368074",
+    "thumb": "assets/video/825368074.webp",
+    "orientation": "portrait",
+    "duration": 21,
+    "vimeoId": "825368074",
+    "status": "published"
   }
 ];
