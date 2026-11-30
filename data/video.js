@@ -35,6 +35,16 @@ DOVESON.videoCategories = [
    Video Vimeo ở chế độ Unlisted: dán đủ link có mã, ví dụ https://vimeo.com/123456789/abcdef1234 */
 DOVESON.videos = [
   {
+    "title": "Porsche 911",
+    "category": "Commercial",
+    "url": "https://vimeo.com/871816352",
+    "thumb": "assets/video/871816352.webp",
+    "orientation": "landscape",
+    "duration": 53,
+    "vimeoId": "871816352",
+    "status": "published"
+  },
+  {
     "title": "Peacock Presidential Suite",
     "category": "Commercial",
     "url": "https://vimeo.com/872989545",
@@ -55,6 +65,26 @@ DOVESON.videos = [
     "status": "published"
   },
   {
+    "title": "Hoàng Yến Group, Trung Thu Sum Vầy",
+    "category": "Commercial",
+    "url": "https://vimeo.com/856480754",
+    "thumb": "assets/video/856480754.webp",
+    "orientation": "landscape",
+    "duration": 30,
+    "vimeoId": "856480754",
+    "status": "published"
+  },
+  {
+    "title": "LEGACY 66, The Interview",
+    "category": "Brand Film",
+    "url": "https://vimeo.com/1251170716",
+    "thumb": "assets/video/1251170716.webp",
+    "orientation": "landscape",
+    "duration": 178,
+    "vimeoId": "1251170716",
+    "status": "published"
+  },
+  {
     "title": "Trên Tầng Thượng",
     "category": "Food Film",
     "url": "https://vimeo.com/832642229",
@@ -72,6 +102,16 @@ DOVESON.videos = [
     "orientation": "landscape",
     "duration": 41,
     "vimeoId": "833593867",
+    "status": "published"
+  },
+  {
+    "title": "The Ruong Resort Ho Tram",
+    "category": "Lifestyle",
+    "url": "https://vimeo.com/831941977",
+    "thumb": "assets/video/831941977.webp",
+    "orientation": "portrait",
+    "duration": 88,
+    "vimeoId": "831941977",
     "status": "published"
   },
   {
@@ -122,46 +162,6 @@ DOVESON.videos = [
     "orientation": "portrait",
     "duration": 29,
     "vimeoId": "783129400",
-    "status": "published"
-  },
-  {
-    "title": "Porsche 911",
-    "category": "Commercial",
-    "url": "https://vimeo.com/871816352",
-    "thumb": "assets/video/871816352.webp",
-    "orientation": "landscape",
-    "duration": 53,
-    "vimeoId": "871816352",
-    "status": "published"
-  },
-  {
-    "title": "Hoàng Yến Group, Trung Thu Sum Vầy",
-    "category": "Commercial",
-    "url": "https://vimeo.com/856480754",
-    "thumb": "assets/video/856480754.webp",
-    "orientation": "landscape",
-    "duration": 30,
-    "vimeoId": "856480754",
-    "status": "published"
-  },
-  {
-    "title": "The Ruong Resort Ho Tram",
-    "category": "Lifestyle",
-    "url": "https://vimeo.com/831941977",
-    "thumb": "assets/video/831941977.webp",
-    "orientation": "portrait",
-    "duration": 88,
-    "vimeoId": "831941977",
-    "status": "published"
-  },
-  {
-    "title": "LEGACY 66, The Interview",
-    "category": "Brand Film",
-    "url": "https://vimeo.com/1251170716",
-    "thumb": "assets/video/1251170716.webp",
-    "orientation": "landscape",
-    "duration": 178,
-    "vimeoId": "1251170716",
     "status": "published"
   }
 ];
