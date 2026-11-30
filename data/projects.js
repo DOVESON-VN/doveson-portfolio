@@ -401,5 +401,64 @@ DOVESON.projects = [
         "alt": "Formal portrait of a young man in glasses, white shirt and red neckerchief against a bright blue backdrop"
       }
     ]
+  },
+  {
+    "id": "the-tasting-menu",
+    "title": "The Tasting Menu",
+    "client": "",
+    "category": "Food & Beverage",
+    "year": "2026",
+    "location": "",
+    "description": "Plated dishes against a warm clay backdrop, with menu layouts built around the photography.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/the-tasting-menu/01.webp",
+    "thumb": "assets/photo/the-tasting-menu/01-t.webp",
+    "w": 1920,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "assets/photo/the-tasting-menu/02.webp",
+        "thumb": "assets/photo/the-tasting-menu/02-t.webp",
+        "w": 1413,
+        "h": 2000,
+        "alt": "A fork lifts spaghetti from a bowl of pasta with lobster against a warm clay backdrop"
+      },
+      {
+        "src": "assets/photo/the-tasting-menu/03.webp",
+        "thumb": "assets/photo/the-tasting-menu/03-t.webp",
+        "w": 1055,
+        "h": 1491,
+        "alt": "A hand with a fork cuts into a steak on a white plate set on stone, a lotus bud and leaves beside it"
+      },
+      {
+        "src": "assets/photo/the-tasting-menu/04.webp",
+        "thumb": "assets/photo/the-tasting-menu/04-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Menu layout for a business lunch set, plated dishes on a dark background"
+      },
+      {
+        "src": "assets/photo/the-tasting-menu/05.webp",
+        "thumb": "assets/photo/the-tasting-menu/05-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Menu layout for a grill combo, a table of dishes over a painted mountain landscape"
+      },
+      {
+        "src": "assets/photo/the-tasting-menu/06.webp",
+        "thumb": "assets/photo/the-tasting-menu/06-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Menu layout for a set menu, plated dishes on stone against a pale sky"
+      },
+      {
+        "src": "assets/photo/the-tasting-menu/07.webp",
+        "thumb": "assets/photo/the-tasting-menu/07-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Table card for a signature mocktail: two glasses on moss and bark against a warm backdrop"
+      }
+    ]
   }
 ];
