@@ -460,5 +460,50 @@ DOVESON.projects = [
         "alt": "Table card for a signature mocktail: two glasses on moss and bark against a warm backdrop"
       }
     ]
+  },
+  {
+    "id": "tables-with-a-view",
+    "title": "Tables with a View",
+    "client": "",
+    "category": "Architecture & Interior",
+    "year": "2026",
+    "location": "",
+    "description": "A dining room set for the evening: warm wood, red leather seating and a wall of windows opening onto the skyline.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/tables-with-a-view/01.webp",
+    "thumb": "assets/photo/tables-with-a-view/01-t.webp",
+    "w": 1920,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "assets/photo/tables-with-a-view/02.webp",
+        "thumb": "assets/photo/tables-with-a-view/02-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Dining tables with warm leather seating and glasses facing tall windows onto the skyline"
+      },
+      {
+        "src": "assets/photo/tables-with-a-view/03.webp",
+        "thumb": "assets/photo/tables-with-a-view/03-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A glass candle holder and white flowers in the foreground of a long dining table, windows and greenery behind"
+      },
+      {
+        "src": "assets/photo/tables-with-a-view/04.webp",
+        "thumb": "assets/photo/tables-with-a-view/04-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A table set with glasses and a small vase, red cushioned seating and a window with orange flowers"
+      },
+      {
+        "src": "assets/photo/tables-with-a-view/05.webp",
+        "thumb": "assets/photo/tables-with-a-view/05-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A staff member in a light blouse arranges white flowers on a dining table"
+      }
+    ]
   }
 ];
