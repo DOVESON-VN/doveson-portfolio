@@ -7,6 +7,14 @@ import { STATE, ensure, kb } from './util.mjs';
    Giữ tỷ lệ gốc, không crop, không ghi đè ảnh gốc. File tối ưu nằm ở admin/state/staging/ cho tới khi được duyệt. */
 export const SPEC = { cover: 2400, gallery: 2000, thumb: 800, quality: 82 };
 
+/* Cắt theo tỷ lệ CHỈ khi dự án được duyệt cắt: project.meta[id].crop = { ratio: 0.8, x: 0.5, y: 0.5 }
+   (x, y = vị trí khung cắt, 0 = sát trái/trên, 1 = sát phải/dưới). Không bao giờ cắt khi không có crop. */
+function cropBox(w, h, crop) {
+  const r = crop.ratio;
+  if (w / h > r) { const nw = Math.round(h * r); return { left: Math.round((w - nw) * (crop.x ?? 0.5)), top: 0, width: nw, height: h }; }
+  const nh = Math.round(w / r); return { left: 0, top: Math.round((h - nh) * (crop.y ?? 0.5)), width: w, height: nh };
+}
+
 export async function buildStaging(project, files) {
   const dir = path.join(STATE, 'staging', project.id);
   fs.rmSync(dir, { recursive: true, force: true });
@@ -21,17 +29,19 @@ export async function buildStaging(project, files) {
     const nn = String(i + 1).padStart(2, '0');
     const long = i === 0 ? SPEC.cover : SPEC.gallery;
     const full = path.join(dir, nn + '.webp');
-    const info = await sharp(src.path, { failOn: 'none' }).rotate()
+    const meta = (project.meta && project.meta[id]) || {};
+    const box = meta.crop ? cropBox(src.w, src.h, meta.crop) : null;
+    const base = () => { const p = sharp(src.path, { failOn: 'none' }).rotate(); return box ? p.extract(box) : p; };
+    const info = await base()
       .resize({ width: long, height: long, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: SPEC.quality }).toFile(full);
     const th = path.join(dir, nn + '-t.webp');
-    await sharp(src.path, { failOn: 'none' }).rotate()
+    await base()
       .resize({ width: SPEC.thumb, height: SPEC.thumb, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: SPEC.quality }).toFile(th);
-    const meta = (project.meta && project.meta[id]) || {};
     items.push({
       id, name: src.name, file: nn + '.webp', thumb: nn + '-t.webp', w: info.width, h: info.height,
-      alt: meta.alt || '', caption: meta.caption || '', bytesBefore: src.bytes, bytesAfter: info.size,
+      alt: meta.alt || '', caption: meta.caption || '', cropped: !!box, bytesBefore: src.bytes, bytesAfter: info.size,
     });
     before += src.bytes; after += info.size;
   }
