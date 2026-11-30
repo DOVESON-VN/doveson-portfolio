@@ -129,9 +129,13 @@
     $('#stack').innerHTML = slots.map(function (list, i) {
       var speed = [0.025, -0.02, 0.04][i];
       return '<div class="fig fig-' + cls[i] + '" data-speed="' + speed + '"><div class="rise"><div class="frame">' + list.map(function (im, k) {
-        return '<img src="' + esc(url(im.src)) + '" alt="' + esc(k === 0 ? (im.alt || '') : '') + '"' + (k === 0 ? ' class="on" fetchpriority="high"' : ' aria-hidden="true" loading="lazy"') + ' decoding="async">';
+        return '<img src="' + esc(url(im.src)) + '" alt="' + esc(k === 0 ? (im.alt || '') : '') + '"' + (k === 0 ? ' fetchpriority="high"' : ' aria-hidden="true" loading="lazy"') + ' decoding="async">';
       }).join('') + '</div></div></div>';
     }).join('');
+    /* ảnh đầu tiên của mỗi ô hiện sau khi trang vẽ xong để hiệu ứng zoom chậm chạy từ đầu */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { $$('#stack .frame').forEach(function (fr) { if (fr.firstElementChild) fr.firstElementChild.classList.add('on'); }); });
+    });
     $$('#stack img').forEach(function (img) { img.addEventListener('error', function () { warn('Không tìm thấy ảnh hero:', img.getAttribute('src')); img.remove(); }); });
     /* xoay ảnh nhẹ nhàng; tắt khi người dùng chọn giảm chuyển động hoặc khi tab đang ẩn */
     if (!reduced) {
