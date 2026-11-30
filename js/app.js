@@ -122,14 +122,34 @@
     if (b.subtitle) { $('#hero-sub').textContent = b.subtitle; $('#menu-sub').textContent = b.subtitle; }
     if (P.intro) $('#hero-intro').textContent = P.intro;
 
-    var imgs = (P.heroImages || []).filter(function (i) { return i && i.src; }).slice(0, 3);
+    /* heroImages: mỗi phần tử là một ô; ô có thể là 1 ảnh hoặc một danh sách ảnh sẽ tự xoay */
+    var slots = (P.heroImages || []).map(function (s) { return (Array.isArray(s) ? s : [s]).filter(function (i) { return i && i.src; }); })
+      .filter(function (s) { return s.length; }).slice(0, 3);
     var cls = ['a', 'b', 'c'];
-    $('#stack').innerHTML = imgs.map(function (im, i) {
+    $('#stack').innerHTML = slots.map(function (list, i) {
       var speed = [0.025, -0.02, 0.04][i];
-      return '<div class="fig fig-' + cls[i] + '" data-speed="' + speed + '"><div class="rise"><img src="' + esc(url(im.src)) + '" alt="' + esc(im.alt || '') + '"' +
-        (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div></div>';
+      return '<div class="fig fig-' + cls[i] + '" data-speed="' + speed + '"><div class="rise"><div class="frame">' + list.map(function (im, k) {
+        return '<img src="' + esc(url(im.src)) + '" alt="' + esc(k === 0 ? (im.alt || '') : '') + '"' + (k === 0 ? ' class="on" fetchpriority="high"' : ' aria-hidden="true" loading="lazy"') + ' decoding="async">';
+      }).join('') + '</div></div></div>';
     }).join('');
-    $$('#stack img').forEach(function (img) { img.addEventListener('error', function () { warn('Không tìm thấy ảnh hero:', img.getAttribute('src')); img.closest('.fig').style.display = 'none'; }); });
+    $$('#stack img').forEach(function (img) { img.addEventListener('error', function () { warn('Không tìm thấy ảnh hero:', img.getAttribute('src')); img.remove(); }); });
+    /* xoay ảnh nhẹ nhàng; tắt khi người dùng chọn giảm chuyển động hoặc khi tab đang ẩn */
+    if (!reduced) {
+      $$('#stack .frame').forEach(function (fr, i) {
+        if (fr.children.length < 2) return;
+        var n = 0;
+        setTimeout(function () {
+          setInterval(function () {
+            if (doc.hidden) return;
+            var imgs = fr.children; if (imgs.length < 2) return;
+            imgs[n % imgs.length].classList.remove('on');
+            n++;
+            var nx = imgs[n % imgs.length];
+            nx.removeAttribute('loading'); nx.classList.add('on');
+          }, 5500);
+        }, 2200 + i * 1800);
+      });
+    }
 
     $('#copy').textContent = P.copyright || ('© ' + new Date().getFullYear() + ' ' + name + '. All rights reserved.');
   }
