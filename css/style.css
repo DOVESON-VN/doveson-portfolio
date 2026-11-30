@@ -91,20 +91,12 @@ h2 em,.contact h2 em{font-style:italic;color:var(--accent)}
 .stack{grid-area:stack;position:relative;padding:0 0 11% 6%}
 .fig{position:absolute;will-change:transform}
 .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#171717;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1) translate3d(0,0,0);transition:opacity 1.3s ease,transform 9s cubic-bezier(.22,.6,.2,1);will-change:transform,opacity}
-.frame img.on{opacity:1;transform:scale(var(--ks,1.08)) translate3d(var(--kx,0),var(--ky,0),0)}
-/* hướng di chuyển chậm (kiểu Ken Burns) khác nhau cho từng ô */
-.fig-a .frame{--kx:-1.4%;--ky:.9%;--ks:1.08}
-.fig-b .frame{--kx:1.4%;--ky:-.9%;--ks:1.09}
-.fig-c .frame{--kx:0;--ky:-1.6%;--ks:1.11}
-/* lộ ảnh như kéo rèm, rồi khung nhẹ nhàng nổi lên xuống */
-@keyframes reveal{from{clip-path:inset(-8px -8px 100% -8px)}to{clip-path:inset(-8px)}}
-@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-8px,0)}}
-.js .frame{clip-path:inset(-8px -8px 100% -8px)}
-.js .loaded .fig-a .frame{animation:reveal 1.5s cubic-bezier(.77,0,.18,1) .2s forwards,drift 7s ease-in-out 1.7s infinite alternate}
-.js .loaded .fig-b .frame{animation:reveal 1.5s cubic-bezier(.77,0,.18,1) .5s forwards,drift 8.5s ease-in-out 2s infinite alternate-reverse}
-.js .loaded .fig-c .frame{animation:reveal 1.5s cubic-bezier(.77,0,.18,1) .8s forwards,drift 6.2s ease-in-out 2.3s infinite alternate}
-@media(max-width:700px){@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-4px,0)}}}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.3s ease,transform 9s cubic-bezier(.22,.6,.2,1);will-change:transform,opacity}
+.frame img.on{opacity:1;transform:scale(var(--ks,1.08))}
+/* zoom in chậm khi mỗi ảnh hiện ra */
+.fig-a .frame{--ks:1.09}
+.fig-b .frame{--ks:1.09}
+.fig-c .frame{--ks:1.11}
 .fig-a{position:relative;width:80%;margin-left:auto}
 .fig-b{left:0;bottom:0;width:45%;z-index:2}
 .fig-c{left:-1%;top:2%;width:24%;z-index:2}
@@ -291,7 +283,6 @@ html:not(.js) .rise{opacity:1;transform:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(prefers-reduced-motion:reduce){
-  .js .frame{clip-path:none!important;animation:none!important}
   .frame img,.frame img.on{transform:none!important;transition:none!important}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
