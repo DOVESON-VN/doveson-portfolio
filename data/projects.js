@@ -309,55 +309,6 @@ DOVESON.projects = [
     "gallery": []
   },
   {
-    "id": "nights-of-celebration",
-    "title": "Nights of Celebration",
-    "client": "",
-    "category": "Lifestyle",
-    "year": "2026",
-    "location": "",
-    "description": "Evenings of toasts, music and light: celebrations by the river and around the table.",
-    "featured": false,
-    "status": "published",
-    "cover": "assets/photo/nights-of-celebration/01.webp",
-    "thumb": "assets/photo/nights-of-celebration/01-t.webp",
-    "w": 1200,
-    "h": 1500,
-    "gallery": [
-      {
-        "src": "assets/photo/nights-of-celebration/02.webp",
-        "thumb": "assets/photo/nights-of-celebration/02-t.webp",
-        "w": 1536,
-        "h": 1024,
-        "alt": "A crowd in bright ao dai dances and cheers at a night festival",
-        "caption": "Đêm hội áo dài rực rỡ sắc màu"
-      },
-      {
-        "src": "assets/photo/nights-of-celebration/03.webp",
-        "thumb": "assets/photo/nights-of-celebration/03-t.webp",
-        "w": 1536,
-        "h": 1024,
-        "alt": "Guests raise glasses in a toast across a crowded dinner table",
-        "caption": "Nâng ly chúc mừng trong tiệc ấm cúng"
-      },
-      {
-        "src": "assets/photo/nights-of-celebration/04.webp",
-        "thumb": "assets/photo/nights-of-celebration/04-t.webp",
-        "w": 1536,
-        "h": 1024,
-        "alt": "A large group toasts around a long table in a restaurant with city lights beyond",
-        "caption": "Tiệc nâng ly mừng năm mới"
-      },
-      {
-        "src": "assets/photo/nights-of-celebration/05.webp",
-        "thumb": "assets/photo/nights-of-celebration/05-t.webp",
-        "w": 1200,
-        "h": 1500,
-        "alt": "Women at a riverside birthday table with a bouquet, the lit bridge glowing behind them",
-        "caption": "Tiệc sinh nhật bên sông dưới ánh đèn cầu"
-      }
-    ]
-  },
-  {
     "id": "faces-on-the-label",
     "title": "Faces on the Label",
     "client": "",

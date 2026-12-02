@@ -35,7 +35,7 @@ DOVESON.profile = {
     [
       { src: "assets/photo/heritage-in-crimson/02.webp", alt: "Người mẫu áo hoa và váy đen đứng trước bức tường đất nung giữa hai chồng ngói" },
       { src: "assets/photo/the-tasting-menu/02.webp", alt: "A fork lifts spaghetti from a bowl of pasta with lobster against a warm clay backdrop" },
-      { src: "assets/photo/nights-of-celebration/05.webp", alt: "Women at a riverside birthday table with a bouquet, the lit bridge glowing behind them" }
+      { src: "assets/photo/tables-with-a-view/05.webp", alt: "A staff member in a light blouse arranges white flowers on a dining table" }
     ],
     [
       { src: "assets/photo/du-an-2-08.webp", alt: "Cận cảnh gương mặt cô gái nghiêng đầu bên hoa sen trắng" },
