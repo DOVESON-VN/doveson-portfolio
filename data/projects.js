@@ -456,5 +456,88 @@ DOVESON.projects = [
         "alt": "A staff member in a light blouse arranges white flowers on a dining table"
       }
     ]
+  },
+  {
+    "id": "the-art-of-the-pour",
+    "title": "The Art of the Pour",
+    "client": "",
+    "category": "Food & Beverage",
+    "year": "2026",
+    "location": "",
+    "description": "A study in craft and restraint, capturing the final details of a signature cocktail—from a delicate garnish to the last mist—against the bar’s intimate, low-lit atmosphere.",
+    "status": "published",
+    "featured": false,
+    "cover": "https://lh3.googleusercontent.com/d/1APUXTh8_lEKjfO5FK5bK0lE2qR0UNavS=w2400",
+    "thumb": "https://lh3.googleusercontent.com/d/1APUXTh8_lEKjfO5FK5bK0lE2qR0UNavS=w900",
+    "w": 1600,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "https://lh3.googleusercontent.com/d/14A6ckmeo65pjEslSNt3ijqdiQCL3hAAJ=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/14A6ckmeo65pjEslSNt3ijqdiQCL3hAAJ=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A hand adds the final garnish to a foam-topped cocktail."
+      },
+      {
+        "src": "https://lh3.googleusercontent.com/d/1BzuMZ8FoGG0B5ZxQoyN_CO5zVP7zKoTy=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/1BzuMZ8FoGG0B5ZxQoyN_CO5zVP7zKoTy=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A bartender mists a finished cocktail before it is served."
+      },
+      {
+        "src": "https://lh3.googleusercontent.com/d/1gIukiaixMxiOvLMy1k99TtSPb9cgLJPb=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/1gIukiaixMxiOvLMy1k99TtSPb9cgLJPb=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A signature cocktail presented on the bar."
+      }
+    ]
+  },
+  {
+    "id": "christmas-tea-gathering",
+    "title": "A Christmas Tea Gathering",
+    "client": "",
+    "category": "Food & Beverage",
+    "year": "2026",
+    "location": "",
+    "description": "An intimate Christmas gathering shaped by warm light, festive details and shared moments around the table. Portraits, cocktails and a beautifully set tea spread bring the season’s quiet elegance into focus.",
+    "status": "published",
+    "featured": false,
+    "cover": "https://lh3.googleusercontent.com/d/1gpt2bhQjeYsegTK8rSyn2Zj_-mWlie9l=w2400",
+    "thumb": "https://lh3.googleusercontent.com/d/1gpt2bhQjeYsegTK8rSyn2Zj_-mWlie9l=w900",
+    "w": 1600,
+    "h": 2400,
+    "gallery": [
+      {
+        "src": "https://lh3.googleusercontent.com/d/1avhNFTcwfDtKcgN8whKNMhWBMZA4vR-9=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/1avhNFTcwfDtKcgN8whKNMhWBMZA4vR-9=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A guest enjoys a festive cocktail beside the Christmas table."
+      },
+      {
+        "src": "https://lh3.googleusercontent.com/d/1nBfo5B3fw54noLTa_Pub1ok10iIVXu28=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/1nBfo5B3fw54noLTa_Pub1ok10iIVXu28=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A portrait with a pink cocktail beneath the Christmas tree."
+      },
+      {
+        "src": "https://lh3.googleusercontent.com/d/1ONULOnZicNxeFK7ZOuhgFDLf38QSEH1b=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/1ONULOnZicNxeFK7ZOuhgFDLf38QSEH1b=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A guest pauses for a cocktail among the holiday decorations."
+      },
+      {
+        "src": "https://lh3.googleusercontent.com/d/1NeDofANdk6uUvIqAnZpfJ4Ys-gXj2IEm=w2400",
+        "thumb": "https://lh3.googleusercontent.com/d/1NeDofANdk6uUvIqAnZpfJ4Ys-gXj2IEm=w900",
+        "w": 1600,
+        "h": 2400,
+        "alt": "A portrait holding a cocktail beside the Christmas tree."
+      }
+    ]
   }
 ];
