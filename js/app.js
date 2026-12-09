@@ -472,6 +472,7 @@
     if (p.category) meta += '<div><dt>Category</dt><dd>' + esc(p.category) + '</dd></div>';
     if (p.year) meta += '<div><dt>Year</dt><dd>' + esc(p.year) + '</dd></div>';
     if (p.location) meta += '<div><dt>Location</dt><dd>' + esc(p.location) + '</dd></div>';
+    if (p.behance) meta += '<div><dt>Behance</dt><dd><a class="textlink" href="' + esc(p.behance) + '" target="_blank" rel="noopener noreferrer">View project &nearr;</a></dd></div>';
 
     var g = galleryItems(p);
     var vid = parseVideo(p.video);
@@ -677,10 +678,15 @@
     });
   }, 'video');
   safe(function () {
-    mountGallery({ id: 'design', items: designs, cats: D.designCategories, tile: photoTile, open: openAlbumTile });
     var be = handleLink(C.behance, 'https://www.behance.net/');
     var cta = $('#design-cta');
-    if (be && designs.length) { cta.innerHTML = '<a class="btn" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer">View more on Behance &nearr;</a>'; cta.hidden = false; }
+    if (designs.length) mountGallery({ id: 'design', items: designs, cats: D.designCategories, tile: photoTile, open: openAlbumTile });
+    else {
+      $('#design-filters').style.display = 'none';
+      $('#design-grid').innerHTML = '<p class="empty">Real Estate and F&amp;B design projects are being added.' + (be ? ' The full portfolio is on Behance.' : '') + '</p>';
+      if (!be) hideSection('design');
+    }
+    if (be) { cta.innerHTML = '<a class="btn" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer">View more on Behance &nearr;</a>'; cta.hidden = false; }
   }, 'design');
   safe(bindLightbox, 'lightbox');
   safe(bindPlayer, 'player');
