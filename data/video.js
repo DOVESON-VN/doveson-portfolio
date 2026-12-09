@@ -163,5 +163,15 @@ DOVESON.videos = [
     "duration": 29,
     "vimeoId": "783129400",
     "status": "published"
+  },
+  {
+    "title": "Christmas Afternoon Tea, Chuyện Ba Bữa Signature",
+    "category": "Food Film",
+    "url": "https://vimeo.com/1253877672",
+    "thumb": "assets/video/1253877672.webp",
+    "orientation": "portrait",
+    "duration": 27,
+    "vimeoId": "1253877672",
+    "status": "published"
   }
 ];
