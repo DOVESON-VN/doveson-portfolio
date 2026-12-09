@@ -541,101 +541,100 @@ DOVESON.projects = [
     ]
   },
   {
-    "id": "the-marina-menu",
+    "id": "marina-menu-collection",
     "title": "Marina Menu Collection",
     "client": "",
     "category": "Menu Design",
     "year": "2026",
     "location": "",
-    "description": "Menu design for a fine-dining restaurant: a watercolour shoreline cover, set menus built around photographed dishes, a grill and seafood page, and a cocktail page. Shown with mockups.",
+    "description": "Menu design for a fine-dining restaurant: a watercolour shoreline cover, set menus built around photographed dishes, a grill platter, soups, mains and a wine list. Shown with mockups.",
     "featured": false,
     "status": "published",
     "design": "F&B",
     "tile": false,
-    "cover": "assets/photo/the-marina-menu/01.webp",
-    "thumb": "assets/photo/the-marina-menu/01-t.webp",
-    "w": 2400,
-    "h": 1800,
+    "cover": "assets/photo/marina-menu-collection/01.webp",
+    "thumb": "assets/photo/marina-menu-collection/01-t.webp",
+    "w": 1536,
+    "h": 1024,
     "gallery": [
       {
-        "src": "assets/photo/the-marina-menu/02.webp",
-        "thumb": "assets/photo/the-marina-menu/02-t.webp",
-        "w": 2000,
-        "h": 1500,
-        "alt": "Mockup: an open Marina menu spread on charcoal, main courses beside the cocktail page",
+        "src": "assets/photo/marina-menu-collection/02.webp",
+        "thumb": "assets/photo/marina-menu-collection/02-t.webp",
+        "w": 1536,
+        "h": 1024,
+        "alt": "Mockup: an open menu showing the Combo Grill page beside the Set Menu Núi page",
         "caption": "Mockup"
       },
       {
-        "src": "assets/photo/the-marina-menu/03.webp",
-        "thumb": "assets/photo/the-marina-menu/03-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu cover with a watercolour shoreline and the restaurant seal"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/04.webp",
-        "thumb": "assets/photo/the-marina-menu/04-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu page on watercolour blue with plated dishes"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/05.webp",
-        "thumb": "assets/photo/the-marina-menu/05-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu page on a warm watercolour ground with plated dishes"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/06.webp",
-        "thumb": "assets/photo/the-marina-menu/06-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu page with a ring of plated dishes on watercolour"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/07.webp",
-        "thumb": "assets/photo/the-marina-menu/07-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu page with a mountain landscape and a table of dishes"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/08.webp",
-        "thumb": "assets/photo/the-marina-menu/08-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu page with plated dishes on a rock table"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/11.webp",
-        "thumb": "assets/photo/the-marina-menu/11-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Menu page with steak, lobster and crab"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/12.webp",
-        "thumb": "assets/photo/the-marina-menu/12-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Cocktail page with six illustrated drinks"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/15.webp",
-        "thumb": "assets/photo/the-marina-menu/15-t.webp",
-        "w": 2000,
-        "h": 1500,
-        "alt": "Mockup: the Set Menu cover tilted in three dimensions on a clay-brown surface",
+        "src": "assets/photo/marina-menu-collection/03.webp",
+        "thumb": "assets/photo/marina-menu-collection/03-t.webp",
+        "w": 1536,
+        "h": 1024,
+        "alt": "Mockup: an open menu showing the Set Menu Đổi Mới page beside a page of main dishes",
         "caption": "Mockup"
       },
       {
-        "src": "assets/photo/the-marina-menu/16.webp",
-        "thumb": "assets/photo/the-marina-menu/16-t.webp",
-        "w": 2000,
-        "h": 1500,
-        "alt": "Mockup: two set menu pages, a photographic page and a typographic page, on a blue-grey surface",
-        "caption": "Mockup"
+        "src": "assets/photo/marina-menu-collection/04.webp",
+        "thumb": "assets/photo/marina-menu-collection/04-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Set Menu Đổi Mới page: plated dishes on stone with blossom branches"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/05.webp",
+        "thumb": "assets/photo/marina-menu-collection/05-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Set Menu Đất page: six plated dishes on a blush watercolour ground"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/06.webp",
+        "thumb": "assets/photo/marina-menu-collection/06-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Set Menu Nước page: six plated dishes on blue watercolour"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/07.webp",
+        "thumb": "assets/photo/marina-menu-collection/07-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Set Menu Giao Thoa page: six plated dishes on a blue and sand watercolour"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/08.webp",
+        "thumb": "assets/photo/marina-menu-collection/08-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Combo Grill page: a grill platter with lobster, scallops and skewers against a misty mountain painting"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/09.webp",
+        "thumb": "assets/photo/marina-menu-collection/09-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Set Menu Núi page: a typographic course list on textured paper with ink mountains"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/10.webp",
+        "thumb": "assets/photo/marina-menu-collection/10-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Soup page: three soups in lidded white bowls"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/11.webp",
+        "thumb": "assets/photo/marina-menu-collection/11-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Main dishes page: steak, lobster and crab on white plates"
+      },
+      {
+        "src": "assets/photo/marina-menu-collection/12.webp",
+        "thumb": "assets/photo/marina-menu-collection/12-t.webp",
+        "w": 1240,
+        "h": 1754,
+        "alt": "Wine list page: sparkling, white and red wines with prices"
       }
     ]
   }
