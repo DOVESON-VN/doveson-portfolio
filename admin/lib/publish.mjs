@@ -59,6 +59,7 @@ export async function publishProject(project, staged) {
     id: project.id, title: project.title, client: project.client || '', category: project.category || '',
     year: project.year || '', location: project.location || '', description: project.description || '',
     featured: !!project.featured, status: 'published',
+    ...(project.design ? { design: project.design } : {}), ...(project.tile === false ? { tile: false } : {}),
     cover: base + cover.file, thumb: base + cover.thumb, w: cover.w, h: cover.h,
     gallery: rest.map((it) => ({ src: base + it.file, thumb: base + it.thumb, w: it.w, h: it.h, alt: it.alt || project.title, ...(it.caption ? { caption: it.caption } : {}) })),
   };
