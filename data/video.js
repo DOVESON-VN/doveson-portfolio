@@ -155,16 +155,6 @@ DOVESON.videos = [
     "status": "published"
   },
   {
-    "title": "ONAP Cafe, Christmas 2022",
-    "category": "Reels & Social Media",
-    "url": "https://vimeo.com/783129400",
-    "thumb": "assets/video/783129400.webp",
-    "orientation": "portrait",
-    "duration": 29,
-    "vimeoId": "783129400",
-    "status": "published"
-  },
-  {
     "title": "Christmas Afternoon Tea, Chuyện Ba Bữa Signature",
     "category": "Food Film",
     "url": "https://vimeo.com/1253877672",
@@ -172,6 +162,16 @@ DOVESON.videos = [
     "orientation": "portrait",
     "duration": 27,
     "vimeoId": "1253877672",
+    "status": "published"
+  },
+  {
+    "title": "ONAP Cafe, Christmas 2022",
+    "category": "Reels & Social Media",
+    "url": "https://vimeo.com/783129400",
+    "thumb": "assets/video/783129400.webp",
+    "orientation": "portrait",
+    "duration": 29,
+    "vimeoId": "783129400",
     "status": "published"
   }
 ];
