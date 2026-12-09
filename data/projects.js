@@ -637,5 +637,105 @@ DOVESON.projects = [
         "alt": "Wine list page: sparkling, white and red wines with prices"
       }
     ]
+  },
+  {
+    "id": "selavia-phu-quoc",
+    "title": "Selavia Phú Quốc",
+    "client": "TTC Phú Quốc",
+    "category": "Real Estate Marketing",
+    "year": "2026",
+    "location": "Phú Quốc",
+    "description": "Marketing design for Selavia, a resort real-estate project on Phú Quốc, created for the developer TTC Phú Quốc: brochures, roll-up standees, key visuals, a retail-street poster and Facebook campaign posts in a teal and gold palette.",
+    "featured": false,
+    "status": "published",
+    "design": "Real Estate",
+    "tile": false,
+    "cover": "assets/photo/selavia-phu-quoc/01.webp",
+    "thumb": "assets/photo/selavia-phu-quoc/01-t.webp",
+    "w": 2000,
+    "h": 1125,
+    "gallery": [
+      {
+        "src": "assets/photo/selavia-phu-quoc/02.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/02-t.webp",
+        "w": 2000,
+        "h": 1125,
+        "alt": "Selavia Vela brochure: folded cover and both inside spreads, with a woman in a yellow gown on a boat before a seaside tower"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/03.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/03-t.webp",
+        "w": 2000,
+        "h": 1125,
+        "alt": "Selavia Mira brochure: folded cover and both inside spreads, with a resort hotel tower and floor plans"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/04.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/04-t.webp",
+        "w": 2000,
+        "h": 1125,
+        "alt": "Mockup: a roll-up standee for Selavia Vela unrolled by a man in a white shirt",
+        "caption": "Mockup"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/05.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/05-t.webp",
+        "w": 2000,
+        "h": 1125,
+        "alt": "Four roll-up standees for Selavia, in teal and gold and in blue, themed around APEC 2027"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/06.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/06-t.webp",
+        "w": 1340,
+        "h": 2000,
+        "alt": "Key visual with a gold headline, a family making a heart shape and a cut-away island block with gold coins"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/07.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/07-t.webp",
+        "w": 1600,
+        "h": 1600,
+        "alt": "Mockup: Facebook post carrying the gold-location key visual and three supporting tiles",
+        "caption": "Mockup"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/08.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/08-t.webp",
+        "w": 1407,
+        "h": 2000,
+        "alt": "Selashine Eco-Shop poster: a floating island collage of shophouses, beach, waterfall and bay"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/09.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/09-t.webp",
+        "w": 2000,
+        "h": 1340,
+        "alt": "Key visual: a hand holds a floating island of seaside buildings above a waterfall, with green 3D lettering"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/10.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/10-t.webp",
+        "w": 1993,
+        "h": 2000,
+        "alt": "Social layout: the green-living key visual above three portrait tiles of people among tropical plants"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/11.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/11-t.webp",
+        "w": 1600,
+        "h": 1600,
+        "alt": "Mockup: Facebook post with a five-star headline, a couple in black and seaside buildings, plus three tiles",
+        "caption": "Mockup"
+      },
+      {
+        "src": "assets/photo/selavia-phu-quoc/12.webp",
+        "thumb": "assets/photo/selavia-phu-quoc/12-t.webp",
+        "w": 1600,
+        "h": 1600,
+        "alt": "Mockup: Facebook post with the green-living key visual and three portrait tiles",
+        "caption": "Mockup"
+      }
+    ]
   }
 ];
