@@ -20,7 +20,8 @@
     }
     var p = projects.filter(function (x) { return x.id === it.project; })[0];
     if (!p) { console.warn('[hero] Không thấy dự án', it.project, 'trong data/projects.js'); return null; }
-    return { kind: 'photo', id: p.id, title: p.title, tags: [p.category, 'Photography', p.year].filter(Boolean), poster: p.cover, dur: +H.interval || 7, ref: p };
+    var focus = it.focus || (+p.h > +p.w ? '50% 30%' : '50% 50%');   /* ảnh dọc trên màn ngang: ưu tiên phần trên (mặt người) */
+    return { kind: 'photo', id: p.id, title: p.title, tags: [p.category, 'Photography', p.year].filter(Boolean), poster: p.cover, focus: focus, dur: +H.interval || 7, ref: p };
   }).filter(Boolean);
   if (!items.length) return;
 
@@ -33,7 +34,8 @@
   root.insertAdjacentHTML('beforeend',
     '<h1 class="sr-only">DOVESON | Photography &amp; Videography</h1>' +
     '<div class="reel-media" aria-hidden="true">' + items.map(function (it, i) {
-      return '<div class="reel-slide ' + it.kind + '" data-i="' + i + '"><img src="' + esc(it.poster) + '" alt="" decoding="async"' +
+      var fs = it.focus ? ' style="object-position:' + esc(it.focus) + ';transform-origin:' + esc(it.focus) + '"' : '';
+      return '<div class="reel-slide ' + it.kind + '" data-i="' + i + '"><img src="' + esc(it.poster) + '" alt="" decoding="async"' + fs +
         (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>';
     }).join('') + '</div>' +
     '<div class="reel-shade" aria-hidden="true"></div>' +
