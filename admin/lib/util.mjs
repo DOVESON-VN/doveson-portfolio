@@ -23,7 +23,7 @@ export function writeJson(p, obj) {
 export function loadData() {
   const sb = {};
   sb.window = sb;
-  for (const f of ['profile', 'photo', 'video', 'projects', 'clients']) {
+  for (const f of ['profile', 'photo', 'video', 'projects', 'clients', 'design']) {
     vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data', f + '.js'), 'utf8'), sb, { filename: f + '.js' });
   }
   return sb.DOVESON;

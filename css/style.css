@@ -159,6 +159,8 @@ html:not(.js) .rise{opacity:1;transform:none}
 .tile:hover .play svg,.tile-btn:focus-visible .play svg{fill:#101010}
 .empty{color:var(--mute);padding:40px 0;font-size:.95rem}
 
+.sec-cta{margin-top:clamp(28px,4vw,52px);text-align:center}
+
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .reveal.in,.js.reveal-all .reveal{opacity:1;transform:none}

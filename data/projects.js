@@ -290,7 +290,8 @@ DOVESON.projects = [
         "h": 2000,
         "alt": "Calendar page for December: a model in a black ao dai holds a giant coffee cup"
       }
-    ]
+    ],
+    "design": "F&B"
   },
   {
     "id": "a-table-of-heritage",
@@ -306,7 +307,8 @@ DOVESON.projects = [
     "thumb": "assets/photo/a-table-of-heritage/01-t.webp",
     "w": 2400,
     "h": 1350,
-    "gallery": []
+    "gallery": [],
+    "design": "F&B"
   },
   {
     "id": "faces-on-the-label",
@@ -351,7 +353,8 @@ DOVESON.projects = [
         "h": 2000,
         "alt": "Formal portrait of a young man in glasses, white shirt and red neckerchief against a bright blue backdrop"
       }
-    ]
+    ],
+    "design": "F&B"
   },
   {
     "id": "the-tasting-menu",

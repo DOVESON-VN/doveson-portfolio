@@ -57,6 +57,9 @@ Dự án 2 là ví dụ: ảnh bìa nằm trong `photo.js` với `album: true` v
 **Thêm ảnh vào album:** upload ảnh vào `assets/photo/`, rồi thêm một dòng `{ src: "assets/photo/ten-anh.webp", alt: "mô tả ảnh" },` vào `gallery` của project trong `projects.js`.
 Mẹo giảm dung lượng: ảnh dùng làm bìa nên có thêm bản nhỏ (khoảng 720 px, ghi vào `thumb`) để lưới ảnh tải nhanh.
 
+### Tab DESIGN (Bất động sản & F&B)
+Tab DESIGN lấy từ các project trong `data/projects.js`: project nào có dòng `design: "F&B"` hoặc `design: "Real Estate"` thì hiện ở tab DESIGN (bấm vào mở album). Danh mục chưa có project sẽ tự ẩn khỏi bộ lọc. Muốn project chỉ hiện ở DESIGN, không hiện ở PHOTO, thêm `tile: false`. Nút "View more on Behance" lấy từ `contact.behance` trong `data/profile.js`. Chi tiết ở đầu file `data/design.js`.
+
 ### Thêm video
 1. Đăng video lên YouTube, chọn **Không công khai (Unlisted)**.
 2. Mở `data/video.js`, copy một khối, dán link YouTube vào `url`.

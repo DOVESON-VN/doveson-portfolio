@@ -46,6 +46,10 @@
     (p.videos || []).forEach(function (v) { if (v && !v.hidden && v.url) videos.push(Object.assign({ project: p.id }, v)); });
   });
   photos = projectTiles.concat(photos); /* giữ đúng thứ tự project trong data/projects.js */
+  /* tab DESIGN: các project gắn  design: "F&B" / "Real Estate"  (xem data/design.js) */
+  var designs = projects.filter(function (p) { return p.design && p.cover; }).map(function (p) {
+    return { src: p.cover, thumb: p.thumb || '', w: p.w, h: p.h, title: p.title, category: p.design, alt: p.title + ' - ' + p.design, project: p.id, album: true };
+  });
 
   function clientName(ref) {
     if (!ref) return '';
@@ -311,6 +315,14 @@
       });
     } else filt.style.display = 'none';
     paint();
+  }
+
+  /* bấm ô album: mở slide của cả project, ô lẻ: mở ảnh đó */
+  function openAlbumTile(list, i, from) {
+    var it = list[i];
+    var album = it.album ? albumItems(projectOf(it.project)) : null;
+    if (album && album.length > 1) openLightbox(album, 0, from);
+    else openLightbox(list, i, from);
   }
 
   function photoTile(p, i) {
@@ -594,7 +606,7 @@
           navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'); });
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      ['photo', 'video', 'clients', 'contact'].forEach(function (id) { var s = doc.getElementById(id); if (s) spy.observe(s); });
+      ['photo', 'video', 'design', 'clients', 'contact'].forEach(function (id) { var s = doc.getElementById(id); if (s) spy.observe(s); });
       var heroSpy = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) navLinks.forEach(function (a) { a.setAttribute('aria-current', 'false'); });
       }, { rootMargin: '-40% 0px -50% 0px' });
@@ -651,13 +663,7 @@
   safe(renderClients, 'clients');
   safe(function () {
     mountGallery({
-      id: 'photo', items: photos, cats: D.photoCategories, tile: photoTile,
-      open: function (list, i, from) {
-        var it = list[i];
-        var album = it.album ? albumItems(projectOf(it.project)) : null;
-        if (album && album.length > 1) openLightbox(album, 0, from); /* album slide */
-        else openLightbox(list, i, from);
-      }
+      id: 'photo', items: photos, cats: D.photoCategories, tile: photoTile, open: openAlbumTile
     });
   }, 'photo');
   safe(function () {
@@ -670,6 +676,12 @@
       }
     });
   }, 'video');
+  safe(function () {
+    mountGallery({ id: 'design', items: designs, cats: D.designCategories, tile: photoTile, open: openAlbumTile });
+    var be = handleLink(C.behance, 'https://www.behance.net/');
+    var cta = $('#design-cta');
+    if (be && designs.length) { cta.innerHTML = '<a class="btn" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer">View more on Behance &nearr;</a>'; cta.hidden = false; }
+  }, 'design');
   safe(bindLightbox, 'lightbox');
   safe(bindPlayer, 'player');
   safe(bindProject, 'project');

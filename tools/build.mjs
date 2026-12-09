@@ -17,7 +17,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 /* nạp dữ liệu từ data/*.js */
 const sandbox = {};
 sandbox.window = sandbox;
-for (const f of ['profile', 'photo', 'video', 'projects', 'clients']) {
+for (const f of ['profile', 'photo', 'video', 'projects', 'clients', 'design']) {
   vm.runInNewContext(read(`data/${f}.js`), sandbox, { filename: `data/${f}.js` });
 }
 const D = sandbox.DOVESON;
