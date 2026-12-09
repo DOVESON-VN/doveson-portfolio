@@ -123,9 +123,10 @@
         $('img', n).addEventListener('error', function () { warn('Không tìm thấy logo:', logo); n.textContent = name; });
       } else n.textContent = name;
     });
-    if (b.subtitle) { $('#hero-sub').textContent = b.subtitle; $('#menu-sub').textContent = b.subtitle; }
-    if (P.intro) $('#hero-intro').textContent = P.intro;
+    if (b.subtitle) { if ($('#hero-sub')) $('#hero-sub').textContent = b.subtitle; $('#menu-sub').textContent = b.subtitle; }
+    if (P.intro && $('#hero-intro')) $('#hero-intro').textContent = P.intro;
 
+    if ($('#stack')) { /* hero cũ (ảnh xếp lớp); phần mở đầu mới dùng js/hero.js */
     /* heroImages: mỗi phần tử là một ô; ô có thể là 1 ảnh hoặc một danh sách ảnh sẽ tự xoay */
     var slots = (P.heroImages || []).map(function (s) { return (Array.isArray(s) ? s : [s]).filter(function (i) { return i && i.src; }); })
       .filter(function (s) { return s.length; }).slice(0, 3);
@@ -157,6 +158,7 @@
           }, 5500);
         }, 2200 + i * 1800);
       });
+    }
     }
 
     $('#copy').textContent = P.copyright || ('© ' + new Date().getFullYear() + ' ' + name + '. All rights reserved.');
@@ -451,6 +453,7 @@
     if (pl.from && pl.from.focus && doc.contains(pl.from)) pl.from.focus({ preventScroll: true });
   }
   function bindPlayer() {
+    window.DOVESON_PLAY = function (v) { openPlayer(v); };   /* dùng cho phần mở đầu (js/hero.js) */
     $('#pl-close').addEventListener('click', closePlayer);
     pl.el.addEventListener('click', function (e) { if (e.target === pl.el || e.target.classList.contains('pl-wrap')) closePlayer(); });
     $('#pl-project').addEventListener('click', function () { closePlayer(); });
