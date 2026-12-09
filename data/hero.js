@@ -10,6 +10,8 @@
      project : id dự án ảnh trong data/projects.js -> dùng ảnh bìa, bấm vào mở trang dự án
 
    Tên, danh mục, năm, ảnh bìa đều lấy từ video.js / projects.js, không cần ghi lại ở đây.
+   LƯU Ý: đổi dự án ĐẦU TIÊN thì sửa luôn iframe id="reel-early" trong index.html (mã video + #t=giây bắt đầu)
+   để video đầu tải ngay. Không sửa cũng không lỗi, chỉ tải chậm hơn một chút.
    ===================================================================== */
 window.DOVESON = window.DOVESON || {};
 

@@ -31,6 +31,11 @@
 <meta name="apple-mobile-web-app-title" content="Portfolio">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">
+<link rel="dns-prefetch" href="https://fresnel.vimeocdn.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
@@ -74,6 +79,8 @@
   <!-- HERO: showreel toàn màn hình (js/hero.js, dữ liệu data/hero.js) -->
   <section id="top" class="reel" aria-label="Selected work" tabindex="-1">
     <h1 class="sr-only">DOVESON | Photography &amp; Videography</h1>
+    <!-- Video dự án 01 tải ngay khi mở trang (không chờ cả trang). Phải trùng mã + giây bắt đầu với dòng đầu tiên trong data/hero.js -->
+    <iframe id="reel-early" data-vimeo="871816352" src="https://player.vimeo.com/video/871816352?background=1&amp;muted=1&amp;autopause=0&amp;dnt=1#t=8s" title="Porsche 911" allow="autoplay; fullscreen" tabindex="-1" aria-hidden="true"></iframe>
   </section>
 
   <!-- PHOTO -->

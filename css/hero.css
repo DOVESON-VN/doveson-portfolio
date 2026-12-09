@@ -10,14 +10,16 @@
 .reel-slide.on img{transform:scale(1)}
 .reel-slide.video img{transform:none;transition:none}
 /* video nền: phủ kín màn hình, giữ tỷ lệ 16:9 */
-.reel-slide iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .8s}
-@supports(height:100svh){.reel-slide iframe{width:max(100%,177.78svh)}}
+.reel-slide iframe,#reel-early{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#reel-early{z-index:2}
+#reel-early.ready.reel-early-on{opacity:1}
+@supports(height:100svh){.reel-slide iframe,#reel-early{width:max(100%,177.78svh)}}
 .reel-slide iframe.ready{opacity:1}
-.reel-shade{z-index:2;pointer-events:none;background:
+.reel-shade{z-index:3;pointer-events:none;background:
   linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.72) 100%),
   radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
 
-.reel-ui{position:absolute;inset:0;z-index:3;pointer-events:none;padding:calc(var(--hdr) + 18px) var(--gut) 0;display:grid;grid-template-rows:auto 1fr auto auto}
+.reel-ui{position:absolute;inset:0;z-index:4;pointer-events:none;padding:calc(var(--hdr) + 18px) var(--gut) 0;display:grid;grid-template-rows:auto 1fr auto auto}
 .reel-ui a,.reel-ui button{pointer-events:auto}
 
 /* số thứ tự + nhãn */

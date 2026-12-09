@@ -26,7 +26,11 @@
 
   /* ---------- khung ---------- */
   var total = items.length;
-  root.innerHTML =
+  /* video đầu tiên đã được index.html cho tải ngay từ đầu (iframe #reel-early) -> giữ nguyên, không tạo lại */
+  var early = doc.getElementById('reel-early');
+  if (early && (reduced || !(items[0].kind === 'video' && early.getAttribute('data-vimeo') === items[0].id))) { early.parentNode.removeChild(early); early = null; }
+  Array.prototype.slice.call(root.children).forEach(function (n) { if (n !== early) root.removeChild(n); });
+  root.insertAdjacentHTML('beforeend',
     '<h1 class="sr-only">DOVESON | Photography &amp; Videography</h1>' +
     '<div class="reel-media" aria-hidden="true">' + items.map(function (it, i) {
       return '<div class="reel-slide ' + it.kind + '" data-i="' + i + '"><img src="' + esc(it.poster) + '" alt="" decoding="async"' +
@@ -53,7 +57,7 @@
       '</div>' +
       '<div class="reel-bar" aria-hidden="true"><i id="reel-bar"></i></div>' +
     '</div>' +
-    '<a class="reel-down" href="#photo" aria-label="Scroll to work"><span></span></a>';
+    '<a class="reel-down" href="#photo" aria-label="Scroll to work"><span></span></a>');
 
   var $ = function (s) { return root.querySelector(s); };
   var slides = root.querySelectorAll('.reel-slide'), track = $('#reel-track'), bar = $('#reel-bar');
@@ -66,21 +70,54 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- video nền Vimeo ---------- */
+  /* ---------- video nền Vimeo ----------
+     Hiện video ngay khi Vimeo báo đang phát (không chờ cố định). Video kế tiếp được tải sẵn (tạm dừng) để chuyển là chạy ngay. */
+  var frames = {};
+  function vcall(f, method, value) {
+    try { f.contentWindow.postMessage(JSON.stringify(value === undefined ? { method: method } : { method: method, value: value }), 'https://player.vimeo.com'); } catch (e) {}
+  }
+  function listen(f) { vcall(f, 'addEventListener', 'play'); vcall(f, 'addEventListener', 'timeupdate'); }
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/player\.vimeo\.com$/.test(e.origin)) return;
+    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    if (!d || !d.event) return;
+    Object.keys(frames).forEach(function (k) {
+      var f = frames[k]; if (!f || f.contentWindow !== e.source) return;
+      if (d.event === 'ready') listen(f);
+      if (d.event === 'play' || d.event === 'timeupdate' || d.event === 'playProgress') {
+        if (+k === cur) { f.classList.add('ready'); preloadNext(); }
+        else if (!f._parked) { f._parked = true; vcall(f, 'pause'); }       /* video tải sẵn: dừng chờ tới lượt */
+      }
+    });
+  });
+  function vsrc(it) { return 'https://player.vimeo.com/video/' + it.id + '?background=1&muted=1&autopause=0&dnt=1' + (it.start ? '#t=' + it.start + 's' : ''); }
   function mountVideo(i) {
-    var it = items[i], sl = slides[i];
-    if (reduced || it.kind !== 'video' || sl.querySelector('iframe')) return;
-    var f = doc.createElement('iframe');
-    f.src = 'https://player.vimeo.com/video/' + it.id + '?background=1&muted=1&autopause=0&dnt=1' + (it.start ? '#t=' + it.start + 's' : '');
-    f.title = it.title; f.tabIndex = -1; f.setAttribute('allow', 'autoplay; fullscreen'); f.setAttribute('aria-hidden', 'true');
-    f.addEventListener('load', function () { setTimeout(function () { f.classList.add('ready'); }, 900); });
-    sl.appendChild(f);
+    var it = items[i];
+    if (reduced || it.kind !== 'video') return;
+    var f = frames[i];
+    if (f) {   /* đã tải sẵn: quay về điểm bắt đầu và phát */
+      f._parked = false; vcall(f, 'setCurrentTime', it.start || 0); vcall(f, 'play');
+      if (i === cur) setTimeout(function () { f.classList.add('ready'); }, 120);
+      return;
+    }
+    f = doc.createElement('iframe');
+    f.src = vsrc(it); f.title = it.title; f.tabIndex = -1; f.setAttribute('allow', 'autoplay; fullscreen'); f.setAttribute('aria-hidden', 'true');
+    f.addEventListener('load', function () { listen(f); setTimeout(function () { if (i === cur) f.classList.add('ready'); }, 2500); });
+    slides[i].appendChild(f); frames[i] = f;
+  }
+  function preloadNext() {
+    var n = (cur + 1) % total;
+    if (!reduced && onScreen && items[n].kind === 'video' && !frames[n]) mountVideo(n);
   }
   function unmountVideo(i, now) {
-    var f = slides[i] && slides[i].querySelector('iframe');
-    if (!f) return;
-    if (now) { f.parentNode.removeChild(f); return; }
-    setTimeout(function () { if (i !== cur && f.parentNode) f.parentNode.removeChild(f); }, 1400);
+    var f = frames[i]; if (!f) return;
+    var drop = function () { if (i === cur || i === (cur + 1) % total) { f.classList.remove('ready'); return; } if (f.parentNode) f.parentNode.removeChild(f); delete frames[i]; };
+    if (now) { if (f.parentNode) f.parentNode.removeChild(f); delete frames[i]; return; }
+    setTimeout(drop, 1400);
+  }
+  if (early) {   /* đăng ký iframe tải sớm cho dự án 01 */
+    early.classList.add('reel-early-on'); frames[0] = early; listen(early);
+    early.addEventListener('load', function () { listen(early); setTimeout(function () { if (cur === 0) early.classList.add('ready'); }, 2500); });
   }
 
   /* ---------- chuyển dự án ---------- */
@@ -89,6 +126,7 @@
     if (i === cur) return;
     var prev = cur; cur = i;
     var it = items[i];
+    if (early) early.classList.toggle('reel-early-on', i === 0 && frames[0] === early);
     slides.forEach(function (s, k) { s.classList.toggle('on', k === i); if (k === i) { var im = s.querySelector('img'); im.removeAttribute('loading'); } });
     if (prev >= 0) unmountVideo(prev);
     if (onScreen) mountVideo(i);
@@ -155,7 +193,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) {
       onScreen = en[0].isIntersecting;
-      if (onScreen) { mountVideo(cur); run(); } else { hold(true); paused = false; unmountVideo(cur, true); }
+      if (onScreen) { mountVideo(cur); run(); } else { hold(true); paused = false; if (frames[cur]) { vcall(frames[cur], 'pause'); frames[cur]._parked = true; } }
     }, { threshold: 0.15 }).observe(root);
   }
   doc.addEventListener('visibilitychange', function () { if (doc.hidden) hold(true); else hold(false); });
