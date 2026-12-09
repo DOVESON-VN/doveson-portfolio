@@ -57,7 +57,7 @@ for (const p of projects) {
   h = setMeta(h, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`);
   /* đường dẫn tương đối của trang gốc vẫn chạy được nhờ <base> */
   h = setMeta(h, /<meta charset="utf-8">/, '<meta charset="utf-8">\n<base href="../../">');
-  h = setMeta(h, /<script src="js\/app\.js"><\/script>/, `<script>window.DOVESON_OPEN_PROJECT=${JSON.stringify(id)};</script>\n<script src="js/app.js"></script>`);
+  h = setMeta(h, /<script src="js\/app\.js(\?[^"]*)?"><\/script>/, (m) => `<script>window.DOVESON_OPEN_PROJECT=${JSON.stringify(id)};</script>\n${m}`);
 
   const dir = path.join(ROOT, 'p', id);
   fs.mkdirSync(dir, { recursive: true });
