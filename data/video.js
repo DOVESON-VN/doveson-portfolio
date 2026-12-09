@@ -162,7 +162,8 @@ DOVESON.videos = [
     "orientation": "portrait",
     "duration": 27,
     "vimeoId": "1253877672",
-    "status": "published"
+    "status": "published",
+    "project": "christmas-tea-gathering"
   },
   {
     "title": "ONAP Cafe, Christmas 2022",
