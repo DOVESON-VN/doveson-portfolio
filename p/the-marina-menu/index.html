@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className+=' js';</script>
+
+<!-- ============ SEO & SHARE PREVIEW (sửa tại đây nếu cần) ============
+     Facebook/Zalo chỉ đọc các thẻ này, không đọc profile.js.
+     Khi có link website thật, thay https://doveson-vn.github.io/doveson-portfolio/ bên dưới. -->
+<title>The Marina Menu | DOVESON</title>
+<meta name="description" content="Menu design for a fine-dining restaurant: a watercolour-inspired set-menu cover, photographed dishes and a signature cocktail page. A selection of pages, shown with mockups.">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://doveson-vn.github.io/doveson-portfolio/p/the-marina-menu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DOVESON">
+<meta property="og:title" content="The Marina Menu | DOVESON">
+<meta property="og:description" content="Menu design for a fine-dining restaurant: a watercolour-inspired set-menu cover, photographed dishes and a signature cocktail page. A selection of pages, shown with mockups.">
+<meta property="og:url" content="https://doveson-vn.github.io/doveson-portfolio/p/the-marina-menu/">
+<meta property="og:image" content="https://doveson-vn.github.io/doveson-portfolio/assets/og/the-marina-menu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="preload" as="image" href="assets/logo/doveson-logo.webp">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>#loader{display:none}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="loader" aria-hidden="true"><span data-brand><img src="assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></span></div>
+
+<header id="header" class="header">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="DOVESON - back to top" data-brand><img src="assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#photo">Photo</a>
+      <a href="#video">Video</a>
+      <a href="#design">Design</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="menu" class="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#photo">Photo</a>
+    <a href="#video">Video</a>
+      <a href="#design">Design</a>
+    <a href="#clients">Clients</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <p class="menu-sub" id="menu-sub"></p>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="top" class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-head">
+        <p class="eyebrow rise" id="hero-sub">Photography &amp; Videography</p>
+        <h1 id="hero-title" class="rise" data-brand><img src="assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></h1>
+      </div>
+      <div class="hero-body rise">
+        <p class="lead" id="hero-intro">Visual storyteller capturing moments, spaces and stories through photography and film.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#photo">Discover my work</a>
+          <a class="btn" href="#photo">Photo</a>
+          <a class="btn" href="#video">Video</a>
+        </div>
+      </div>
+      <div class="stack" id="stack" aria-label="Selected portraits"></div>
+    </div>
+  </section>
+
+  <!-- PHOTO -->
+  <section id="photo" class="sec" aria-labelledby="photo-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Photo</p>
+          <h2 id="photo-title">Selected <em>Photography</em></h2>
+        </div>
+        <div class="filters" id="photo-filters" role="group" aria-label="Filter photography by category"></div>
+      </div>
+      <div class="jgrid photo-grid" id="photo-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="sec alt" aria-labelledby="video-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Video</p>
+          <h2 id="video-title">Selected <em>Videography</em></h2>
+        </div>
+        <div class="filters" id="video-filters" role="group" aria-label="Filter videography by category"></div>
+      </div>
+      <div class="jgrid video-grid" id="video-grid"></div>
+    </div>
+  </section>
+
+  <!-- DESIGN -->
+  <section id="design" class="sec" aria-labelledby="design-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Design</p>
+          <h2 id="design-title">Selected <em>Design</em></h2>
+        </div>
+        <div class="filters" id="design-filters" role="group" aria-label="Filter design by category"></div>
+      </div>
+      <div class="jgrid photo-grid" id="design-grid"></div>
+      <p class="sec-cta reveal" id="design-cta" hidden></p>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients" class="sec alt" aria-labelledby="clients-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Clients</p>
+          <h2 id="clients-title">Selected <em>Clients</em></h2>
+        </div>
+      </div>
+      <ul class="clients" id="clients-list"></ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="sec contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Interested in working together?</p>
+      <h2 id="contact-title" class="reveal">Let&rsquo;s create something <em>meaningful.</em></h2>
+      <div class="contact-actions reveal" id="contact-actions"></div>
+      <ul class="contact-info reveal" id="contact-info"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <a class="logo" href="#top" aria-label="DOVESON - back to top" data-brand><img src="assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></a>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#photo">Photo</a>
+      <a href="#video">Video</a>
+      <a href="#design">Design</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <ul class="social" id="foot-social"></ul>
+    <p class="copy" id="copy"></p>
+    <a class="totop" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="overlay lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="x" id="lb-close" aria-label="Close (Esc)"><span></span><span></span></button>
+  <button class="arrow prev" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button class="arrow next" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap">
+    <div>
+      <h3 id="lb-title"></h3>
+      <p class="lb-meta" id="lb-meta"></p>
+      <p class="lb-desc" id="lb-desc"></p>
+    </div>
+    <div class="lb-side">
+      <a class="textlink" id="lb-project" href="#" hidden>View project &rarr;</a>
+      <span class="lb-count" id="lb-count"></span>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div id="player" class="overlay pl" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+  <button class="x" id="pl-close" aria-label="Close video (Esc)"><span></span><span></span></button>
+  <div class="pl-wrap">
+    <div class="pl-frame" id="pl-frame"></div>
+    <div class="pl-cap">
+      <div><h3 id="pl-title"></h3><p class="lb-meta" id="pl-meta"></p></div>
+      <a class="textlink" id="pl-project" href="#" hidden>View project &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT DETAIL -->
+<div id="project" class="overlay proj" role="dialog" aria-modal="true" aria-label="Project" aria-hidden="true">
+  <div class="proj-bar">
+    <button class="textlink back" id="proj-back"><span aria-hidden="true">&larr;</span> Back to Portfolio</button>
+    <button class="x" id="proj-close" aria-label="Close project (Esc)"><span></span><span></span></button>
+  </div>
+  <div class="proj-scroll" id="proj-scroll"><article class="proj-body" id="proj-body"></article></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/profile.js"></script>
+<script src="data/photo.js"></script>
+<script src="data/video.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/clients.js"></script>
+<script src="data/design.js"></script>
+<script>window.DOVESON_OPEN_PROJECT="the-marina-menu";</script>
+<script src="js/app.js"></script>
+</body>
+</html>

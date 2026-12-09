@@ -539,5 +539,132 @@ DOVESON.projects = [
         "alt": "A portrait holding a cocktail beside the Christmas tree."
       }
     ]
+  },
+  {
+    "id": "the-marina-menu",
+    "title": "The Marina Menu",
+    "client": "",
+    "category": "Menu Design",
+    "year": "2026",
+    "location": "",
+    "description": "Menu design for a fine-dining restaurant: a watercolour-inspired set-menu cover, photographed dishes and a signature cocktail page. A selection of pages, shown with mockups.",
+    "featured": false,
+    "status": "published",
+    "design": "F&B",
+    "tile": false,
+    "cover": "assets/photo/the-marina-menu/01.webp",
+    "thumb": "assets/photo/the-marina-menu/01-t.webp",
+    "w": 2400,
+    "h": 1800,
+    "gallery": [
+      {
+        "src": "assets/photo/the-marina-menu/02.webp",
+        "thumb": "assets/photo/the-marina-menu/02-t.webp",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Mockup: an open Marina menu spread on charcoal, main courses beside the signature cocktail page",
+        "caption": "Mockup"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/03.webp",
+        "thumb": "assets/photo/the-marina-menu/03-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu cover with a watercolour shoreline and the restaurant seal"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/04.webp",
+        "thumb": "assets/photo/the-marina-menu/04-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu page on watercolour blue with plated dishes"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/05.webp",
+        "thumb": "assets/photo/the-marina-menu/05-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu page on a warm watercolour ground with plated dishes"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/06.webp",
+        "thumb": "assets/photo/the-marina-menu/06-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu page with a ring of plated dishes on watercolour"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/07.webp",
+        "thumb": "assets/photo/the-marina-menu/07-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu page with a mountain landscape and a table of dishes"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/08.webp",
+        "thumb": "assets/photo/the-marina-menu/08-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu page with plated dishes on a rock table"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/09.webp",
+        "thumb": "assets/photo/the-marina-menu/09-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Set Menu text page with the course list"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/10.webp",
+        "thumb": "assets/photo/the-marina-menu/10-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Menu page"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/11.webp",
+        "thumb": "assets/photo/the-marina-menu/11-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Menu page with steak, lobster and crab"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/12.webp",
+        "thumb": "assets/photo/the-marina-menu/12-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Signature Cocktail page with six illustrated drinks"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/13.webp",
+        "thumb": "assets/photo/the-marina-menu/13-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Menu page"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/14.webp",
+        "thumb": "assets/photo/the-marina-menu/14-t.webp",
+        "w": 1414,
+        "h": 2000,
+        "alt": "Marina menu design, Menu page"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/15.webp",
+        "thumb": "assets/photo/the-marina-menu/15-t.webp",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Mockup: the Set Menu cover tilted in three dimensions on a clay-brown surface",
+        "caption": "Mockup"
+      },
+      {
+        "src": "assets/photo/the-marina-menu/16.webp",
+        "thumb": "assets/photo/the-marina-menu/16-t.webp",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Mockup: two set menu pages, a photographic page and a typographic page, on a blue-grey surface",
+        "caption": "Mockup"
+      }
+    ]
   }
 ];
