@@ -542,12 +542,12 @@ DOVESON.projects = [
   },
   {
     "id": "the-marina-menu",
-    "title": "The Marina Menu",
+    "title": "Marina Menu Collection",
     "client": "",
     "category": "Menu Design",
     "year": "2026",
     "location": "",
-    "description": "Menu design for a fine-dining restaurant: a watercolour-inspired set-menu cover, photographed dishes and a signature cocktail page. A selection of pages, shown with mockups.",
+    "description": "Menu design for a fine-dining restaurant: a watercolour shoreline cover, set menus built around photographed dishes, a grill and seafood page, and a cocktail page. Shown with mockups.",
     "featured": false,
     "status": "published",
     "design": "F&B",
@@ -619,7 +619,7 @@ DOVESON.projects = [
         "thumb": "assets/photo/the-marina-menu/12-t.webp",
         "w": 1414,
         "h": 2000,
-        "alt": "Marina menu design, Signature Cocktail page with six illustrated drinks"
+        "alt": "Marina menu design, Cocktail page with six illustrated drinks"
       },
       {
         "src": "assets/photo/the-marina-menu/15.webp",
