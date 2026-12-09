@@ -562,7 +562,7 @@ DOVESON.projects = [
         "thumb": "assets/photo/the-marina-menu/02-t.webp",
         "w": 2000,
         "h": 1500,
-        "alt": "Mockup: an open Marina menu spread on charcoal, main courses beside the signature cocktail page",
+        "alt": "Mockup: an open Marina menu spread on charcoal, main courses beside the cocktail page",
         "caption": "Mockup"
       },
       {
