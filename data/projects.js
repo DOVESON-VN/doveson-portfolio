@@ -608,20 +608,6 @@ DOVESON.projects = [
         "alt": "Marina menu design, Set Menu page with plated dishes on a rock table"
       },
       {
-        "src": "assets/photo/the-marina-menu/09.webp",
-        "thumb": "assets/photo/the-marina-menu/09-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Set Menu text page with the course list"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/10.webp",
-        "thumb": "assets/photo/the-marina-menu/10-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Menu page"
-      },
-      {
         "src": "assets/photo/the-marina-menu/11.webp",
         "thumb": "assets/photo/the-marina-menu/11-t.webp",
         "w": 1414,
@@ -634,20 +620,6 @@ DOVESON.projects = [
         "w": 1414,
         "h": 2000,
         "alt": "Marina menu design, Signature Cocktail page with six illustrated drinks"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/13.webp",
-        "thumb": "assets/photo/the-marina-menu/13-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Menu page"
-      },
-      {
-        "src": "assets/photo/the-marina-menu/14.webp",
-        "thumb": "assets/photo/the-marina-menu/14-t.webp",
-        "w": 1414,
-        "h": 2000,
-        "alt": "Marina menu design, Menu page"
       },
       {
         "src": "assets/photo/the-marina-menu/15.webp",
