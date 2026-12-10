@@ -27,18 +27,18 @@ DOVESON.profile = {
     /* 3 ô ở đầu trang. Mỗi ô là một danh sách ảnh sẽ tự xoay (mờ chuyển) để người xem thấy nhiều thể loại.
        Ảnh nên tỷ lệ 4:5 hoặc 2:3 (ô hiển thị 4:5, ảnh khác tỷ lệ sẽ bị cắt nhẹ ở hai mép để vừa ô). Không dùng lại ảnh bìa trong lưới PHOTO. */
     [
-      { src: "assets/photo/du-an-2-06.webp", alt: "Cô gái áo dài xanh nhấp trà dưới ánh nắng xuyên qua cửa sổ, bình hoa sen khô bên cạnh" },
+      { src: "assets/photo/du-an-2-06.webp", alt: "A woman in a blue ao dai sips tea as sunlight streams through the window, a vase of dried lotus beside her" },
       { src: "assets/photo/tables-with-a-view/02.webp", alt: "Dining tables with warm leather seating and glasses facing tall windows onto the skyline" },
       { src: "assets/photo/viet-phuc-coffee-ritual/02.webp", alt: "A model in a crimson ao dai and sneakers works on a laptop at a wooden table in a café" },
       { src: "assets/photo/banquet-in-red/02.webp", alt: "A colourful sashimi bowl, soups and small plates arranged on a red table" }
     ],
     [
-      { src: "assets/photo/heritage-in-crimson/02.webp", alt: "Người mẫu áo hoa và váy đen đứng trước bức tường đất nung giữa hai chồng ngói" },
+      { src: "assets/photo/heritage-in-crimson/02.webp", alt: "A model in a black floral top and long black skirt stands before a terracotta wall between stacks of roof tiles" },
       { src: "assets/photo/the-tasting-menu/02.webp", alt: "A fork lifts spaghetti from a bowl of pasta with lobster against a warm clay backdrop" },
       { src: "assets/photo/tables-with-a-view/05.webp", alt: "A staff member in a light blouse arranges white flowers on a dining table" }
     ],
     [
-      { src: "assets/photo/du-an-2-08.webp", alt: "Cận cảnh gương mặt cô gái nghiêng đầu bên hoa sen trắng" },
+      { src: "assets/photo/du-an-2-08.webp", alt: "Close-up of a woman tilting her head beside white lotus" },
       { src: "assets/photo/faces-on-the-label/02.webp", alt: "Kombucha bottles with portrait labels nested in ice inside a red, white and blue striped crate" },
       { src: "assets/photo/heritage-in-crimson/04.webp", alt: "A model in a crimson jacket stands between carved stone lions at a temple" }
     ]

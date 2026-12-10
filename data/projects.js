@@ -27,11 +27,11 @@ window.DOVESON = window.DOVESON || {};
 DOVESON.projects = [
   {
     "id": "du-an-2",
-    "title": "VIETNAMESE HERITAGE",
+    "title": "Vietnamese Heritage",
     "client": "",
     "category": "Portrait",
-    "year": "",
-    "description": "",
+    "year": "2026",
+    "description": "Portraits in traditional Vietnamese dress: blue ao dai among lotus, pigeons and carved wood, then crimson and black against temple stone and terracotta walls, where heritage meets old architecture.",
     "status": "published",
     "featured": false,
     "location": "",
@@ -42,49 +42,39 @@ DOVESON.projects = [
     "gallery": [
       {
         "src": "assets/photo/du-an-2-01.webp",
-        "alt": "Chân dung cô gái áo dài xanh tựa vào chiếc ấm gốm lớn trước tủ trưng bày ấm trà cổ"
+        "alt": "A woman in a blue ao dai leans on a large ceramic teapot before a cabinet of antique teapots"
       },
       {
         "src": "assets/photo/du-an-2-02.webp",
-        "alt": "Cô gái áo dài xanh cầm hoa sen trắng, hình phản chiếu trong gương gỗ, chim bồ câu trên tường gạch"
+        "alt": "A woman in a blue ao dai holds white lotus flowers, her reflection in a wooden mirror, pigeons on a brick wall"
       },
       {
         "src": "assets/photo/du-an-2-03.webp",
-        "alt": "Cô gái cắm hoa sen trắng vào bình gốm bên chiếc bàn gỗ, dê và chim bồ câu trong khung cảnh tối"
+        "alt": "A woman arranges white lotus in a ceramic vase beside a wooden table, pigeons in a dark room"
       },
       {
         "src": "assets/photo/du-an-2-05.webp",
-        "alt": "Cận cảnh nghiêng gương mặt cô gái áo dài xanh, cánh hoa sen xanh phía trước"
+        "alt": "Side-profile close-up of a woman in a blue ao dai with a blue lotus petal in the foreground"
       },
       {
         "src": "assets/photo/du-an-2-06.webp",
-        "alt": "Cô gái áo dài xanh nhấp trà, ánh nắng xuyên qua cửa sổ, bình hoa sen khô bên cạnh"
+        "alt": "A woman in a blue ao dai sips tea as sunlight streams through the window, a vase of dried lotus beside her"
       },
       {
         "src": "assets/photo/du-an-2-07.webp",
-        "alt": "Cô gái áo dài xanh đứng bên khung cửa sổ trong căn phòng gỗ tối, nhìn ra núi rừng"
+        "alt": "A woman in a blue ao dai stands by a window in a dark wooden room, looking out to the mountains"
       },
       {
         "src": "assets/photo/du-an-2-08.webp",
-        "alt": "Cận cảnh gương mặt cô gái nghiêng đầu bên hoa sen trắng"
-      }
-    ]
-  },
-  {
-    "id": "heritage-in-crimson",
-    "title": "Heritage in Crimson",
-    "client": "",
-    "category": "Portrait",
-    "year": "2026",
-    "location": "",
-    "description": "Portraits in crimson and black, set against carved temple stone and warm terracotta walls, where traditional dress meets the weight of old architecture.",
-    "featured": false,
-    "status": "published",
-    "cover": "assets/photo/heritage-in-crimson/01.webp",
-    "thumb": "assets/photo/heritage-in-crimson/01-t.webp",
-    "w": 1920,
-    "h": 2400,
-    "gallery": [
+        "alt": "Close-up of a woman tilting her head beside white lotus"
+      },
+      {
+        "src": "assets/photo/heritage-in-crimson/01.webp",
+        "thumb": "assets/photo/heritage-in-crimson/01-t.webp",
+        "w": 1920,
+        "h": 2400,
+        "alt": "A model in a crimson jacket and black dress stands before an altar table at a temple, white vases behind her and a blue sky above the roof"
+      },
       {
         "src": "assets/photo/heritage-in-crimson/02.webp",
         "thumb": "assets/photo/heritage-in-crimson/02-t.webp",
@@ -155,7 +145,7 @@ DOVESON.projects = [
   },
   {
     "id": "viet-phuc-coffee-ritual",
-    "title": "Việt Phục Coffee & Calendar",
+    "title": "Vietnamese Costume Stories",
     "client": "",
     "category": "Commercial",
     "year": "2026",
