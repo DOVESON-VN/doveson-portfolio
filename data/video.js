@@ -174,5 +174,16 @@ DOVESON.videos = [
     "duration": 29,
     "vimeoId": "783129400",
     "status": "published"
+  },
+  {
+    "title": "Birthday Celebration",
+    "category": "Food Film",
+    "url": "https://vimeo.com/1254116355",
+    "thumb": "assets/video/1254116355.webp",
+    "orientation": "portrait",
+    "duration": 68,
+    "vimeoId": "1254116355",
+    "project": "saigonese-table",
+    "status": "published"
   }
 ];
