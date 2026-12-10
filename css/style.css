@@ -324,3 +324,12 @@ html:not(.js) .rise{opacity:1;transform:none}
   .about-grid{grid-template-columns:minmax(300px,.8fr) 1.2fr;align-items:start}
   .about-cv{position:sticky;top:calc(var(--hdr) + 24px)}
 }
+
+/* ---------- ICON BUTTONS ---------- */
+.btn-ico{width:52px;min-height:52px;padding:0;justify-content:center}
+.ico{display:block;flex:none}
+.contact-info li{display:flex;align-items:center;justify-content:center;gap:12px}
+.contact-info .ico{color:var(--accent)}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px}
+.social .ico{width:20px;height:20px}
+.social{gap:6px 10px}

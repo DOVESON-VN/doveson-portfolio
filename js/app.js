@@ -180,6 +180,23 @@
   }
 
   /* ---------- contact ---------- */
+  /* ---------- icons (SVG nội tuyến, không tải thêm gì) ---------- */
+  var IC = {
+    mail: '<path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>',
+    phone: '<path d="M6.6 3.5h2.7l1.3 3.6-1.7 1.3a11 11 0 0 0 5.7 5.7l1.3-1.7 3.6 1.3v2.7a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>',
+    facebook: '<path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.7 1.8-1.7h1.5V3.4S15.5 3.2 14.3 3.2c-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5V13h2.7v8z" fill="currentColor"/>',
+    vimeo: '<path d="M21.5 7.3c-.1 2-1.5 4.7-4.2 8.2-2.8 3.6-5.1 5.4-7 5.4-1.2 0-2.2-1.1-3-3.3L5.5 12c-.4-2.2-.9-3.3-1.4-3.3-.1 0-.5.2-1.2.7L2 8.3c.8-.7 1.5-1.3 2.3-2 1-.9 1.9-1.4 2.4-1.4 1.3-.1 2.1.8 2.4 2.7.3 2.1.5 3.3.6 3.6.4 1.7.8 2.5 1.2 2.5.3 0 .8-.5 1.5-1.5.7-1 1.1-1.8 1.1-2.3.1-.9-.3-1.3-1.1-1.3-.4 0-.8.1-1.2.3.8-2.6 2.3-3.9 4.5-3.8 1.600 0 2.400 1.100 2.300 3.100z" fill="currentColor"/>',
+    behance: '<path d="M3 6.5h5.2c1.900 0 3 1 3 2.600 0 1.100-.6 1.900-1.600 2.300 1.300.3 2.100 1.300 2.100 2.700 0 1.900-1.400 3.100-3.600 3.100H3zm2.300 4.100h2.300c.9 0 1.400-.4 1.400-1.100s-.5-1.100-1.400-1.100H5.300zm0 4.300h2.600c1 0 1.500-.5 1.500-1.300s-.5-1.300-1.500-1.300H5.300z" fill="currentColor"/><path d="M14 6.400h5.500v1.400H14zM16.800 10.300c-2.200 0-3.700 1.600-3.700 3.900s1.500 3.900 3.900 3.900c1.800 0 3-.8 3.500-2.300h-1.900c-.3.600-.8.900-1.600.9-1.100 0-1.800-.7-1.900-1.800h5.600c.2-2.700-1.200-4.600-3.900-4.600zm-1.800 3.200c.1-1 .8-1.600 1.800-1.600s1.600.6 1.700 1.600z" fill="currentColor"/>',
+    zalo: '<path d="M12 3.500c-4.700 0-8.500 3.200-8.500 7.200 0 2.300 1.200 4.300 3.200 5.600L5.800 20l3.300-1.800c.9.200 1.900.3 2.900.3 4.700 0 8.500-3.200 8.500-7.200S16.700 3.500 12 3.500z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.600 8.800h3.300l-3.300 3.900h3.500M13.500 8.800v3.900M16.300 10.700a1.300 1.300 0 1 0 0 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function ico(name) { return '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' + (IC[name] || '') + '</svg>'; }
+  function iconLink(href, name, label, cls, newTab) {
+    return '<a class="btn btn-ico ' + (cls || '') + '" href="' + esc(href) + '"' + (newTab ? ' target="_blank" rel="noopener noreferrer"' : '') +
+      ' aria-label="' + esc(label) + '" title="' + esc(label) + '">' + ico(name) + '</a>';
+  }
+
   function ext(href, label, cls) {
     return '<a class="btn ' + (cls || '') + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   }
@@ -226,18 +243,19 @@
     var vimeo = handleLink(C.vimeo, 'https://vimeo.com/');
     var behance = handleLink(C.behance, 'https://www.behance.net/');
     var acts = '';
-    if (email) acts += '<a class="btn btn-solid" href="mailto:' + esc(email) + '">Email me</a>';
-    if (zalo) acts += ext(zalo, 'Zalo');
-    if (ig) acts += ext(ig, 'Instagram');
-    if (fb) acts += ext(fb, 'Facebook');
-    if (vimeo) acts += ext(vimeo, 'Vimeo');
-    if (behance) acts += ext(behance, 'Behance');
-    if (email) acts += '<button class="btn" type="button" id="copy-email">Copy email</button>';
+    if (email) acts += iconLink('mailto:' + email, 'mail', 'Email me', 'btn-solid');
+    if (phone) acts += iconLink('tel:' + phone.replace(/[^\d+]/g, ''), 'phone', 'Call ' + phone);
+    if (zalo) acts += iconLink(zalo, 'zalo', 'Zalo', '', true);
+    if (ig) acts += iconLink(ig, 'instagram', 'Instagram', '', true);
+    if (fb) acts += iconLink(fb, 'facebook', 'Facebook', '', true);
+    if (vimeo) acts += iconLink(vimeo, 'vimeo', 'Vimeo', '', true);
+    if (behance) acts += iconLink(behance, 'behance', 'Behance', '', true);
+    if (email) acts += '<button class="btn btn-ico" type="button" id="copy-email" aria-label="Copy email" title="Copy email">' + ico('copy') + '</button>';
     $('#contact-actions').innerHTML = acts;
 
     var info = '';
-    if (email) info += '<li>Email &nbsp;<a href="mailto:' + esc(email) + '">' + esc(email) + '</a></li>';
-    if (phone) info += '<li>Phone &nbsp;<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a></li>';
+    if (email) info += '<li>' + ico('mail') + '<a href="mailto:' + esc(email) + '">' + esc(email) + '</a></li>';
+    if (phone) info += '<li>' + ico('phone') + '<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a></li>';
     $('#contact-info').innerHTML = info;
     if (!acts) {
       $('#contact-info').remove();
@@ -247,12 +265,12 @@
     if (cp) cp.addEventListener('click', function () { copyText(email); });
 
     var s = '';
-    if (ig) s += '<li><a href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Instagram</a></li>';
-    if (fb) s += '<li><a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer">Facebook</a></li>';
-    if (vimeo) s += '<li><a href="' + esc(vimeo) + '" target="_blank" rel="noopener noreferrer">Vimeo</a></li>';
-    if (behance) s += '<li><a href="' + esc(behance) + '" target="_blank" rel="noopener noreferrer">Behance</a></li>';
-    if (zalo) s += '<li><a href="' + esc(zalo) + '" target="_blank" rel="noopener noreferrer">Zalo</a></li>';
-    if (email) s += '<li><a href="mailto:' + esc(email) + '">Email</a></li>';
+    if (ig) s += '<li><a href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">' + ico('instagram') + '</a></li>';
+    if (fb) s += '<li><a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">' + ico('facebook') + '</a></li>';
+    if (vimeo) s += '<li><a href="' + esc(vimeo) + '" target="_blank" rel="noopener noreferrer" aria-label="Vimeo" title="Vimeo">' + ico('vimeo') + '</a></li>';
+    if (behance) s += '<li><a href="' + esc(behance) + '" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance">' + ico('behance') + '</a></li>';
+    if (zalo) s += '<li><a href="' + esc(zalo) + '" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo">' + ico('zalo') + '</a></li>';
+    if (email) s += '<li><a href="mailto:' + esc(email) + '" aria-label="Email" title="Email">' + ico('mail') + '</a></li>';
     $('#foot-social').innerHTML = s;
   }
 
@@ -757,7 +775,7 @@
       $('#design-grid').innerHTML = '<p class="empty">Real Estate and F&amp;B design projects are being added.' + (be ? ' The full portfolio is on Behance.' : '') + '</p>';
       if (!be) hideSection('design');
     }
-    if (be) { cta.innerHTML = '<a class="btn" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer">View more on Behance &nearr;</a>'; cta.hidden = false; }
+    if (be) { cta.innerHTML = '<a class="btn btn-ico" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer" aria-label="View more on Behance" title="View more on Behance">' + ico('behance') + '</a>'; cta.hidden = false; }
   }, 'design');
   safe(bindLightbox, 'lightbox');
   safe(bindPlayer, 'player');
