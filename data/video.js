@@ -196,5 +196,16 @@ DOVESON.videos = [
     "vimeoId": "1254117235",
     "project": "saigonese-table",
     "status": "published"
+  },
+  {
+    "title": "Romantic Dining Experience",
+    "category": "Food Film",
+    "url": "https://vimeo.com/1254117697",
+    "thumb": "assets/video/1254117697.webp",
+    "orientation": "portrait",
+    "duration": 50,
+    "vimeoId": "1254117697",
+    "project": "saigonese-table",
+    "status": "published"
   }
 ];
