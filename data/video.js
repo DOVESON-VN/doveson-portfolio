@@ -185,5 +185,16 @@ DOVESON.videos = [
     "vimeoId": "1254116355",
     "project": "saigonese-table",
     "status": "published"
+  },
+  {
+    "title": "Restaurant View & Ambience",
+    "category": "Food Film",
+    "url": "https://vimeo.com/1254117235",
+    "thumb": "assets/video/1254117235.webp",
+    "orientation": "portrait",
+    "duration": 86,
+    "vimeoId": "1254117235",
+    "project": "saigonese-table",
+    "status": "published"
   }
 ];
