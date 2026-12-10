@@ -207,5 +207,16 @@ DOVESON.videos = [
     "vimeoId": "1254117697",
     "project": "saigonese-table",
     "status": "published"
+  },
+  {
+    "title": "New Menu Experience",
+    "category": "Food Film",
+    "url": "https://vimeo.com/1254117957",
+    "thumb": "assets/video/1254117957.webp",
+    "orientation": "portrait",
+    "duration": 20,
+    "vimeoId": "1254117957",
+    "project": "saigonese-table",
+    "status": "published"
   }
 ];
