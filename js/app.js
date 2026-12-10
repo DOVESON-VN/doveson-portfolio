@@ -45,6 +45,21 @@
     }
     (p.videos || []).forEach(function (v) { if (v && !v.hidden && v.url) videos.push(Object.assign({ project: p.id }, v)); });
   });
+  /* nhiều video cùng một project -> gộp thành 1 ô duy nhất trong mục VIDEO, bấm vào xem lần lượt */
+  (function () {
+    var by = {};
+    videos.forEach(function (v) { if (v.project) (by[v.project] = by[v.project] || []).push(v); });
+    var done = {};
+    videos = videos.reduce(function (out, v) {
+      var g = v.project && by[v.project];
+      if (!g || g.length < 2) { out.push(v); return out; }
+      if (done[v.project]) return out;
+      done[v.project] = 1;
+      var pr = find(projects, v.project);
+      out.push(Object.assign({}, v, { title: pr ? pr.title : v.title, grp: g }));
+      return out;
+    }, []);
+  })();
   photos = projectTiles.concat(photos); /* giữ đúng thứ tự project trong data/projects.js */
   /* tab DESIGN: các project gắn  design: "F&B" / "Real Estate"  (xem data/design.js) */
   var designs = projects.filter(function (p) { return p.design && p.cover; }).map(function (p) {
@@ -343,7 +358,7 @@
     var t = videoThumb(v);
     return '<figure class="tile" style="--r:' + r.toFixed(4) + '"><button class="tile-btn" type="button" data-i="' + i + '" aria-label="Play video: ' + esc(v.title || '') + '">' +
       (t ? '<img src="' + esc(url(t)) + '" alt="' + esc(v.title || '') + ' (video thumbnail)" loading="lazy" decoding="async">' : '') +
-      PLAY + '<span class="cap"><b>' + esc(v.title || '') + '</b><i>' + esc(v.category || '') + '</i></span></button></figure>';
+      PLAY + '<span class="cap"><b>' + esc(v.title || '') + '</b><i>' + esc(v.category || '') + (v.grp ? '  ·  ' + v.grp.length + ' videos' : '') + '</i></span></button></figure>';
   }
 
   /* ---------- focus trap ---------- */
@@ -434,8 +449,7 @@
     if (p.type === 'file') return '<video src="' + esc(p.src) + '" controls playsinline autoplay preload="none"></video>';
     return '';
   }
-  function openPlayer(v, from) {
-    pl.from = from || doc.activeElement;
+  function showVideo(v) {
     var p = parseVideo(v.url);
     pl.frame.className = 'pl-frame ' + (v.orientation || 'landscape');
     $('#pl-title').textContent = v.title || '';
@@ -443,6 +457,29 @@
     setProjectLink($('#pl-project'), v.project);
     pl.frame.innerHTML = p ? embedFor(p, v.title)
       : '<div class="pl-msg"><b>No video link yet</b><span>' + (v.url ? 'This link is not a valid YouTube, Vimeo or .mp4 URL.' : 'Add a YouTube URL in data/video.js.') + '</span></div>';
+  }
+  function openPlayer(v, from) {
+    pl.from = from || doc.activeElement;
+    var list = $('#pl-list');
+    if (v.grp && v.grp.length > 1) {
+      list.innerHTML = v.grp.map(function (g, k) {
+        var t = videoThumb(g);
+        return '<button type="button" class="pl-item' + (k === 0 ? ' on' : '') + '" data-k="' + k + '" aria-label="Play: ' + esc(g.title || '') + '">' +
+          (t ? '<img src="' + esc(url(t)) + '" alt="" loading="lazy">' : '') + '<span>' + esc(g.title || '') + '</span></button>';
+      }).join('');
+      list.hidden = false;
+      pl.el.classList.add('has-list');
+      list.onclick = function (e) {
+        var b = e.target.closest('.pl-item'); if (!b) return;
+        $$('.pl-item', list).forEach(function (n) { n.classList.toggle('on', n === b); });
+        showVideo(v.grp[+b.getAttribute('data-k')]);
+      };
+      showVideo(v.grp[0]);
+    } else {
+      list.hidden = true; list.innerHTML = '';
+      pl.el.classList.remove('has-list');
+      showVideo(v);
+    }
     openOverlay(pl.el);
     $('#pl-close').focus({ preventScroll: true });
   }
