@@ -256,6 +256,36 @@
     $('#foot-social').innerHTML = s;
   }
 
+  /* ---------- about ---------- */
+  function renderAbout() {
+    var A = D.about, host = $('#about-body');
+    if (!A || !host) { hideSection('about'); return; }
+    var h = '';
+    var cv = A.cv || {};
+    if (cv.image) {
+      h += '<div class="about-cv reveal"><a href="' + esc(url(cv.file || cv.image)) + '" target="_blank" rel="noopener" aria-label="Open CV in full size">' +
+        '<img src="' + esc(url(cv.image)) + '" alt="CV of ' + esc(A.name || '') + '" width="1414" height="2000" loading="lazy" decoding="async"></a>' +
+        (cv.file ? '<a class="textlink" href="' + esc(url(cv.file)) + '" download="CV-' + esc((A.name || 'DOVESON').replace(/\s+/g, '-')) + '.jpg">Download CV</a>' : '') + '</div>';
+    }
+    h += '<div class="about-text">';
+    h += '<div class="about-intro reveal"><p class="about-role">' + esc(A.role || '') + '</p>' +
+      (A.headline ? '<h3>' + esc(A.headline) + '</h3>' : '') +
+      ((A.tags || []).length ? '<p class="about-tags">' + A.tags.map(esc).join('<span>/</span>') + '</p>' : '') +
+      (A.summary ? '<p class="about-sum">' + esc(A.summary) + '</p>' : '') + '</div>';
+    if ((A.expertise || []).length) h += '<div class="about-block reveal"><h4>Expertise</h4><ul class="chips">' + A.expertise.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    if ((A.tools || []).length) h += '<div class="about-block reveal"><h4>Tools</h4><ul class="chips">' + A.tools.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    if ((A.experience || []).length) h += '<div class="about-block reveal"><h4>Experience</h4><ol class="tl">' + A.experience.map(function (e) {
+      return '<li><div class="tl-top"><b>' + esc(e.org || '') + '</b><time>' + esc(e.period || '') + '</time></div>' +
+        (e.role ? '<i>' + esc(e.role) + '</i>' : '') + (e.text ? '<p>' + esc(e.text) + '</p>' : '') + '</li>';
+    }).join('') + '</ol></div>';
+    if ((A.education || []).length) h += '<div class="about-block reveal"><h4>Education</h4><ol class="tl">' + A.education.map(function (e) {
+      return '<li><div class="tl-top"><b>' + esc(e.school || '') + '</b><time>' + esc(e.period || '') + '</time></div>' + (e.major ? '<i>' + esc(e.major) + '</i>' : '') + '</li>';
+    }).join('') + '</ol></div>';
+    h += '</div>';
+    host.innerHTML = h;
+    reveal($$('.reveal', host));
+  }
+
   /* ---------- clients ---------- */
   function renderClients() {
     var host = $('#clients-list');
@@ -647,7 +677,7 @@
           navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'); });
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      ['photo', 'video', 'design', 'clients', 'contact'].forEach(function (id) { var s = doc.getElementById(id); if (s) spy.observe(s); });
+      ['photo', 'video', 'design', 'about', 'clients', 'contact'].forEach(function (id) { var s = doc.getElementById(id); if (s) spy.observe(s); });
       var heroSpy = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) navLinks.forEach(function (a) { a.setAttribute('aria-current', 'false'); });
       }, { rootMargin: '-40% 0px -50% 0px' });
@@ -700,6 +730,7 @@
   function safe(fn, name) { try { fn(); } catch (err) { warn('Lỗi ở phần "' + name + '":', err); } }
 
   safe(bindProfile, 'profile');
+  safe(renderAbout, 'about');
   safe(renderContact, 'contact');
   safe(renderClients, 'clients');
   safe(function () {

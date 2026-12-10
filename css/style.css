@@ -297,3 +297,30 @@ html:not(.js) .rise{opacity:1;transform:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rise,.js .reveal{opacity:1!important;transform:none!important}
 }
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;gap:clamp(36px,6vw,80px)}
+.about-cv{display:grid;gap:18px;justify-items:start;align-content:start}
+.about-cv img{display:block;width:100%;height:auto;max-width:520px;border:1px solid #262626}
+.about-text{display:grid;gap:clamp(34px,5vw,56px)}
+.about-role{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.about-intro h3{font:400 clamp(1.7rem,3.2vw,2.6rem)/1.15 var(--serif);margin-top:12px}
+.about-tags{margin-top:14px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.about-tags span{margin:0 .7em;color:var(--accent)}
+.about-sum{margin-top:22px;max-width:44rem;color:var(--mute);line-height:1.8}
+.about-block h4{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);font-weight:400;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.about-block h4::before{content:"";width:36px;height:1px;background:var(--accent)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid #333;padding:9px 16px;font-size:.8rem;letter-spacing:.04em}
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{padding:18px 0;border-top:1px solid #262626}
+.tl li:last-child{border-bottom:1px solid #262626}
+.tl-top{display:flex;justify-content:space-between;gap:20px;align-items:baseline;flex-wrap:wrap}
+.tl-top b{font:400 1.12rem/1.3 var(--serif)}
+.tl time{font-size:.74rem;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl i{display:block;margin-top:4px;font-style:normal;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.tl p{margin-top:8px;color:var(--mute);font-size:.92rem;max-width:42rem}
+@media(min-width:900px){
+  .about-grid{grid-template-columns:minmax(300px,.8fr) 1.2fr;align-items:start}
+  .about-cv{position:sticky;top:calc(var(--hdr) + 24px)}
+}
