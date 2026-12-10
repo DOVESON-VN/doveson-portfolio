@@ -737,5 +737,73 @@ DOVESON.projects = [
         "caption": "Mockup"
       }
     ]
+  },
+  {
+    "id": "saigonese-table",
+    "title": "Saigonese Table",
+    "client": "",
+    "category": "Social Media Design",
+    "year": "2026",
+    "location": "",
+    "description": "Social campaign visuals for a modern Saigon fine-dining restaurant: tapas and set-menu posts styled with lotus and stone, birthday and private-event moments by the river, a Christmas afternoon tea promotion and a restaurant introduction.",
+    "featured": false,
+    "status": "published",
+    "design": "F&B",
+    "tile": false,
+    "cover": "assets/photo/saigonese-table/01.webp",
+    "thumb": "assets/photo/saigonese-table/01-t.webp",
+    "w": 2400,
+    "h": 2000,
+    "gallery": [
+      {
+        "src": "assets/photo/saigonese-table/02.webp",
+        "thumb": "assets/photo/saigonese-table/02-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Set The Golden Blossom: five plated dishes arranged among lotus leaves and buds on a dark stone surface"
+      },
+      {
+        "src": "assets/photo/saigonese-table/03.webp",
+        "thumb": "assets/photo/saigonese-table/03-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Set The Pure Lotus: five plated dishes among lotus leaves and a lotus bud"
+      },
+      {
+        "src": "assets/photo/saigonese-table/04.webp",
+        "thumb": "assets/photo/saigonese-table/04-t.webp",
+        "w": 2000,
+        "h": 1667,
+        "alt": "Social post with six plated dishes on a terracotta ground and three detail tiles of soups and a steak"
+      },
+      {
+        "src": "assets/photo/saigonese-table/05.webp",
+        "thumb": "assets/photo/saigonese-table/05-t.webp",
+        "w": 2000,
+        "h": 1992,
+        "alt": "Birthday post: a woman at a rooftop table with a lit Happy Birthday sign before a lit bridge at night, with three portrait tiles"
+      },
+      {
+        "src": "assets/photo/saigonese-table/06.webp",
+        "thumb": "assets/photo/saigonese-table/06-t.webp",
+        "w": 2000,
+        "h": 1992,
+        "alt": "Private Moment post: a woman photographs a Happy Birthday table laid with dishes, a lit bridge behind, with three event tiles"
+      },
+      {
+        "src": "assets/photo/saigonese-table/07.webp",
+        "thumb": "assets/photo/saigonese-table/07-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Christmas Afternoon Tea post: a tea tray with desserts and a miniature village among candles and fir trees"
+      },
+      {
+        "src": "assets/photo/saigonese-table/08.webp",
+        "thumb": "assets/photo/saigonese-table/08-t.webp",
+        "w": 2000,
+        "h": 1992,
+        "alt": "Restaurant introduction: a brand mark over a blurred dining room, with three tiles of table settings and service"
+      }
+    ]
   }
 ];
