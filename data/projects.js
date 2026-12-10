@@ -155,12 +155,12 @@ DOVESON.projects = [
   },
   {
     "id": "viet-phuc-coffee-ritual",
-    "title": "Việt Phục Coffee Ritual",
+    "title": "Việt Phục Coffee & Calendar",
     "client": "",
     "category": "Commercial",
     "year": "2026",
     "location": "",
-    "description": "A café scene in traditional dress: the quiet ritual of making and sharing coffee, framed in warm light and rich colour.",
+    "description": "A café scene in traditional dress and a twelve-month wall calendar: the quiet ritual of making and sharing coffee, framed in warm light and a red backdrop.",
     "featured": false,
     "status": "published",
     "cover": "assets/photo/viet-phuc-coffee-ritual/01.webp",
@@ -188,24 +188,14 @@ DOVESON.projects = [
         "w": 1600,
         "h": 2000,
         "alt": "Two models in traditional dress sit at a table with a coffee set and a bottle in a café"
-      }
-    ]
-  },
-  {
-    "id": "twelve-months-in-viet-phuc",
-    "title": "Twelve Months in Việt Phục",
-    "client": "",
-    "category": "Commercial",
-    "year": "2026",
-    "location": "",
-    "description": "Twelve portraits, one for each month, in traditional dress against a red backdrop, designed as a wall calendar.",
-    "featured": false,
-    "status": "published",
-    "cover": "assets/photo/twelve-months-in-viet-phuc/01.webp",
-    "thumb": "assets/photo/twelve-months-in-viet-phuc/01-t.webp",
-    "w": 1800,
-    "h": 2400,
-    "gallery": [
+      },
+      {
+        "src": "assets/photo/twelve-months-in-viet-phuc/01.webp",
+        "thumb": "assets/photo/twelve-months-in-viet-phuc/01-t.webp",
+        "w": 1800,
+        "h": 2400,
+        "alt": "Wall calendar cover: a model in a black ao dai holds a giant coffee cup against a red backdrop"
+      },
       {
         "src": "assets/photo/twelve-months-in-viet-phuc/02.webp",
         "thumb": "assets/photo/twelve-months-in-viet-phuc/02-t.webp",

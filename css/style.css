@@ -333,3 +333,4 @@ html:not(.js) .rise{opacity:1;transform:none}
 .social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px}
 .social .ico{width:20px;height:20px}
 .social{gap:6px 10px}
+.btn-in{display:inline-flex;align-items:center;gap:14px}.btn-in .ico{width:22px;height:22px}

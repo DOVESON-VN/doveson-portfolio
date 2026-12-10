@@ -775,7 +775,7 @@
       $('#design-grid').innerHTML = '<p class="empty">Real Estate and F&amp;B design projects are being added.' + (be ? ' The full portfolio is on Behance.' : '') + '</p>';
       if (!be) hideSection('design');
     }
-    if (be) { cta.innerHTML = '<a class="btn btn-ico" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer" aria-label="View more on Behance" title="View more on Behance">' + ico('behance') + '</a>'; cta.hidden = false; }
+    if (be) { cta.innerHTML = '<a class="btn" href="' + esc(be) + '" target="_blank" rel="noopener noreferrer" aria-label="View more projects on Behance"><span class="btn-in">' + ico('behance') + 'View more projects on Behance</span></a>'; cta.hidden = false; }
   }, 'design');
   safe(bindLightbox, 'lightbox');
   safe(bindPlayer, 'player');
