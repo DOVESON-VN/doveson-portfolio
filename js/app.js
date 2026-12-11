@@ -795,3 +795,21 @@
   }
   setTimeout(function () { html.classList.add('reveal-all'); }, 6000); /* failsafe */
 })();
+
+
+/* ---- Visitor counter (counterapi.dev, free, no sign-up). Counts once per browser per day; hidden if the service is unreachable. ---- */
+(function () {
+  var el = document.getElementById('visits'); if (!el) return;
+  var NS = 'doveson-portfolio-site', B = 'https://api.counterapi.dev/v1/' + NS + '/';
+  var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var seen = false; try { seen = localStorage.getItem('dv-visit') === day; } catch (e) {}
+  function hit(key) {
+    return fetch(B + key + (seen ? '' : '/up')).then(function (r) { return r.json(); }).then(function (o) { return +o.count || 0; });
+  }
+  Promise.all([hit('total'), hit('d-' + day)]).then(function (v) {
+    try { localStorage.setItem('dv-visit', day); } catch (e) {}
+    var f = function (n) { return n.toLocaleString('en-US'); };
+    el.innerHTML = '<span>Total visits <b>' + f(v[0]) + '</b></span><span>Today <b>' + f(v[1]) + '</b></span>';
+    el.hidden = false;
+  }).catch(function () {});
+})();

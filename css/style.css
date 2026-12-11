@@ -334,3 +334,6 @@ html:not(.js) .rise{opacity:1;transform:none}
 .social .ico{width:20px;height:20px}
 .social{gap:6px 10px}
 .btn-in{display:inline-flex;align-items:center;gap:14px}.btn-in .ico{width:22px;height:22px}
+
+.visits{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0 0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#8a8a8a)}
+.visits[hidden]{display:none}.visits b{color:var(--fg,#f1ece4);font-weight:600;margin-left:4px}
