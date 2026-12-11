@@ -797,17 +797,27 @@
 })();
 
 
-/* ---- Visitor counter (counterapi.dev, free, no sign-up). Counts once per browser per day; hidden if the service is unreachable. ---- */
+/* ---- Visitor counter: tries abacus, then counterapi (both free, no sign-up). Counts once per browser per day; hidden unless a real number comes back. ---- */
 (function () {
   var el = document.getElementById('visits'); if (!el) return;
-  var NS = 'doveson-portfolio-site', B = 'https://api.counterapi.dev/v1/' + NS + '/';
+  var NS = 'doveson-portfolio-site';
   var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  var seen = false; try { seen = localStorage.getItem('dv-visit') === day; } catch (e) {}
-  function hit(key) {
-    return fetch(B + key + (seen ? '' : '/up')).then(function (r) { return r.json(); }).then(function (o) { return +o.count || 0; });
+  var seen = false; try { seen = localStorage.getItem('dv-visit2') === day; } catch (e) {}
+  var svc = [
+    { u: function (k) { return 'https://abacus.jasoncameron.dev/' + (seen ? 'get' : 'hit') + '/' + NS + '/' + k; }, n: function (o) { return o.value; } },
+    { u: function (k) { return 'https://api.counterapi.dev/v1/' + NS + '/' + k + (seen ? '' : '/up'); }, n: function (o) { return o.count; } }
+  ];
+  function ask(s, k) {
+    return fetch(s.u(k)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (o) {
+      var n = Number(s.n(o)); if (!isFinite(n) || n < 1 && !seen) throw 0; return Math.max(n, 0);
+    });
   }
-  Promise.all([hit('total'), hit('d-' + day)]).then(function (v) {
-    try { localStorage.setItem('dv-visit', day); } catch (e) {}
+  function both(i) {
+    if (i >= svc.length) return Promise.reject();
+    return Promise.all([ask(svc[i], 'total'), ask(svc[i], 'd-' + day)]).catch(function () { return both(i + 1); });
+  }
+  both(0).then(function (v) {
+    try { localStorage.setItem('dv-visit2', day); } catch (e) {}
     var f = function (n) { return n.toLocaleString('en-US'); };
     el.innerHTML = '<span>Total visits <b>' + f(v[0]) + '</b></span><span>Today <b>' + f(v[1]) + '</b></span>';
     el.hidden = false;

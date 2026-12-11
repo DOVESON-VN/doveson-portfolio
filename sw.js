@@ -1,6 +1,6 @@
 /* Service worker đơn giản: ưu tiên mạng (luôn thấy nội dung mới sau khi bạn cập nhật),
    mất mạng thì dùng bản đã lưu. Chỉ xử lý file cùng domain. */
-const CACHE = 'doveson-portfolio-v24';
+const CACHE = 'doveson-portfolio-v25';
 
 self.addEventListener('install', () => self.skipWaiting());
 
