@@ -6,22 +6,22 @@
   var A = (window.DOVESON && DOVESON.about) || {};
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SRC = function (u) { return 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85'; };
-  var URL_A = SRC('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261121_020044_2a50481c-2879-4750-9ba5-f6e6e1c4237e.png');
-  var URL_B = SRC('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261121_020045_d3d98f0d-73d5-4c45-b4eb-72294778af75.png');
+  var URL_A = 'assets/about/hero-dove.webp?v=2';
+  var URL_B = 'assets/about/hero-face.webp?v=2';
   var WORD = 'DOVESON', FW = 1440, FH = 900;
   var role = A.role || 'Multimedia Designer';
 
   var PIECES = [
     { n: 'Photography', t: 'PHOTOGRAPHY', s: ['Food, event & portrait photography', 'Photo retouching in Photoshop & Lightroom', 'Capture One colour grading'],
-      hit: function (x, y) { return x >= 592 && x <= 818 && y >= 200 && y <= 300; } },
+      hit: function (x, y) { return x >= 670 && x <= 905 && y >= 575 && y <= 760; } },
     { n: 'Brand', t: 'BRAND & GRAPHIC', s: ['Brand imagery & campaign design', 'Illustrator · InDesign · Photoshop', 'Brand Creative Specialist, 10/2025 – now'],
-      hit: function (x, y) { return x >= 624 && x <= 792 && y >= 300 && y <= 420; } },
+      hit: function (x, y) { return x >= 830 && x <= 882 && y >= 522 && y <= 575; } },
     { n: 'Concept', t: 'CONCEPT', s: ['Concept development', 'From the first idea to production', '13+ years in multimedia design'],
-      hit: function (x, y) { var a = (x - 705) / 150, b = (y - 235) / 180; return a * a + b * b <= 1; } },
+      hit: function (x, y) { var a = (x - 705) / 80, b = (y - 222) / 85; return a * a + b * b <= 1; } },
     { n: 'E-learning', t: 'E-LEARNING', s: ['E-learning design', 'TopenLand · TTC Group', 'Graphic communication materials'],
-      hit: function (x, y) { return (x >= 585 && x <= 915 && y >= 590 && y <= 900) || (x >= 505 && x <= 640 && y >= 470 && y <= 640); } },
+      hit: function (x, y) { return x >= 690 && x <= 860 && y >= 815 && y <= 900; } },
     { n: 'Video', t: 'VIDEO & MOTION', s: ['Videography & editing', 'Premiere Pro · After Effects · DaVinci Resolve', 'Event, advertising & animation video'],
-      hit: function (x, y) { if (y <= 420 || x < 270 || x > 1125) return false; var a = (x - 697) / 440, b = (y - 930) / 520; return a * a + b * b <= 1; } }
+      hit: function (x, y) { if (y <= 300 || x < 430 || x > 980) return false; var a = (x - 705) / 270, b = (y - 700) / 400; return a * a + b * b <= 1; } }
   ];
 
   /* ---------- contour texture (marching squares over value noise) ---------- */
@@ -60,7 +60,7 @@
         for (var q = 0; q < S.length; q += 2) seg(S[q][0], S[q][1], S[q + 1][0], S[q + 1][1]);
       }
     }
-    var op = [.18, .36, .55, .75], s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="#9AA0A6" stroke-width="1" stroke-linecap="round">';
+    var op = [.10, .2, .3, .42], s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="#7a7a7a" stroke-width="1" stroke-linecap="round">';
     for (var g = 0; g < 4; g++) if (d[g]) s += '<path stroke-opacity="' + op[g] + '" d="' + d[g] + '"/>';
     return s + '</svg>';
   }
@@ -75,7 +75,7 @@
 
   host.classList.toggle('reduced', RM);
   host.setAttribute('role', 'img');
-  host.setAttribute('aria-label', 'Portrait hero. Hover to reveal the face behind the visor and mask.');
+  host.setAttribute('aria-label', 'Portrait hero. Hover over the pigeon-headed figure to reveal the face underneath.');
   host.innerHTML =
     '<div class="mh-tex mh-rv" id="mhTex">' + contours() + '</div>' +
     '<div class="mh-frame" id="mhFrame">' +
@@ -83,7 +83,7 @@
       '<svg class="mh-chev mh-l mh-rv" id="mhChevL" viewBox="0 0 1440 900" aria-hidden="true"><polygon points="-54,462 101,462 281,642 281,660 -60,926 -60,792 134,636"/></svg>' +
       '<div class="mh-wm mh-rv" id="mhWm" aria-hidden="true"><span class="mh-band" id="mhBand">' + letters + '</span>' + slices +
         '<span class="mh-glass mh-g1 mh-rv" id="mhG1"></span><span class="mh-glass mh-g2 mh-rv" id="mhG2"></span></div>' +
-      '<div class="mh-model mh-rv" id="mhModel"><img id="mhImg" alt="Portrait of the designer in a hooded rain shell, smoked visor and face mask" width="2048" height="1360" crossorigin="anonymous" decoding="async"><canvas id="mhGl" aria-hidden="true"></canvas></div>' +
+      '<div class="mh-model mh-rv" id="mhModel"><img id="mhImg" alt="Doveson as a pigeon-headed photographer in a black puffer jacket with a Sony camera" width="2048" height="1360" crossorigin="anonymous" decoding="async"><canvas id="mhGl" aria-hidden="true"></canvas></div>' +
       '<svg class="mh-deco mh-rv" id="mhDeco" viewBox="0 0 1440 900" aria-hidden="true">' +
         '<g class="mh-lead" id="mhLead"><path d="M403 411H447L527 448" stroke-opacity=".75"/><path d="M430 465H462L498 486" stroke-opacity=".75"/></g>' +
         '<path d="M282 626L462 497" stroke-opacity=".55"/>' +
@@ -95,7 +95,7 @@
       '</div></div>' +
     '</div>' +
     '<div class="mh-card mh-rv" id="mhCard"><p class="mh-eyebrow">' + role + '</p><h3>Create. Capture.<br>Edit. Inspire.</h3>' +
-      '<svg class="mh-xh" viewBox="0 0 24 24" fill="none" stroke="#111012" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg></div>' +
+      '<svg class="mh-xh" viewBox="0 0 24 24" fill="none" stroke="#bdbdbd" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg></div>' +
     '<div class="mh-hint mh-rv" id="mhHint"><p>Hover to unmask<br>click a piece to view</p><p>Scroll ↓</p></div>' +
     '<div class="mh-ld" id="mhLd"><div>' + strips + '</div><div class="mh-w">' + ldWord + '</div><div class="mh-bar"></div></div>';
 
@@ -190,9 +190,9 @@
       'float edge=smoothstep(.012,.07,grad);' +
       'float glow=edge*(1.-smoothstep(0.,.2,abs(v-.43)));' +
       'float line=edge*smoothstep(.405,.43,v)*(1.-smoothstep(.43,.455,v));' +
-      'vec3 red=vec3(.878,.192,.247);' +
+      'vec3 red=vec3(1.,.80,.10);' +
       'vec3 rgb=c.rgb/max(c.a,.001);' +
-      'rgb=mix(rgb,red,glow*.78);rgb=mix(rgb,vec3(1.,.86,.87),line*.9);rgb+=red*glow*glow*.25;' +
+      'rgb=mix(rgb,red,glow*.78);rgb=mix(rgb,vec3(1.,.95,.72),line*.9);rgb+=red*glow*glow*.25;' +
       'gl_FragColor=vec4(rgb*c.a,c.a);}';
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
     try {
