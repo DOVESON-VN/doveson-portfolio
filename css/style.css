@@ -337,3 +337,5 @@ html:not(.js) .rise{opacity:1;transform:none}
 
 .visits{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0 0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#8a8a8a)}
 .visits[hidden]{display:none}.visits b{color:var(--fg,#f1ece4);font-weight:600;margin-left:4px}
+
+.sec.about{padding-top:0}.about-pad{padding-top:clamp(56px,8vw,110px)}
