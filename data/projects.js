@@ -389,6 +389,13 @@ DOVESON.projects = [
         "w": 1414,
         "h": 2000,
         "alt": "Table card for a signature mocktail: two glasses on moss and bark against a warm backdrop"
+      },
+      {
+        "src": "assets/photo/the-tasting-menu/08.webp",
+        "thumb": "assets/photo/the-tasting-menu/08-t.webp",
+        "w": 1407,
+        "h": 2000,
+        "alt": "Set Reunion menu poster: seven plated dishes, a lobster centrepiece and golden cutlery on a glittering gold table against deep red"
       }
     ]
   },
