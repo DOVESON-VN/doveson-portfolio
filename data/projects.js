@@ -783,6 +783,13 @@ DOVESON.projects = [
         "w": 2000,
         "h": 1992,
         "alt": "Restaurant introduction: a brand mark over a blurred dining room, with three tiles of table settings and service"
+      },
+      {
+        "src": "assets/photo/saigonese-table/09.webp",
+        "thumb": "assets/photo/saigonese-table/09-t.webp",
+        "w": 1407,
+        "h": 2000,
+        "alt": "Set Reunion menu poster: seven plated dishes, a lobster centrepiece and golden cutlery on a glittering gold table against deep red"
       }
     ]
   }
