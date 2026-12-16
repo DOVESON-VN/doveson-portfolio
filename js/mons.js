@@ -6,8 +6,9 @@
   var A = (window.DOVESON && DOVESON.about) || {};
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SRC = function (u) { return 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85'; };
-  var URL_A = 'assets/about/hero-dove.webp?v=2';
-  var URL_B = 'assets/about/hero-face.webp?v=2';
+  var BASE = window.DOVESON_BASE || '';
+  var URL_A = BASE + 'assets/about/hero-dove.webp?v=2';
+  var URL_B = BASE + 'assets/about/hero-face.webp?v=2';
   var WORD = 'DOVESON', FW = 1440, FH = 900;
   var role = A.role || 'Multimedia Designer';
 

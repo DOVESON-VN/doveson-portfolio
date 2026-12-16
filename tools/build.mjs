@@ -66,6 +66,8 @@ for (const p of projects) {
   console.log('trang project:', `p/${id}/`);
 }
 
+for (const pg of ['photo', 'video', 'design', 'about', 'contact']) urls.push(site + pg + '/');
+
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

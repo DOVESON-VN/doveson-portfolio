@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact | DOVESON</title>
+<meta name="description" content="Contact DOVESON for photography, video and design projects.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{--txt:#F3F0E9;--mute:rgba(243,240,233,.56);--base:#101010;--acc:#C5A46D;--line:rgba(243,240,233,.16);--hdr:60px}
+*{box-sizing:border-box}
+html{background:var(--base);scroll-behavior:smooth}
+body{margin:0;background:var(--base);color:var(--txt);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+.top{position:sticky;top:0;z-index:30;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,3vw,44px);background:rgba(16,16,16,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.top img{height:24px;width:auto;display:block}
+.top nav{display:flex;gap:clamp(12px,2vw,28px);flex-wrap:wrap;justify-content:flex-end}
+.top a{position:relative;padding:4px 0;color:var(--mute);transition:color .3s}
+.top a:hover,.top a.on{color:var(--txt)}
+.top a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc)}
+@media(max-width:640px){.top{height:auto;min-height:var(--hdr);padding:8px 16px;flex-wrap:wrap}.top nav{width:100%;justify-content:space-between;gap:8px;font-size:11px}.top .home{display:none}}
+.foot{padding:40px clamp(16px,3vw,44px) 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ct{min-height:calc(100svh - var(--hdr) - 110px);max-width:1200px;margin:0 auto;padding:clamp(48px,9vw,120px) clamp(16px,4vw,44px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,100px);align-items:center}
+.ct small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.ct h1{margin:10px 0 20px;font:400 clamp(44px,8vw,128px)/.98 "Playfair Display",Georgia,serif;letter-spacing:-.02em}.ct h1 em{color:var(--acc)}
+.ct p.l{max-width:42ch;color:rgba(243,240,233,.78);font-size:14px;margin:0 0 28px}
+.ct .big{display:inline-block;font-size:clamp(14px,1.6vw,20px);letter-spacing:.04em;border-bottom:1px solid var(--acc);padding-bottom:4px;word-break:break-all}
+.ct ul{list-style:none;margin:0;padding:0}
+.ct li{border-top:1px solid var(--line)}.ct li:last-child{border-bottom:1px solid var(--line)}
+.ct li a{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:color .3s,padding .3s}
+.ct li a:hover{color:var(--acc);padding-left:12px}
+.ct li span{color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../">&larr; Home</a><a href="../" aria-label="DOVESON home"><img src="../assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></a>
+<nav aria-label="Sections"><a href="../photo/">Photo</a><a href="../video/">Video</a><a href="../design/">Design</a><a href="../about/">About</a><a href="../contact/" class="on">Contact</a></nav></header>
+<main class="ct"><div><small>Contact</small><h1>Let&rsquo;s <em>talk</em></h1><p class="l">Photography, video and design for restaurants, brands and real-estate projects. Send a message or call, and I&rsquo;ll reply as soon as I can.</p><a class="big" id="mail" href="#"></a></div><ul id="ways"></ul></main>
+<footer class="foot"><span>DOVESON</span><span>&copy;2026</span></footer>
+<script src="../data/profile.js"></script>
+<script>
+(function(){
+  var C=(window.DOVESON&&DOVESON.profile&&DOVESON.profile.contact)||{};
+  var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var full=function(v,base){return !v?'':/^https?:/.test(v)?v:base+String(v).replace(/^@/,'')};
+  var rows=[];
+  if(C.email){var m=document.getElementById('mail');m.textContent=C.email;m.href='mailto:'+C.email;rows.push(['Email',C.email,'mailto:'+C.email]);}
+  if(C.phone)rows.push(['Phone',C.phone,'tel:'+String(C.phone).replace(/[^\d+]/g,'')]);
+  if(C.zalo)rows.push(['Zalo',C.zalo,'https://zalo.me/'+String(C.zalo).replace(/\D/g,'')]);
+  if(C.instagram)rows.push(['Instagram','@'+String(C.instagram).replace(/^@/,''),full(C.instagram,'https://www.instagram.com/')]);
+  if(C.facebook)rows.push(['Facebook',C.facebook,full(C.facebook,'https://www.facebook.com/')]);
+  if(C.vimeo)rows.push(['Vimeo',C.vimeo,full(C.vimeo,'https://vimeo.com/')]);
+  if(C.behance)rows.push(['Behance',C.behance,full(C.behance,'https://www.behance.net/')]);
+  document.getElementById('ways').innerHTML=rows.map(function(r){var ext=/^https/.test(r[2]);return'<li><a href="'+e(r[2])+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+e(r[0])+'<span>'+e(r[1])+'</span></a></li>'}).join('');
+})();
+</script>
+</body>
+</html>
