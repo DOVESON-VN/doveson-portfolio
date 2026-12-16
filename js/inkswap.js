@@ -2,8 +2,7 @@
    soaking outward from the arrow that was pressed (WebGL2, no libraries). Falls back silently. */
 (function () {
   'use strict';
-  var canvas = document.getElementById('lb-gl');
-  if (!canvas) return;
+  function make(canvas) {
   var gl = null, prog, texA, texB, loc = {}, raf = 0, token = 0, imgA = 1, imgB = 1;
   var DUR = window.DOVESON_INK_DUR || 1.7;
   var VS = '#version 300 es\nin vec2 p;out vec2 q;void main(){q=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
@@ -109,5 +108,10 @@
     nb.src = newSrc;
     return true;
   }
-  window.DOVESON_INK = { swap: swap, cancel: function () { token++; stop(document.getElementById('lb-img')); } };
+  return { swap: swap, cancel: function (imgEl) { token++; stop(imgEl); } };
+  }
+  var c0 = document.getElementById('lb-gl');
+  var inst = c0 ? make(c0) : null;
+  window.DOVESON_INK_MAKE = make;
+  window.DOVESON_INK = inst ? { swap: inst.swap, cancel: function () { inst.cancel(document.getElementById('lb-img')); } } : null;
 })();

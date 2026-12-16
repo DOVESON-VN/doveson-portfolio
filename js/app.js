@@ -445,7 +445,11 @@
   var lb = { busy: false, el: $('#lightbox'), img: $('#lb-img'), list: [], i: 0, from: null };
   function lbShow(i, dir) {
     var n = lb.list.length;
-    if (lb.busy) return;
+    if (lb.busy) {   /* finish the running soak at once so every press counts */
+      lb.busy = false;
+      if (window.DOVESON_INK) DOVESON_INK.cancel();
+      lb.img.classList.add('ok'); lb.img.src = url(lb.list[lb.i].src);
+    }
     var prevI = lb.i;
     lb.i = (i + n) % n;
     var it = lb.list[lb.i];
