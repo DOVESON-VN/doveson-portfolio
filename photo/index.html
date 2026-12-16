@@ -43,12 +43,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #pal button:hover{opacity:.85}
 #pal button.on{opacity:1}
 #pal button.on::before{content:"▪ ";color:var(--acc)}
-#title{position:fixed;z-index:4;left:29%;top:85.7%;transform:translateY(-50%);font-size:4.5vw;font-weight:400;letter-spacing:.02em;white-space:pre;line-height:1;pointer-events:none;transition:opacity .5s}
+#title{position:fixed;z-index:4;left:29%;top:85.7%;transform:translateY(-50%);font-size:2.5vw;font-weight:400;letter-spacing:.02em;white-space:pre;line-height:1;pointer-events:none;transition:opacity .5s}
 #rule{position:fixed;z-index:4;left:57.1%;top:89.7%;width:13.8%;height:1px;background:rgba(243,240,233,.5);transition:opacity .5s}
 #tick{position:absolute;top:-3px;width:1px;height:7px;background:var(--acc);left:0;transition:left .6s var(--ease)}
 #count{position:absolute;right:0;top:-1.6em;font-size:max(8px,.62vw);letter-spacing:.08em;color:var(--mute)}
-#cross{position:fixed;z-index:3;left:50%;top:76%;width:16vw;aspect-ratio:1912/1080;transform:translate(-50%,-50%);mix-blend-mode:screen;cursor:pointer;transition:opacity .5s}
-#cross video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:sepia(.35) saturate(1.2)}
+#cross{position:fixed;z-index:3;left:50%;top:75%;width:13vw;aspect-ratio:498/375;transform:translate(-50%,-50%);cursor:pointer;transition:opacity .5s}
+#cross canvas{width:100%;height:100%;display:block;pointer-events:none}
 body.grid #title,body.grid #rule,body.grid #cross{opacity:0;pointer-events:none}
 #labels{position:fixed;inset:0;z-index:2;pointer-events:none}
 #labels i{position:absolute;left:0;top:0;font-style:normal;font-size:max(8px,.62vw);letter-spacing:.06em;color:rgba(243,240,233,.62);white-space:nowrap;transform-origin:0 100%;will-change:transform}
@@ -86,9 +86,9 @@ body.hov{cursor:pointer}
   #about{left:auto;right:6%;top:3.2%}
   #logo{top:1.6%}
   #logo img{width:96px}
-  #title{left:6%;top:82%;font-size:10vw}
+  #title{left:6%;top:82%;font-size:6vw}
   #rule{left:6%;top:89%;width:50%}
-  #cross{width:46vw;top:70%}
+  #cross{width:34vw;top:70%}
   #ov{grid-template-columns:1fr;align-content:start;overflow:auto;gap:3vh;padding:9vh 6vw 6vh}
   #ov .pic{justify-self:center;height:54vh;width:100%}
   #ov p,#ov .meta,#ov small,#ov .go{font-size:12px}
@@ -116,7 +116,7 @@ body.hov{cursor:pointer}
 
 <div id="title" aria-live="polite"></div>
 <div id="rule"><span id="count"></span><i id="tick"></i></div>
-<div id="cross" role="button" tabindex="0" aria-label="Jump ahead"><video id="crossV" muted loop playsinline preload="auto" crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_115952_fb332608-6f05-451c-9416-bbba87baffce.mp4"></video></div>
+<div id="cross" role="button" tabindex="0" aria-label="Jump ahead"><canvas id="crossC" aria-hidden="true"></canvas></div>
 
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT" aria-hidden="true">
   <button class="ln" id="close" type="button">Close</button>
@@ -160,7 +160,7 @@ body.hov{cursor:pointer}
   /* ---------- sizing ---------- */
   var W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 2), MOB = W < 760;
   var CW, PITCH;
-  function consts() { MOB = W < 760; CW = MOB ? .40 : .174; PITCH = MOB ? .412 : .1786; }
+  function consts() { MOB = W < 760; CW = MOB ? .47 : .212; PITCH = MOB ? .482 : .2166; }
   consts();
 
   var renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: false });
@@ -376,11 +376,38 @@ body.hov{cursor:pointer}
     });
     return best;
   }
-  var cross = $('cross'), crossV = $('crossV');
+  var cross = $('cross'), birdSpin = 1;
+  var BIRD = [[427.5,0],[451,-0.5],[457,1.5],[471,10.5],[482.5,27],[485.5,37],[485.5,52],[484,53.5],[479,50.5],[466,50.5],[457,55.5],[449.5,68],[449.5,79],[453.5,87],[472.5,106],[487.5,131],[495.5,157],[496.5,191],[492.5,211],[485.5,229],[469.5,253],[456,266.5],[439,278.5],[414,289.5],[392,293.5],[387.5,305],[387.5,320],[394.5,338],[405,349.5],[425,358.5],[442,358.5],[456,353.5],[461.5,362],[462.5,374],[344,374.5],[344.5,361],[353,350.5],[362,346.5],[372.5,347],[368.5,333],[356,318.5],[341,310.5],[319,309.5],[309,312.5],[264,337.5],[223,352.5],[169,362.5],[127.5,362],[130,359.5],[160,351.5],[184,340.5],[216.5,317],[200,316.5],[185,312.5],[170,304.5],[166,299.5],[216,281.5],[255,260.5],[298,227.5],[328.5,195],[353.5,159],[372.5,121],[383.5,90],[389.5,65],[393.5,34],[399.5,20],[414,5.5]];
+  (function () {
+    var cv = $('crossC'), rd;
+    try { rd = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); } catch (e) { return; }
+    rd.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rd.outputEncoding = THREE.sRGBEncoding;
+    var sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 498 / 375, .1, 50); cam.position.set(0, 0, 3.7);
+    var env = new THREE.Scene();
+    [[0xffffff, 6, 4, -2, 5, 1, 1], [0xc5a46d, -6, 1, 3, 1, 5, 1], [0xfff0d8, 0, -5, 4, 7, 1, 1], [0x6a7088, 0, 6, -6, 9, 1, 3], [0xffffff, -3, 3, 7, 3, 3, 1]].forEach(function (b) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(b[4], b[5], b[6]), new THREE.MeshBasicMaterial({ color: b[0] })); m.position.set(b[1], b[2], b[3]); env.add(m);
+    });
+    env.background = new THREE.Color(0x030304);
+    var pm = new THREE.PMREMGenerator(rd); sc.environment = pm.fromScene(env, .02).texture;
+    var sh = new THREE.Shape(), S = 1 / 375, ox = 249, oy = 187;
+    BIRD.forEach(function (q, i) { var x = (q[0] - ox) * S, y = -(q[1] - oy) * S; if (i) sh.lineTo(x, y); else sh.moveTo(x, y); });
+    var geo = new THREE.ExtrudeGeometry(sh, { depth: .16, bevelEnabled: true, bevelThickness: .035, bevelSize: .03, bevelSegments: 4, curveSegments: 6 });
+    geo.translate(0, 0, -.08);
+    var mat = new THREE.MeshStandardMaterial({ color: 0xe6e1d6, metalness: 1, roughness: .16, envMapIntensity: 1.6 });
+    var bird = new THREE.Mesh(geo, mat); sc.add(bird);
+    var key = new THREE.DirectionalLight(0xffffff, .6); key.position.set(2, 3, 4); sc.add(key);
+    function size() { var r = cv.getBoundingClientRect(); if (r.width) rd.setSize(r.width, r.height, false); }
+    size(); addEventListener('resize', size);
+    var t0 = performance.now(), ang = 0, lt = t0;
+    (function tick(now) {
+      var dt = Math.min(.05, (now - lt) / 1000); lt = now;
+      ang += dt * (RM ? 0 : .9 * birdSpin); bird.rotation.y = ang; bird.rotation.x = Math.sin(now / 1800) * .08;
+      rd.render(sc, cam); requestAnimationFrame(tick);
+    })(t0);
+  })();
   function jump() { target = Math.round(target / PITCH + 3 + (Math.random() * 4 | 0)) * PITCH; blip(220, .08); }
   cross.addEventListener('click', jump);
   cross.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } });
-  var playP = crossV.play(); if (playP && playP.catch) playP.catch(function () {});
 
   /* ---------- grid ---------- */
   function toggleGrid() {
@@ -498,7 +525,7 @@ body.hov{cursor:pointer}
     else if (titleEl.textContent !== ITEMS[centre].code) titleEl.textContent = ITEMS[centre].code;
 
     var sp = Math.min(4, Math.abs(target - pos) * 40);
-    try { crossV.playbackRate = 1 + sp; } catch (e) {}
+    birdSpin = 1 + Math.min(8, sp * 6);
 
     var bu = bgMat.uniforms.uBase.value;
     bu.x += (baseT[0] - bu.x) * .05; bu.y += (baseT[1] - bu.y) * .05; bu.z += (baseT[2] - bu.z) * .05;
