@@ -339,3 +339,6 @@ html:not(.js) .rise{opacity:1;transform:none}
 .visits[hidden]{display:none}.visits b{color:var(--fg,#f1ece4);font-weight:600;margin-left:4px}
 
 .sec.about{padding-top:0}.about-pad{padding-top:clamp(56px,8vw,110px)}
+
+#lb-gl{position:absolute;top:64px;bottom:12px;left:clamp(12px,6vw,96px);right:clamp(12px,6vw,96px);width:calc(100% - 2 * clamp(12px,6vw,96px));height:calc(100% - 76px);display:none;pointer-events:none}
+@media(max-width:700px){#lb-gl{left:8px;right:8px;width:calc(100% - 16px)}}
