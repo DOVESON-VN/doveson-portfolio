@@ -67,6 +67,10 @@ body.hov{cursor:pointer}
 #ov .play:hover{background:var(--acc);transform:scale(1.06)}#ov .play svg{width:30px;height:30px;fill:#f3f0e9;margin-left:4px}
 #ov .pic iframe,#ov .pic video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#000}
 #ov.vp .play{display:none}
+#ov.vp .pic{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border-radius:0;z-index:40;background:#000;overflow:visible}
+#ov.vp .arr{display:none}
+#ov .vx{display:none;position:absolute;top:max(14px,2vh);right:max(16px,2vw);z-index:5;font-size:max(10px,.8vw);letter-spacing:.08em;text-transform:uppercase;padding:.7em 1.1em;border:1px solid rgba(243,240,233,.5);background:rgba(16,16,16,.6);color:#f3f0e9}
+#ov.vp .vx{display:block}#ov .vx:hover{background:var(--acc);color:#101010}
 #ov .arr.prev{left:0}#ov .arr.next{right:0}
 #ov .ctr{display:flex;gap:2em;align-items:center;font-size:max(10px,.8vw);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 #ov .ctr #ovC{color:var(--acc);font-variant-numeric:tabular-nums}
@@ -124,7 +128,7 @@ body.hov{cursor:pointer}
 
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT" aria-hidden="true">
   <button class="ln" id="close" type="button">Close</button>
-  <div class="pic"><img id="ovImg" alt=""><canvas id="ovGl" aria-hidden="true"></canvas><div class="blk" id="ovBlk"></div><button class="play" id="ovPlay" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button><button class="arr prev" id="ovPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="arr next" id="ovNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  <div class="pic"><img id="ovImg" alt=""><canvas id="ovGl" aria-hidden="true"></canvas><div class="blk" id="ovBlk"></div><button class="vx" id="ovVx" type="button">Close video</button><button class="play" id="ovPlay" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button><button class="arr prev" id="ovPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="arr next" id="ovNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
   <div class="txt">
     <small id="ovN"></small>
     <h2 id="ovT"></h2>
@@ -381,6 +385,7 @@ body.hov{cursor:pointer}
     if (!wasDrag && e.target === $('gl')) { var c = pick(e.clientX, e.clientY); if (c) openOv(c.c); }
   });
   addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && ov.classList.contains('vp')) { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); vidReset(); return; }
     if (e.key === 'Escape') { if (ovOpen) closeOv(); else if (gridOn) toggleGrid(); return; }
     if (ovOpen && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); ovShow(ovK + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 1 : -1); return; }
     if (ovOpen || gridOn) return;
@@ -456,7 +461,8 @@ body.hov{cursor:pointer}
     }
     ov.querySelector('.pic').appendChild(el); ov.classList.add('vp');
   }
-  $('ovPlay').addEventListener('click', vidPlay);
+  $('ovPlay').addEventListener('click', function () { vidPlay(); var pc = ov.querySelector('.pic'); try { if (pc.requestFullscreen) pc.requestFullscreen().catch(function () {}); } catch (e) {} });
+  $('ovVx').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); vidReset(); });
   function ovShow(k, dir) {
     var list = ovCur ? ovCur.shots : [], n = list.length; if (!n) return;
     var img = $('ovImg');
