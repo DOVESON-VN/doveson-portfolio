@@ -10,11 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="../css/mons.css?v=4">
 <style>
-@font-face{font-family:Geist;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url(https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--txt:#F3F0E9;--mute:rgba(243,240,233,.56);--base:#101010;--acc:#C5A46D;--line:rgba(243,240,233,.16);--hdr:60px}
 *{box-sizing:border-box}
 html{background:var(--base);scroll-behavior:smooth}
@@ -34,6 +31,7 @@ a{color:inherit;text-decoration:none}
 .ab .cv img{width:100%;height:auto;display:block;border:1px solid var(--line)}
 .ab .cv a.dl{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid rgba(197,164,109,.5)}
 .ab small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.ab h1{margin:8px 0 12px;font:400 clamp(32px,4.4vw,64px)/1.05 "Playfair Display",Georgia,serif}
 .ab .tags{margin:0 0 20px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.ab .tags i{margin:0 .6em;font-style:normal;color:var(--acc)}
 .ab .sum{margin:0 0 40px;max-width:60ch;color:rgba(243,240,233,.82);font-size:14px}
 .ab h2{margin:36px 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:12px}.ab h2::before{content:"";width:28px;height:1px;background:var(--acc)}
@@ -46,53 +44,26 @@ a{color:inherit;text-decoration:none}
 .ab .tl em{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:2px}
 .ab .tl p{margin:6px 0 0;font-size:13px;color:rgba(243,240,233,.78)}
 @media(max-width:860px){.ab{grid-template-columns:1fr}.ab .cv{position:static;max-width:420px}}
-
-.dh{position:relative;height:calc(100svh - var(--hdr));min-height:520px;overflow:hidden;background:#0f110d;color:#f0e5c8;cursor:crosshair;touch-action:pan-y;font-family:Geist,ui-sans-serif,system-ui,sans-serif}
-.dh[data-phase=ready]{cursor:none}
-.dh::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.6'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");filter:invert(1);opacity:.05}
-.dh-stage{position:absolute;inset:0}.dh-stage canvas{width:100%!important;height:100%!important;display:block}
-.dh-ld{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .5s .15s}
-.dh[data-phase=ready] .dh-ld{opacity:0}
-.dh-ld svg{position:absolute;top:50%;left:50%;width:220px;height:220px;transform:translate(-50%,-50%);overflow:visible}
-.dh-ld circle{fill:color-mix(in srgb,#f0e5c8 18%,transparent);transition:fill .25s,r .25s}
-.dh-ld circle[data-on]{fill:#f0e5c8;r:2.2px}
-.dh-n{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font:400 34px "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dh-l{position:absolute;top:50%;left:50%;transform:translate(-50%,26px);font:400 11px "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;opacity:.5;white-space:nowrap}
-.dh-name,.dh-tag,.dh-hint{margin:0;position:absolute;opacity:0;transition:opacity .9s,translate .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.dh-name,.dh-tag{top:50%;translate:0 calc(10px - 50%);font:400 clamp(17px,1.6vw,24px)/1.2 Geist,sans-serif;letter-spacing:-.01em}
-.dh-name{left:clamp(20px,4vw,64px)}
-.dh-tag{right:clamp(20px,4vw,64px);color:#7f8a6a;transition-delay:.12s}
-.dh-hint{bottom:22px;left:50%;translate:-50% 10px;font:400 11px "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;transition-delay:.5s}
-.dh[data-phase=ready] .dh-name,.dh[data-phase=ready] .dh-tag{opacity:1;translate:0 -50%}
-.dh[data-phase=ready] .dh-hint{opacity:.45;translate:-50% 0}
-@media(max-width:700px){.dh-name,.dh-tag{font-size:16px;top:72px;translate:0 10px}.dh[data-phase=ready] .dh-name,.dh[data-phase=ready] .dh-tag{translate:0 0}.dh-hint{bottom:60px}}
-@media(prefers-reduced-motion:reduce){.dh-ld,.dh-name,.dh-tag,.dh-hint{transition:none}}
-.ab .nm{margin:8px 0 12px;font:400 clamp(32px,4.4vw,64px)/1.05 "Playfair Display",Georgia,serif}
 </style>
 </head>
 <body>
 <header class="top"><a class="home" href="../">&larr; Home</a><a href="../" aria-label="DOVESON home"><img src="../assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></a>
 <nav aria-label="Sections"><a href="../photo/">Photo</a><a href="../video/">Video</a><a href="../design/">Design</a><a href="../about/" class="on">About</a><a href="../contact/">Contact</a></nav></header>
 <main>
-<section class="dh" id="dh" data-phase="loading">
-<div class="dh-stage" aria-hidden="true"></div>
-<div class="dh-ld" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="-110 -110 220 220"></svg><span class="dh-n">000</span><span class="dh-l">66,000 dots</span></div>
-<h1 class="dh-name">Tr&#7847;n Xu&#226;n S&#417;n</h1>
-<p class="dh-tag">Multimedia designer</p>
-<p class="dh-hint">Move the light</p>
-</section>
-<script type="module" src="dots.js?v=1"></script>
+<div class="mh" id="mh"></div>
 <div class="ab" id="ab"></div>
 </main>
 <footer class="foot"><span>DOVESON</span><span>&copy;2026</span></footer>
 <script src="../data/about.js?v=3"></script>
+<script>window.DOVESON_BASE="../";</script>
+<script src="../js/mons.js?v=5" defer></script>
 <script>
 (function(){
   var A=(window.DOVESON&&DOVESON.about)||{},host=document.getElementById('ab');
   var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var h='',cv=A.cv||{};
   if(cv.image)h+='<div class="cv"><a href="../'+e(cv.file||cv.image)+'" target="_blank" rel="noopener"><img src="../'+e(cv.image)+'" alt="CV of '+e(A.name)+'" width="1414" height="2000" loading="lazy"></a>'+(cv.file?'<a class="dl" href="../'+e(cv.file)+'" download="CV-'+e((A.name||'DOVESON').replace(/\s+/g,'-'))+'.jpg">Download CV</a>':'')+'</div>';
-  h+='<div><small>'+e(A.role)+'</small><div class="nm">'+e(A.name||'')+'</div>'+((A.tags||[]).length?'<p class="tags">'+A.tags.map(e).join('<i>/</i>')+'</p>':'')+(A.summary?'<p class="sum">'+e(A.summary)+'</p>':'');
+  h+='<div><small>'+e(A.role)+'</small><h1>'+e(A.name||'')+'</h1>'+((A.tags||[]).length?'<p class="tags">'+A.tags.map(e).join('<i>/</i>')+'</p>':'')+(A.summary?'<p class="sum">'+e(A.summary)+'</p>':'');
   var chips=function(t,a){return (a||[]).length?'<h2>'+t+'</h2><ul class="chips">'+a.map(function(x){return'<li>'+e(x)+'</li>'}).join('')+'</ul>':''};
   h+=chips('Expertise',A.expertise)+chips('Tools',A.tools);
   if((A.experience||[]).length)h+='<h2>Experience</h2><ol class="tl">'+A.experience.map(function(x){return'<li><div class="t"><b>'+e(x.org)+'</b><time>'+e(x.period)+'</time></div>'+(x.role?'<em>'+e(x.role)+'</em>':'')+(x.text?'<p>'+e(x.text)+'</p>':'')+'</li>'}).join('')+'</ol>';
