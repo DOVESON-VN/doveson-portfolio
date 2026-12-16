@@ -9,7 +9,7 @@ DOVESON.about = {
   role: "Multimedia Designer",
   headline: "Multimedia design",
   tags: ["Graphic Designer", "Multimedia", "Brand Creative"],
-  summary: "More than 13 years in multimedia design, with strengths in graphic design, photography, video production and e-learning. I build visual solutions that are systematic, aesthetic and highly practical, keeping every brand consistent from the first idea through design to content production.",
+  summary: "Deep expertise in multimedia design, with strengths in graphic design, photography and video production. I build visual solutions that are systematic, aesthetic and highly practical, keeping every brand consistent from the first idea through design to content production.",
   motto: "Design · Create · Capture · Edit · Inspire",
 
   cv: { image: "assets/about/cv.webp", file: "assets/about/cv.jpg" },
@@ -26,9 +26,9 @@ DOVESON.about = {
     { org: "TTC Phú Quốc", role: "Multimedia Designer", period: "05/2024 - 10/2025",
       text: "Filming, event photography, animation and advertising video." },
     { org: "TopenLand", role: "Multimedia Designer", period: "10/2020 - 03/2023",
-      text: "Photography, TikTok and YouTube video, and animation. E-learning design and graphic communication materials." },
+      text: "Photography, TikTok and YouTube video, and animation. Graphic communication materials." },
     { org: "TTC Group", role: "Multimedia Designer", period: "07/2017 - 09/2020",
-      text: "Event filming, advertising video and animation. E-learning design and graphic design publications." }
+      text: "Event filming, advertising video and animation. Graphic design publications." }
   ],
 
   education: [

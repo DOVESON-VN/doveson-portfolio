@@ -16,9 +16,9 @@
       hit: function (x, y) { return x >= 670 && x <= 905 && y >= 575 && y <= 760; } },
     { n: 'Brand', t: 'BRAND & GRAPHIC', s: ['Brand imagery & campaign design', 'Illustrator · InDesign · Photoshop', 'Brand Creative Specialist, 10/2025 – now'],
       hit: function (x, y) { return x >= 830 && x <= 882 && y >= 522 && y <= 575; } },
-    { n: 'Concept', t: 'CONCEPT', s: ['Concept development', 'From the first idea to production', '13+ years in multimedia design'],
+    { n: 'Concept', t: 'CONCEPT', s: ['Concept development', 'From the first idea to production', 'Design \u00b7 Create \u00b7 Capture \u00b7 Edit \u00b7 Inspire'],
       hit: function (x, y) { var a = (x - 705) / 80, b = (y - 222) / 85; return a * a + b * b <= 1; } },
-    { n: 'E-learning', t: 'E-LEARNING', s: ['E-learning design', 'TopenLand · TTC Group', 'Graphic communication materials'],
+    { n: 'E-learning', t: 'E-LEARNING', s: ['E-learning design', 'Multimedia production', 'Graphic communication materials'],
       hit: function (x, y) { return x >= 690 && x <= 860 && y >= 815 && y <= 900; } },
     { n: 'Video', t: 'VIDEO & MOTION', s: ['Videography & editing', 'Premiere Pro · After Effects · DaVinci Resolve', 'Event, advertising & animation video'],
       hit: function (x, y) { if (y <= 300 || x < 430 || x > 980) return false; var a = (x - 705) / 270, b = (y - 700) / 400; return a * a + b * b <= 1; } }
