@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 .ct li span{color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:13px;overflow:hidden;text-overflow:ellipsis}
 .ct{max-width:1320px;grid-template-columns:1.05fr .95fr;padding:clamp(20px,3vw,40px) clamp(16px,4vw,44px);align-items:stretch;gap:clamp(20px,4vw,64px)}
 .ct .info{align-self:center}
-.dh{position:relative;height:calc(100svh - var(--hdr) - 60px);min-height:480px;overflow:hidden;background:#0f110d;color:#f0e5c8;cursor:crosshair;touch-action:pan-y;font-family:"JetBrains Mono",ui-monospace,monospace}
+.dh{position:relative;height:calc(100svh - var(--hdr) - 60px);min-height:480px;overflow:hidden;background:#000;color:#f0e5c8;cursor:crosshair;touch-action:pan-y;font-family:"JetBrains Mono",ui-monospace,monospace}
 .dh[data-phase=ready]{cursor:none}
 .dh::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.6'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");filter:invert(1);opacity:.05}
 .dh canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 <header class="top"><a class="home" href="../">&larr; Home</a><a href="../" aria-label="DOVESON home"><img src="../assets/logo/doveson-logo.webp" alt="DOVESON" width="1998" height="375"></a>
 <nav aria-label="Sections"><a href="../photo/">Photo</a><a href="../video/">Video</a><a href="../design/">Design</a><a href="../about/">About</a><a href="../contact/" class="on">Contact</a></nav></header>
 <main class="ct"><section class="dh" id="dh" data-phase="loading" aria-label="Illustration of a pigeon photographer in a puffer jacket"><canvas></canvas><div class="dh-ld" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="-110 -110 220 220"></svg><span class="dh-n">000</span><span class="dh-l">90,000 dots</span></div><p class="dh-hint">Move the light</p></section><div class="info"><div><small>Contact</small><h1>Let&rsquo;s <em>talk</em></h1><p class="l">Photography, video and design for restaurants, brands and real-estate projects. Send a message or call, and I&rsquo;ll reply as soon as I can.</p><a class="big" id="mail" href="#"></a></div><ul id="ways" style="margin-top:36px"></ul></div></main>
-<script src="dots.js?v=10" defer></script>
+<script src="dots.js?v=11" defer></script>
 <footer class="foot"><span>DOVESON</span><span>&copy;2026</span></footer>
 <script src="../data/profile.js"></script>
 <script>

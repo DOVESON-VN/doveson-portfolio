@@ -21,7 +21,7 @@ function sample(im){
  for(y2=1;y2<h-1;y2++)for(x2=1;x2<w-1;x2++){i2=y2*w+x2;if(!m[i2])continue;dist[i2]=Math.min(dist[i2],dist[i2-1]+1,dist[i2-w]+1,dist[i2-w-1]+1.414,dist[i2-w+1]+1.414);}
  for(y2=h-2;y2>0;y2--)for(x2=w-2;x2>0;x2--){i2=y2*w+x2;if(!m[i2])continue;dist[i2]=Math.min(dist[i2],dist[i2+1]+1,dist[i2+w]+1,dist[i2+w+1]+1.414,dist[i2+w-1]+1.414);}
  var Z=new Float32Array(w*h),R=46;
- for(i2=0;i2<w*h;i2++){if(!m[i2])continue;var q=Math.min(1,dist[i2]/R);Z[i2]=.2*Math.sqrt(1-(1-q)*(1-q))+.05*Math.pow(L[i2],.8);}
+ for(i2=0;i2<w*h;i2++){if(!m[i2])continue;var q=Math.min(1,dist[i2]/R);Z[i2]=.07*Math.sqrt(1-(1-q)*(1-q))+.015*Math.pow(L[i2],.8);}
  for(var pass=0;pass<3;pass++){var Z2=new Float32Array(Z);for(y2=1;y2<h-1;y2++)for(x2=1;x2<w-1;x2++){i2=y2*w+x2;Z2[i2]=(Z[i2]*4+Z[i2-1]+Z[i2+1]+Z[i2-w]+Z[i2+w])/8;}Z=Z2;}
  var asp=w/h,dxu=asp/w,dyu=1/h;
  var col=new Float32Array(N*3),pos=new Float32Array(N*3),nor=new Float32Array(N*3),lum=new Float32Array(N),rnd=new Float32Array(N),n=0,guard=0;
@@ -38,7 +38,7 @@ var VS='attribute vec3 aHome,aN,aCol;attribute float aLum,aRand;uniform vec2 uRe
 'mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}'+
 'void main(){float r2=fract(sin(aRand*91.7)*43758.5453);'+
 ' float hd=smoothstep(-.1,.3,aHome.y);'+
-' mat3 R=rotY(uHead.x*.55*(.2+.8*hd))*rotX(uHead.y*.35*hd);vec3 pv=vec3(0.,.12,0.);'+
+' mat3 R=rotY(uHead.x*.3*(.2+.8*hd))*rotX(uHead.y*.18*hd);vec3 pv=vec3(0.,.12,0.);'+
 ' vec3 H=R*(aHome-pv)+pv;vec3 n=normalize(R*aN);H+=n*sin(uTime*1.4+aRand*60.)*.0035;'+
 ' float f=1./(1.-H.z*.9);vec2 P=H.xy*f*uPPU;'+
 ' float t=clamp((uAssemble-aRand*.45)/.55,0.,1.);float e=t<.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.;'+
@@ -49,7 +49,7 @@ var VS='attribute vec3 aHome,aN,aCol;attribute float aLum,aRand;uniform vec2 uRe
 ' float key=max(dot(n,normalize(vec3(-.5,.6,.7))),0.);'+
 ' float rim=pow(1.-abs(n.z),3.);'+
 ' float det=1.;'+
-' float b=.62+key*.14+lit*.8+rim*.18;'+
+' float b=.55+key*.14+lit*1.2+rim*.18;'+
 ' b*=(.88+r2*.24)*aLum;vC=pow(aCol,vec3(.6))*1.25;'+
 ' float band=aHome.y-aHome.x*.5-uShine;float sh=exp(-band*band*60.);b+=sh*.9;'+
 ' float gl=smoothstep(.07,0.,abs(aHome.x-uGlint));b+=gl*.5*(.3+aLum);'+
@@ -61,13 +61,13 @@ var FS='precision mediump float;uniform float uK;varying float vB,vA,vSh,vGl;var
 var MV='attribute vec3 aHome,aN;attribute vec2 aUv;uniform vec2 uRes,uLight,uHead;uniform float uPPU,uAssemble;varying vec2 vUv;varying float vLit,vKey;'+
 'mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}'+
 'mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}'+
-'void main(){float hd=smoothstep(-.1,.3,aHome.y);mat3 R=rotY(uHead.x*.55*(.2+.8*hd))*rotX(uHead.y*.35*hd);vec3 pv=vec3(0.,.12,0.);'+
+'void main(){float hd=smoothstep(-.1,.3,aHome.y);mat3 R=rotY(uHead.x*.3*(.2+.8*hd))*rotX(uHead.y*.18*hd);vec3 pv=vec3(0.,.12,0.);'+
 ' vec3 H=R*(aHome-pv)+pv;vec3 n=normalize(R*aN);float f=1./(1.-H.z*.9);vec2 P=H.xy*f*uPPU;'+
 ' vec3 tl=vec3(uLight/uPPU,.5)-H;vLit=max(dot(n,normalize(tl)),0.)/(1.+dot(tl,tl)*5.);vKey=max(dot(n,normalize(vec3(-.5,.6,.7))),0.);vUv=aUv;'+
 ' gl_Position=vec4(P/(uRes*.5),0.,1.);}';
 var MF='precision mediump float;uniform sampler2D uTex;uniform float uPhoto,uShine;varying vec2 vUv;varying float vLit,vKey;'+
 'void main(){vec4 t=texture2D(uTex,vUv);if(t.a<.45)discard;vec3 c=t.rgb;float l=vLit*1.1+vKey*.12;'+
-' c=c*(.82+l)+c*vLit*.9+vec3(.012,.014,.012)*l;gl_FragColor=vec4(c*uPhoto,1.);}';
+' c=c*(.5+l*.8)+c*vLit*1.1+vec3(.012,.014,.012)*l;gl_FragColor=vec4(c*uPhoto,1.);}';
 function sh(gl,t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
 load().then(function(im){
  var D=sample(im),gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)throw 0;
@@ -92,7 +92,7 @@ load().then(function(im){
  var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  var M={};['uRes','uLight','uHead','uPPU','uPhoto','uTex'].forEach(function(k){M[k]=gl.getUniformLocation(pg2,k);});
- gl.useProgram(pg);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.059,.067,.051,1);
+ gl.useProgram(pg);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(0,0,0,1);
  var dpr=Math.min(devicePixelRatio||1,2),W=1,H=1;
  function size(){W=root.clientWidth||1;H=root.clientHeight||1;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);}
  size();new ResizeObserver(size).observe(root);
@@ -120,7 +120,7 @@ load().then(function(im){
    gl.drawElements(gl.TRIANGLES,mi.length,gl.UNSIGNED_SHORT,0);gl.enable(gl.BLEND);}
   gl.useProgram(pg);rebindDots();
   gl.uniform2f(U.uRes,W,H);gl.uniform2f(U.uLight,L[0],L[1]);gl.uniform2f(U.uHead,Hd[0],-Hd[1]);gl.uniform1f(U.uPPU,ppu);
-  gl.uniform1f(U.uTime,RM?0:t);gl.uniform1f(U.uAssemble,as);gl.uniform1f(U.uShine,shine);gl.uniform1f(U.uGlint,gl_);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uRing,92);gl.uniform1f(U.uK,RM?.35:1-.65*ph);
+  gl.uniform1f(U.uTime,RM?0:t);gl.uniform1f(U.uAssemble,as);gl.uniform1f(U.uShine,shine);gl.uniform1f(U.uGlint,gl_);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uRing,92);gl.uniform1f(U.uK,RM?.7:1-.3*ph);
   gl.drawArrays(gl.POINTS,0,D.n);requestAnimationFrame(fr);}
  go();
 }).catch(function(e){console.error(e);fail();});
