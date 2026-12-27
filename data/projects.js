@@ -799,5 +799,64 @@ DOVESON.projects = [
         "alt": "Set Reunion menu poster: seven plated dishes, a lobster centrepiece and golden cutlery on a glittering gold table against deep red"
       }
     ]
+  },
+  {
+    "id": "festive-afternoon-tea",
+    "title": "Festive Afternoon Tea",
+    "client": "",
+    "category": "Food & Beverage",
+    "year": "2026",
+    "location": "Ho Chi Minh City",
+    "description": "A festive afternoon tea in a heritage Saigon hotel: Santa-belt and snowflake petit fours, a gold tray of savouries, tea poured at the table and the lobby Christmas tree.",
+    "featured": false,
+    "status": "published",
+    "cover": "assets/photo/festive-afternoon-tea/01.webp",
+    "thumb": "assets/photo/festive-afternoon-tea/01-t.webp",
+    "w": 1600,
+    "h": 2000,
+    "gallery": [
+      {
+        "src": "assets/photo/festive-afternoon-tea/02.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/02-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Overhead view of a gold-rimmed tray of festive afternoon tea bites beside a teapot, cup and jam trio, framed by frosted branches"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/03.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/03-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Top-down view of two hands holding a Santa-belt dessert and a snowflake dessert over the tea tray"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/04.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/04-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Tea poured from a white porcelain teapot into a cup, with scones and savouries on a gold tray"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/05.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/05-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Hotel lobby with a tall Christmas tree hung with wish cards, mustard velvet armchairs and a guest in a white gown by the window"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/06.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/06-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A woman in a silver strapless gown glances over her shoulder in a warm panelled corridor"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/07.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/07-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Window corner with sheer gold curtains, cushioned daybed, caged candle lamps, tea jars and an antique telephone"
+      }
+    ]
   }
 ];
