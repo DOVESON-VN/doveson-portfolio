@@ -820,46 +820,74 @@ DOVESON.projects = [
         "thumb": "assets/photo/festive-afternoon-tea/02-t.webp",
         "w": 1600,
         "h": 2000,
-        "alt": "Overhead view of a gold-rimmed tray of festive afternoon tea bites beside a teapot, cup and jam trio, framed by frosted branches"
+        "alt": "A festive afternoon tea table: snow-dusted golden branch tree with baubles and glass terrariums, a gold tray of bites, teapots and two glasses of champagne"
       },
       {
         "src": "assets/photo/festive-afternoon-tea/03.webp",
         "thumb": "assets/photo/festive-afternoon-tea/03-t.webp",
         "w": 1600,
         "h": 2000,
-        "alt": "Top-down view of two hands holding a Santa-belt dessert and a snowflake dessert over the tea tray"
+        "alt": "Overhead view of the festive tea table: gold tray of savouries and petit fours, jam trio, teacups and a hand holding a champagne glass beneath the snowy branches"
       },
       {
         "src": "assets/photo/festive-afternoon-tea/04.webp",
         "thumb": "assets/photo/festive-afternoon-tea/04-t.webp",
         "w": 1600,
         "h": 2000,
-        "alt": "Tea poured from a white porcelain teapot into a cup, with scones and savouries on a gold tray"
+        "alt": "Overhead view of a gold-rimmed tray of festive afternoon tea bites beside a teapot, cup and jam trio, framed by frosted branches"
       },
       {
         "src": "assets/photo/festive-afternoon-tea/05.webp",
         "thumb": "assets/photo/festive-afternoon-tea/05-t.webp",
         "w": 1600,
         "h": 2000,
-        "alt": "Hotel lobby with a tall Christmas tree hung with wish cards, mustard velvet armchairs and a guest in a white gown by the window"
+        "alt": "A hand lifts a crisp skewered savoury over a gold tray of festive tea bites"
       },
       {
         "src": "assets/photo/festive-afternoon-tea/06.webp",
         "thumb": "assets/photo/festive-afternoon-tea/06-t.webp",
-        "w": 1333,
+        "w": 1600,
         "h": 2000,
-        "alt": "A woman in a silver beaded strapless gown leans against a dark wooden display cabinet, holding a mirrored clutch"
+        "alt": "Top-down view of two hands holding a Santa-belt dessert and a snowflake dessert over the tea tray"
       },
       {
         "src": "assets/photo/festive-afternoon-tea/07.webp",
         "thumb": "assets/photo/festive-afternoon-tea/07-t.webp",
         "w": 1600,
         "h": 2000,
-        "alt": "A woman in a silver strapless gown glances over her shoulder in a warm panelled corridor"
+        "alt": "Tea poured from a white porcelain teapot into a cup, with scones and savouries on a gold tray"
       },
       {
         "src": "assets/photo/festive-afternoon-tea/08.webp",
         "thumb": "assets/photo/festive-afternoon-tea/08-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "Hotel lobby with a tall Christmas tree hung with wish cards, mustard velvet armchairs and a guest in a white gown by the window"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/09.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/09-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A woman in a black lace gown holds a glass of champagne beside the Christmas tree hung with wish cards"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/10.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/10-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A woman in a silver beaded strapless gown leans against a dark wooden display cabinet, holding a mirrored clutch"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/11.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/11-t.webp",
+        "w": 1600,
+        "h": 2000,
+        "alt": "A woman in a silver strapless gown glances over her shoulder in a warm panelled corridor"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/12.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/12-t.webp",
         "w": 1600,
         "h": 2000,
         "alt": "Window corner with sheer gold curtains, cushioned daybed, caged candle lamps, tea jars and an antique telephone"
