@@ -846,13 +846,20 @@ DOVESON.projects = [
       {
         "src": "assets/photo/festive-afternoon-tea/06.webp",
         "thumb": "assets/photo/festive-afternoon-tea/06-t.webp",
+        "w": 1333,
+        "h": 2000,
+        "alt": "A woman in a silver beaded strapless gown leans against a dark wooden display cabinet, holding a mirrored clutch"
+      },
+      {
+        "src": "assets/photo/festive-afternoon-tea/07.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/07-t.webp",
         "w": 1600,
         "h": 2000,
         "alt": "A woman in a silver strapless gown glances over her shoulder in a warm panelled corridor"
       },
       {
-        "src": "assets/photo/festive-afternoon-tea/07.webp",
-        "thumb": "assets/photo/festive-afternoon-tea/07-t.webp",
+        "src": "assets/photo/festive-afternoon-tea/08.webp",
+        "thumb": "assets/photo/festive-afternoon-tea/08-t.webp",
         "w": 1600,
         "h": 2000,
         "alt": "Window corner with sheer gold curtains, cushioned daybed, caged candle lamps, tea jars and an antique telephone"
